@@ -61,6 +61,7 @@ export function pageCopy({ groups, group, version, doc }, edit = {}) {
     heading: version.name,
     label: [version.platform, version.experiment?.executionMode].filter(Boolean).join(' · '),
     parent: group.title,
+    action: 'Play in your browser',
   }
   const n = group.versions.length
   const label = n > 1 ? 'Compare ' + count(n) + ' versions' : 'Explore the game'
@@ -142,7 +143,9 @@ export function resolvePreviews({ groups, media }, edits = JSON.parse(readAsset(
         new Intl.ListFormat('en').format(art.map(shot => shot.name)) + '.'
     }
     const template = page.groups ? 'library' : doc ? 'guide' : 'game'
-    records.set(path, { ...record, template, style, art, alt: alt ?? fallback })
+    const scene = alt ?? fallback
+    const imageAlt = record.action ? '“' + record.action + '” — ' + scene : scene
+    records.set(path, { ...record, template, style, art, alt: imageAlt })
   }
   return records
 }
