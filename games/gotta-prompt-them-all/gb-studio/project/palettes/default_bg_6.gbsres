@@ -1,0 +1,18 @@
+{
+  "_resourceType": "palette",
+  "id": "default-bg-6",
+  "name": "Fog",
+  "colors": [
+    "fbf9e2",
+    "b1cdee",
+    "697ec2",
+    "272749"
+  ],
+  "defaultName": "Fog",
+  "defaultColors": [
+    "fbf9e2",
+    "b1cdee",
+    "697ec2",
+    "272749"
+  ]
+}

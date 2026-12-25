@@ -1,0 +1,145 @@
+{
+  "_resourceType": "actor",
+  "id": "5851831f-0a66-5b31-b126-67e62114589d",
+  "_index": 0,
+  "name": "Freelance Client",
+  "symbol": "actor_code_client",
+  "x": 3,
+  "y": 6,
+  "coordinateType": "tiles",
+  "direction": "down",
+  "spriteSheetId": "a5cde93f-da2d-5bde-8b83-0473e7b3a4fb",
+  "paletteId": "",
+  "frame": 0,
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "script": [
+    {
+      "id": "94e14c38-cdc3-5e17-b998-103d4a5c389f",
+      "command": "EVENT_GROUP",
+      "args": {},
+      "children": {
+        "true": [
+          {
+            "id": "ff3c5b2c-9ea4-54b6-94a2-49eeb7a42e08",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Build a dashboard?\nCODE + DESIGN.\nReward: 90 credits.",
+              "speedIn": -3,
+              "speedOut": -3,
+              "textHeight": 3,
+              "minHeight": 4,
+              "maxHeight": 5
+            }
+          },
+          {
+            "id": "75ba2ead-ee62-5447-809f-53280092165e",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "12"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "20eb2b69-bde6-5309-9f8e-fa9a0383430d",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Contract delivered.\nRepeat work pays\nthe same reward.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "d5038b7b-6cae-5bab-a1cd-b8f8921c2a67",
+            "command": "EVENT_MENU",
+            "args": {
+              "variable": "1",
+              "items": 2,
+              "layout": "menu",
+              "cancelOnB": false,
+              "option1": "TAKE JOB",
+              "option2": "LATER"
+            }
+          },
+          {
+            "id": "231cbcaf-1847-576d-bfd9-9d2f714b46b4",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "e064e0e3-778d-50ec-8486-2e319d49bea2",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "3",
+                    "value": {
+                      "type": "number",
+                      "value": 1
+                    }
+                  }
+                },
+                {
+                  "id": "70c50433-a6ee-5ec6-af4e-cc1d44cf47bb",
+                  "command": "EVENT_SWITCH_SCENE",
+                  "args": {
+                    "sceneId": "e33bc639-0a8d-5680-84f9-6add7c468c27",
+                    "x": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "direction": "up",
+                    "fadeSpeed": 1
+                  }
+                }
+              ],
+              "false": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

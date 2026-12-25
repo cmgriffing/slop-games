@@ -1,0 +1,80 @@
+{
+  "group": "gotta-prompt-them-all",
+  "id": "gb-studio",
+  "revision": "759a6710844d19e5d603e1c1480fba464e9eb0de",
+  "player": "binjgb",
+  "runtime": "GB Studio 4.3.2 · Binjgb from 6a32b1c808b4dbd131ee88bccd5ae81a431aa36f",
+  "compatibility": [
+    "Versioned battery RAM with temporary storage fallback",
+    "Viewport and transfer adapter",
+    "GB Studio debugger excluded"
+  ],
+  "entry": {
+    "path": "gb-studio/index.html",
+    "bytes": 17295,
+    "sha256": "bd2cfdcefcb695c1f8e3cc06c092ceca34f51d13b70a2daf34e02ed5fc9eaa20"
+  },
+  "assets": [
+    {
+      "name": "game.gbc",
+      "path": "gb-studio/game.gbc",
+      "bytes": 131072,
+      "sha256": "1600a61b4f7750323080982fa916281a927ddc5f4981f3a04fa992f4559b77d5"
+    },
+    {
+      "name": "cartridge.js",
+      "path": "shared/e7dbbf9bc7861009/cartridge.js",
+      "bytes": 40104,
+      "sha256": "e7dbbf9bc7861009655097eb328846e1597292b20b48d613b13696ef704806af"
+    },
+    {
+      "name": "binjgb.js",
+      "path": "shared/0d8d628de318d086/binjgb.js",
+      "bytes": 13922,
+      "sha256": "0d8d628de318d0867f223797e16e8d598760ccf7f2c5a23aad12d4e46bc18cac"
+    },
+    {
+      "name": "binjgb.wasm",
+      "path": "shared/69aa17be45fec5fd/binjgb.wasm",
+      "bytes": 98840,
+      "sha256": "69aa17be45fec5fde585af4f39ed850b5d64107ec094a6482f316fef2fe7c945"
+    }
+  ],
+  "notices": [
+    {
+      "path": "gb-studio/Licenses/LICENSE",
+      "bytes": 1073,
+      "sha256": "6fc7dd0727262618eb53594406b778aa4fd4cde9eb1d978736fe7c07b5607e79"
+    },
+    {
+      "path": "gb-studio/Licenses/Binjgb.txt",
+      "bytes": 1251,
+      "sha256": "8989a4626839dcbd6080f76af5aa2154c9bc15914de8902e88a9b78188519b3e"
+    },
+    {
+      "path": "gb-studio/CREDITS.txt",
+      "bytes": 347,
+      "sha256": "dd974d49b156fbbed4c067ad45763171d57071dfb7ca98acd11fbd51ed4dcb29"
+    }
+  ],
+  "downloads": [
+    {
+      "kind": "source",
+      "path": "gb-studio/gb-studio-source.zip",
+      "bytes": 153226,
+      "sha256": "6fab0dde2215fbbd47b22b010c248cf05d8850bf53083c08408fcbe47ac9e9d3"
+    },
+    {
+      "kind": "web",
+      "path": "gb-studio/gb-studio-web.zip",
+      "bytes": 110297,
+      "sha256": "35ce3eb50ed04a1663bad316553dc34e0028cf45370f472cd9342a3bad053268"
+    },
+    {
+      "kind": "rom",
+      "path": "gb-studio/gb-studio-cartridge.gbc",
+      "bytes": 131072,
+      "sha256": "1600a61b4f7750323080982fa916281a927ddc5f4981f3a04fa992f4559b77d5"
+    }
+  ]
+}

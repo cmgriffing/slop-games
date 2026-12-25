@@ -1,0 +1,33 @@
+{
+  "_resourceType": "trigger",
+  "_index": 1,
+  "id": "b1d15c38-be2a-5326-bca1-81adb05f1f14",
+  "symbol": "trigger_japan_E",
+  "prefabId": "",
+  "name": "E",
+  "x": 19,
+  "y": 8,
+  "width": 1,
+  "height": 4,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "fff4c9d2-a6bb-5240-87fc-29fbfb41481f",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "f599aa2d-4317-53fa-9bb0-2e1397269feb",
+        "x": {
+          "type": "number",
+          "value": 2
+        },
+        "y": {
+          "type": "number",
+          "value": 9
+        },
+        "direction": "right",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "leaveScript": []
+}

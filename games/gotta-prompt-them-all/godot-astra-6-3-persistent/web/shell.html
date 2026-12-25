@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b142c">
+  <meta name="description" content="One new graduate, two borrowed AI models and $14. Take on contracts and save the Marigold network in this 3D adventure through San Faro.">
+  <title>$GODOT_PROJECT_NAME</title>
+  $GODOT_HEAD_INCLUDE
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #080e20;
+      color: #fff9e9;
+      font-family: "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body {
+      --screen-height: 100vh;
+      --safe-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
+      --safe-height: calc(var(--screen-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      margin: 0;
+      height: var(--screen-height);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right)
+               env(safe-area-inset-bottom) env(safe-area-inset-left);
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+    @supports (height: 100dvh) {
+      body { --screen-height: 100dvh }
+    }
+    main {
+      /* Size both axes explicitly. A grid item's automatic minimum can exceed
+         the viewport in WebKit when only an aspect ratio is supplied. */
+      width: min(var(--safe-width), var(--safe-height) * 16 / 9);
+      height: min(var(--safe-height), var(--safe-width) * 9 / 16);
+      position: relative;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      outline: none;
+      display: block;
+      touch-action: none;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    canvas:fullscreen { object-fit: fill }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      background: radial-gradient(ellipse 75% 80% at 50% 30%, #192f59, #0b142c 85%);
+      transition: opacity .22s;
+    }
+    #loading.ready { opacity: 0; pointer-events: none }
+    #loading.arrival:not(.ready) { transition: none }
+    .arrival .row { justify-content: center; text-align: center }
+    .arrival progress, .arrival #amount { display: none }
+    .ticket { width: min(88vw, 630px, 104vh); text-align: center }
+    .scene { width: 100%; display: block }
+    .pip { animation: bob 3s ease-in-out infinite }
+    .eyes { transform-origin: 321px 121px; animation: blink 4.8s ease-in-out infinite }
+    @keyframes bob { 50% { transform: translateY(-8px) } }
+    @keyframes blink { 0%, 47%, 51%, 100% { transform: scaleY(1) } 49% { transform: scaleY(.12) } }
+    h1 {
+      margin: .1em auto .72em;
+      font-size: clamp(18px, min(7.2vw, 8.5vh), 46px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -.018em;
+    }
+    strong { color: #ffca39; font-weight: inherit }
+    .progress { width: 81%; margin: auto }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
+      color: #b0c9ea;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: left;
+      font-size: clamp(12px, min(3.6vw, 4.1vh), 17px);
+    }
+    #amount { color: #62e9d1; font-variant-numeric: tabular-nums }
+    progress {
+      display: block;
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      height: clamp(5px, 1.1vh, 9px);
+      border: 0;
+      margin: 0 auto .86em;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: #2a4164;
+      accent-color: #ffca39;
+    }
+    progress::-webkit-progress-bar { background-color: #2a4164 }
+    progress::-webkit-progress-value { background-color: #ffca39; border-radius: 20px; transition: width .14s }
+    progress::-moz-progress-bar { background-color: #ffca39; border-radius: 20px }
+    #problem { width: 90%; margin: auto; line-height: 1.45 }
+    #problem p { margin: 0 auto 1em; max-width: 45ch }
+    #loading.failed { overflow-y: auto; align-content: safe center; padding: 1rem 0 }
+    .failed .scene { max-height: 32vh }
+    button {
+      background: #ffca39;
+      color: #111b34;
+      font: inherit;
+      font-weight: 800;
+      border: none;
+      border-radius: .8rem;
+      padding: .75rem 1.8rem;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 3px solid #fff9e9; outline-offset: 4px }
+    #fullscreen-note {
+      position: fixed;
+      top: max(1em, env(safe-area-inset-top));
+      max-width: 90vw;
+      margin: 0;
+      padding: .7em 1.3em;
+      border: 2px solid #ffca39;
+      border-radius: 1em;
+      background: #111b34;
+      text-align: center;
+      pointer-events: none;
+    }
+    #turn { display: none }
+    @media (orientation: portrait) and (pointer: coarse) {
+      #turn {
+        display: block;
+        position: fixed;
+        bottom: 10%;
+        padding: 0 1em;
+        text-align: center;
+        color: #a9c1e4;
+        font-weight: 600;
+        font-size: 15px;
+        pointer-events: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #loading, .pip, .eyes { animation: none; transition: none }
+      progress::-webkit-progress-value { transition: none }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="canvas" tabindex="0" role="application" aria-label="$GODOT_PROJECT_NAME"
+            aria-describedby="controls screen" aria-busy="true">
+      This game needs a browser with WebGL 2 and WebAssembly.
+    </canvas>
+    <p class="sr-only" id="controls">Use arrow keys to move, Enter to select, Escape to go back, R to follow the current objective, and M for the map.</p>
+    <div class="sr-only" id="screen"></div>
+    <div class="sr-only" id="focus" role="status" aria-atomic="true"></div>
+  </main>
+  <aside id="turn">Turn your device sideways for a larger view.</aside>
+  <p id="fullscreen-note" role="status" hidden>Fullscreen was blocked by your browser. You can keep playing in this window.</p>
+  <section id="loading" aria-labelledby="game">
+    <div class="ticket">
+      <svg class="scene" viewBox="0 0 640 270" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#203766"/><stop offset=".5" stop-color="#4b69ad"/>
+            <stop offset=".81" stop-color="#fa8972"/><stop offset="1" stop-color="#ffcb72"/>
+          </linearGradient>
+          <clipPath id="horizon"><path d="M45 208Q85 62 178 82Q239 18 335 22Q457 24 508 129Q563 113 606 208Z"/></clipPath>
+          <path id="star" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+          <g id="tower">
+            <path fill="#e45a48" d="M-11 209L-7 77H-2L-3 209M3 209L2 77H7L11 209Z"/>
+            <path stroke="#e45a48" stroke-width="5" d="M-6 84H6M-6 96H6M-7 136H7M-7 168H7"/>
+            <path stroke="#ffbc7c" stroke-width="2" d="M-8 77L-11 202M4 77L5 186"/>
+            <circle cy="74" cx="-5" r="2" fill="#ffdb72"/><circle cy="74" cx="5" r="2" fill="#ffdb72"/>
+          </g>
+        </defs>
+        <g clip-path="url(#horizon)">
+          <path d="M0 0H640V208H0Z" fill="url(#sky)"/>
+          <circle cx="409" cy="170" r="64" fill="#ffeeb6"/>
+          <path fill="#ffc8aa" d="M53 142H150Q145 137 138 138Q130 121 115 134Q100 123 91 138ZM394 119H533Q527 112 511 113Q502 110 497 112Q474 87 453 110Q442 104 430 116Z"/>
+          <path d="M25 173Q89 136 136 167T253 169T366 182Q451 142 534 164T625 158V211H25" fill="#966b91"/>
+          <path d="M0 210V149H98V164H122V154H137V119L141 106L146 119V169H166V162H199V179H242V166H264V161H281V147H306V190H363V176H379V156H395V173H415V149H424L441 123L452 151V188H493V174H502V138H538V169H554V156H593V186H640V210Z" fill="#424875"/>
+          <path stroke="#ffbd77" stroke-width="3" stroke-dasharray="4 5" d="M65 171h56m32 2h49m48 3h51m-19-11h21m209-16h22m-22 10h22m-22 10h22M366 182h66"/>
+        </g>
+        <g fill="none" stroke="#ff8661" stroke-width="3">
+          <path d="M84 188Q140 163 187 85Q319 246 476 85Q516 153 577 188"/>
+          <path stroke-width="1.6" d="M114 171V189M135 151V189M154 132V189M173 106V189M204 105V189M222 121V189M240 134V189M258 145V189M276 153V189M294 159V189M312 163V189M330 165V189M348 164V189M366 161V189M384 156V189M402 147V189M420 137V189M438 123V189M456 108V189M491 107V189M511 133V189M531 154V189M551 173V189"/>
+        </g>
+        <use href="#tower" x="187"/><use href="#tower" x="476"/>
+        <path d="M35 189H610" stroke="#a83446" stroke-width="8"/>
+        <path d="M35 186H609" stroke="#ffaf6b" stroke-width="3"/>
+        <path d="M32 211L86 180L128 199L176 206H333L377 196L393 203L476 211L568 181L619 211Z" fill="#192d54"/>
+        <g stroke-linecap="round" stroke-width="4">
+          <path stroke="#5bb5d1" d="M47 212H182M215 212H276M286 212H523M549 212H594M123 223H244M303 226H357M230 238H274M365 240H416M470 225H518M288 250H345" />
+          <path stroke="#ffc077" d="M357 212H450M327 219H418M372 226H440M350 233H402M347 247H364M387 258H396"/>
+          <path stroke="#395583" d="M169 232H217M173 243H189M244 251H258M424 232H466M494 238H512M541 221H577"/>
+        </g>
+        <g fill="#ffca39">
+          <use href="#star" x="144" y="56"/><use href="#star" x="527" y="64"/><use href="#star" x="238" y="94"/>
+          <use href="#star" x="403" y="37"/><use href="#star" x="95" y="100"/>
+          <circle cx="434" cy="57" r="2.5"/><circle cx="207" cy="44" r="2"/><circle cx="537" cy="82" r="2.5"/>
+        </g>
+        <g class="pip">
+          <g transform="rotate(-8 320 108)" stroke="#101e3b" stroke-width="5" stroke-linejoin="round">
+            <path d="M274 103Q230 60 224 77Q222 94 256 112Q222 94 232 114Q237 127 272 122M359 101Q395 57 405 69Q413 86 383 106Q413 89 406 109Q399 127 368 123" fill="#6ff3d9"/>
+            <path d="M300 85L282 42" stroke="#fff4d4" stroke-width="6"/>
+            <circle cx="282" cy="42" r="11" fill="#ffca39"/>
+            <rect x="253" y="93" width="134" height="44" rx="16" fill="#ff892e"/>
+            <rect x="265" y="65" width="110" height="91" rx="34" fill="#e4cb96"/>
+            <rect x="268" y="68" width="104" height="79" rx="31" fill="#fff9e9" stroke="none"/>
+            <rect x="276" y="82" width="89" height="58" rx="24" fill="#172c4b"/>
+            <path d="M287 102Q291 91 303 91" stroke-linecap="round" stroke-width="3" stroke="#355679" fill="none"/>
+            <path class="eyes" d="M300 104V120M341 104V120" stroke="#68ffe3" stroke-width="12" stroke-linecap="round"/>
+            <path d="M307 163H332" stroke-linecap="round" stroke="#65f9dc"/>
+          </g>
+        </g>
+      </svg>
+      <h1 id="game">Gotta <strong>Prompt</strong> Them All</h1>
+      <noscript>Enable JavaScript to play.</noscript>
+      <div class="progress" id="download" hidden>
+        <progress aria-label="Game download" value="0" max="100"></progress>
+        <div class="row">
+          <span role="status" id="message">Loading San Faro…</span>
+          <span id="amount"></span>
+        </div>
+      </div>
+      <div id="problem" hidden>
+        <p role="alert"></p>
+        <button type="button">Try again</button>
+      </div>
+    </div>
+  </section>
+  <script src="$GODOT_URL"></script>
+  <script>
+  (() => {
+    "use strict";
+    const config = $GODOT_CONFIG;
+    const threads = $GODOT_THREADS_ENABLED;
+    const canvas = document.querySelector("canvas");
+    const loading = document.getElementById("loading");
+    const download = document.getElementById("download");
+    const bar = document.querySelector("progress");
+    const amount = document.getElementById("amount");
+    const message = document.getElementById("message");
+    const problem = document.getElementById("problem");
+    const screen = document.getElementById("screen");
+    const focus = document.getElementById("focus");
+    const retry = problem.querySelector("button");
+
+    loading.addEventListener("transitionend", event => {
+      if (event.target === loading && loading.classList.contains("ready")) loading.hidden = true;
+    });
+
+    function fail(description) {
+      if (!problem.hidden) return;
+      loading.hidden = false;
+      loading.removeAttribute("aria-hidden");
+      loading.classList.remove("ready");
+      loading.classList.add("failed");
+      download.hidden = true;
+      problem.querySelector("p").textContent = description;
+      problem.hidden = false;
+      retry.focus();
+    }
+    retry.addEventListener("click", () => location.reload());
+
+    // Keep the game frame sharp on high-DPI screens without rendering at 4K.
+    // Godot reads the real drawing buffer size and maps inputs via the CSS bounds.
+    function resize() {
+      const {width, height} = canvas.getBoundingClientRect();
+      if (!width || !height) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 1600 / width, 900 / height);
+      const w = Math.round(width * ratio);
+      const h = Math.round(height * ratio);
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    document.addEventListener("fullscreenchange", resize);
+    const note = document.getElementById("fullscreen-note");
+    let noteTimer;
+    function denied() {
+      note.hidden = false;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => { note.hidden = true }, 4200);
+    }
+    document.addEventListener("fullscreenerror", denied);
+    document.addEventListener("webkitfullscreenerror", denied);
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+    canvas.addEventListener("contextmenu", event => event.preventDefault());
+    canvas.addEventListener("webglcontextlost", () => {
+      fail("The browser lost its graphics connection. Reload to return to the last checkpoint.");
+    });
+    // Let the browser handle shortcuts such as opening a tab or reloading.
+    window.addEventListener("keydown", event => {
+      if (event.target === canvas && (event.metaKey || event.ctrlKey || event.altKey)) {
+        event.stopPropagation();
+      }
+    }, true);
+
+    function progress(bytes, total) {
+      if (!total) return;
+      bar.value = Math.min(100, Math.floor(100 * bytes / total));
+      amount.textContent = bar.value + "%";
+      if (bytes >= total) message.textContent = "Opening the Marigold line…";
+    }
+
+    // Publish only visible text. The page cannot issue commands or edit a career.
+    window.Marigold = {
+      fullscreen: Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled),
+      enter(district) {
+        if (!problem.hidden) return;
+        canvas.setAttribute("aria-busy", "true");
+        canvas.dataset.screen = "arrival";
+        loading.classList.add("arrival");
+        loading.classList.remove("ready");
+        loading.hidden = false;
+        loading.removeAttribute("aria-hidden");
+        document.getElementById("game").textContent = district;
+        message.textContent = "Preparing the streets and lighting. Your first visit may take a minute.";
+      },
+      show(mode, text, selected) {
+        if (canvas.getAttribute("aria-busy") === "true" && problem.hidden) {
+          canvas.setAttribute("aria-busy", "false");
+          loading.classList.add("ready");
+          loading.setAttribute("aria-hidden", "true");
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) loading.hidden = true;
+        }
+        if (canvas.dataset.screen !== mode) {
+          note.hidden = true;
+          canvas.dataset.screen = mode;
+        }
+        if (screen.textContent !== text) screen.textContent = text;
+        if (focus.textContent !== selected) focus.textContent = selected;
+      }
+    };
+
+    async function start() {
+      if (location.protocol === "file:") {
+        fail("Open the game through a web server. From the extracted folder run python3 -m http.server 8068 --bind 127.0.0.1 and visit http://127.0.0.1:8068/.");
+        return;
+      }
+      if (typeof Engine === "undefined") {
+        fail("The game engine didn’t download. Check your connection and make sure all the export files are together.");
+        return;
+      }
+      const missing = Engine.getMissingFeatures({threads});
+      if (typeof WebAssembly === "undefined") missing.push("WebAssembly");
+      if (missing.length) {
+        fail("This browser can’t start the game. " + missing.join(" ") +
+             " Try a current browser with hardware acceleration enabled.");
+        return;
+      }
+      download.hidden = false;
+      const engine = new Engine(config);
+      await engine.startGame({
+        canvas,
+        onProgress: progress,
+        onExit: () => fail("The game stopped. Reload to return to your last checkpoint.")
+      });
+    }
+    start().catch(error => {
+      console.error(error);
+      fail("San Faro couldn’t load. Check your connection and try again. If the problem continues, check that the game files are complete.");
+    });
+  })();
+  </script>
+</body>
+</html>

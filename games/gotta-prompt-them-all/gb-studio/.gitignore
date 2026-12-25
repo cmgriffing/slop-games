@@ -1,0 +1,16 @@
+# Local emulator data
+/save-states/
+*.sav
+*.ram
+*.state
+*.gbstate.json
+
+# Keep the campaign ROM used by the regression tests
+/build/*
+!/build/GottaPrompt.gbc
+
+# Editor and test caches
+.DS_Store
+__pycache__/
+*.py[cod]
+*.gbsproj.bak

@@ -1,0 +1,176 @@
+[
+  {
+    "id": 1,
+    "name": "SMALL DASHBOARD",
+    "goal": 130,
+    "difficulty": 3,
+    "temperament": 10,
+    "reward": 90,
+    "w": [
+      70,
+      20,
+      40,
+      40,
+      0,
+      0,
+      0
+    ],
+    "req": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "intro": [
+      "FREELANCE CLIENT",
+      "Build a dashboard.\nNeeds code + design.\nReward: 90 credits."
+    ]
+  },
+  {
+    "id": 2,
+    "name": "MENU IMAGES",
+    "goal": 130,
+    "difficulty": 3,
+    "temperament": 11,
+    "reward": 120,
+    "w": [
+      0,
+      20,
+      20,
+      50,
+      80,
+      0,
+      0
+    ],
+    "req": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "intro": [
+      "RESTAURANT OWNER",
+      "Generate menu art.\nIMAGE OUTPUT needed.\nReward: 120 credits."
+    ]
+  },
+  {
+    "id": 3,
+    "name": "PODCAST EDIT",
+    "goal": 140,
+    "difficulty": 3,
+    "temperament": 9,
+    "reward": 140,
+    "w": [
+      0,
+      30,
+      30,
+      0,
+      0,
+      90,
+      0
+    ],
+    "req": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "intro": [
+      "PROJECT MANAGER",
+      "Clean a podcast.\nAUDIO IN + OUT.\nReward: 140 credits."
+    ]
+  },
+  {
+    "id": 4,
+    "name": "REVIEW FOOTAGE",
+    "goal": 110,
+    "difficulty": 3,
+    "temperament": 10,
+    "reward": 260,
+    "w": [
+      0,
+      40,
+      30,
+      0,
+      20,
+      0,
+      80
+    ],
+    "req": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "intro": [
+      "LAUNCH CO / TASK 1",
+      "Review our footage.\nVIDEO INPUT needed.\nThen make a trailer."
+    ]
+  },
+  {
+    "id": 6,
+    "name": "LAUNCH TRAILER",
+    "goal": 150,
+    "difficulty": 4,
+    "temperament": 11,
+    "reward": 260,
+    "w": [
+      0,
+      20,
+      30,
+      60,
+      0,
+      20,
+      90
+    ],
+    "req": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "intro": [
+      "LAUNCH CO / TASK 2",
+      "Make the trailer.\nVIDEO + AUDIO OUT.\nQuota carries over."
+    ]
+  },
+  {
+    "id": 5,
+    "name": "HACKATHON BUILD",
+    "goal": 180,
+    "difficulty": 4,
+    "temperament": 10,
+    "reward": 300,
+    "w": [
+      90,
+      40,
+      60,
+      30,
+      0,
+      0,
+      0
+    ],
+    "req": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "intro": [
+      "RIVAL DEV: MORGAN",
+      "Race to ship an app.\nTheir model is fast.\nTheir budget is 90."
+    ]
+  }
+]

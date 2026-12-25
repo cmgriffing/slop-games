@@ -1,0 +1,206 @@
+{
+  "deepseek/deepseek-chat-v3-0324": {
+    "name": "DeepSeek V3",
+    "provider": "deepseek",
+    "price": 0,
+    "rate": 1.35,
+    "tps": 32,
+    "stats": {
+      "coding": 6.4,
+      "knowledge": 5.2,
+      "tool": 4.3,
+      "design": 4.5,
+      "image": 0,
+      "audio": 0,
+      "video": 0,
+      "consistency": 6.1
+    },
+    "inputs": [
+      "text"
+    ],
+    "outputs": [
+      "text"
+    ],
+    "efforts": [
+      "standard"
+    ]
+  },
+  "openai/gpt-oss-20b": {
+    "name": "gpt-oss-20b",
+    "provider": "openai",
+    "price": 0,
+    "rate": 2.15,
+    "tps": 39,
+    "stats": {
+      "coding": 6.8,
+      "knowledge": 6.2,
+      "tool": 6.1,
+      "design": 4.2,
+      "image": 0,
+      "audio": 0,
+      "video": 0,
+      "consistency": 6.8
+    },
+    "inputs": [
+      "text"
+    ],
+    "outputs": [
+      "text"
+    ],
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ]
+  },
+  "google/gemini-2.5-flash-lite": {
+    "name": "Gemini Flash Lite",
+    "provider": "google",
+    "price": 18,
+    "rate": 1.7,
+    "tps": 52,
+    "stats": {
+      "coding": 5.5,
+      "knowledge": 6.8,
+      "tool": 5.2,
+      "design": 6.1,
+      "image": 6.8,
+      "audio": 6.1,
+      "video": 5.7,
+      "consistency": 6.3
+    },
+    "inputs": [
+      "text",
+      "image",
+      "file",
+      "audio",
+      "video"
+    ],
+    "outputs": [
+      "text"
+    ],
+    "efforts": [
+      "standard"
+    ]
+  },
+  "google/gemini-3.1-flash-image": {
+    "name": "Gemini Flash Image",
+    "provider": "google",
+    "price": 32,
+    "rate": 3.3,
+    "tps": 39,
+    "stats": {
+      "coding": 5.8,
+      "knowledge": 6.7,
+      "tool": 5.7,
+      "design": 8.5,
+      "image": 8.9,
+      "audio": 0,
+      "video": 0,
+      "consistency": 7.5
+    },
+    "inputs": [
+      "image",
+      "text"
+    ],
+    "outputs": [
+      "image",
+      "text"
+    ],
+    "efforts": [
+      "none",
+      "minimal",
+      "high"
+    ]
+  },
+  "openai/gpt-audio-mini": {
+    "name": "GPT Audio Mini",
+    "provider": "openai",
+    "price": 38,
+    "rate": 2.6,
+    "tps": 42,
+    "stats": {
+      "coding": 5.3,
+      "knowledge": 6.1,
+      "tool": 5.5,
+      "design": 5.5,
+      "image": 0,
+      "audio": 8.4,
+      "video": 0,
+      "consistency": 7.1
+    },
+    "inputs": [
+      "text",
+      "audio"
+    ],
+    "outputs": [
+      "text",
+      "audio"
+    ],
+    "efforts": [
+      "standard"
+    ]
+  },
+  "anthropic/claude-sonnet-4.6": {
+    "name": "Claude Sonnet 4.6",
+    "provider": "anthropic",
+    "price": 52,
+    "rate": 4.1,
+    "tps": 47,
+    "stats": {
+      "coding": 9.2,
+      "knowledge": 8.6,
+      "tool": 8.9,
+      "design": 8.2,
+      "image": 8.5,
+      "audio": 0,
+      "video": 0,
+      "consistency": 9.1
+    },
+    "inputs": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputs": [
+      "text"
+    ],
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "max"
+    ]
+  },
+  "google/gemini-omni-1.2-flash": {
+    "name": "Gemini Omni Flash",
+    "provider": "google",
+    "price": 59,
+    "rate": 4.3,
+    "tps": 47,
+    "stats": {
+      "coding": 7.7,
+      "knowledge": 7.5,
+      "tool": 7.3,
+      "design": 8.6,
+      "image": 8.1,
+      "audio": 0,
+      "video": 8.8,
+      "consistency": 8.2
+    },
+    "inputs": [
+      "text",
+      "image",
+      "video"
+    ],
+    "outputs": [
+      "text",
+      "video"
+    ],
+    "efforts": [
+      "low",
+      "high"
+    ]
+  }
+}

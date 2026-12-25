@@ -1,0 +1,111 @@
+{
+  "group": "gotta-prompt-them-all",
+  "id": "godot-astra-6-2-oneshot",
+  "revision": "fb9b90db9025b20109f5918ee8f66a665c76f4ba574e4731c2d826f9abf85182",
+  "player": "godot",
+  "runtime": "Godot 4.7.2 · Compatibility · single-threaded",
+  "compatibility": [
+    "Versioned user directory and IndexedDB",
+    "Viewport and transfer adapter",
+    "Shared gzip runtime",
+    "Web preset, ETC2/ASTC import and 16:10 canvas shell in staging"
+  ],
+  "entry": {
+    "path": "godot-astra-6-2-oneshot/index.html",
+    "bytes": 11456,
+    "sha256": "ee0db34e9e25a73fac2e5bc4743f6b4ef0767b92005f10f53e7d1ba05c9a3afb"
+  },
+  "assets": [
+    {
+      "name": "index.wasm",
+      "path": "shared/2862a06f11ad1579/index.wasm.gz.bin",
+      "bytes": 10054758,
+      "sha256": "2862a06f11ad1579c4ceb764f724013c1e62f8916d5d8d237fe5ee209c76f56e",
+      "decoded": {
+        "path": "index.wasm",
+        "bytes": 39514754,
+        "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+      }
+    },
+    {
+      "name": "index.pck",
+      "path": "godot-astra-6-2-oneshot/index.pck.gz.bin",
+      "bytes": 16969872,
+      "sha256": "e8e31d05b05f31012e27ae444dc1946b7c97c07eb6435a2b6c63eeb23abe671f",
+      "decoded": {
+        "path": "index.pck",
+        "bytes": 16996904,
+        "sha256": "f91f2052ef001075fe06de1a286028bbb94515f8988b16a75435d3e7a114aa9e"
+      }
+    },
+    {
+      "name": "index.audio.worklet.js",
+      "path": "shared/5b476a9c9ce642c0/index.audio.worklet.js",
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    {
+      "name": "index.audio.position.worklet.js",
+      "path": "shared/be33985bc7160d6b/index.audio.position.worklet.js",
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    {
+      "name": "index.js",
+      "path": "shared/9b790d8872879df3/index.js",
+      "bytes": 279877,
+      "sha256": "9b790d8872879df3ad3ecbe037fbbd6ff672ae512084a35a9baf8af18f29dbb1"
+    }
+  ],
+  "notices": [
+    {
+      "path": "godot-astra-6-2-oneshot/Licenses/LICENSE",
+      "bytes": 1071,
+      "sha256": "fc83d2480d4f445d85e2adc4c12f014def74a58340a31c84b71cdece3762ed8b"
+    },
+    {
+      "path": "godot-astra-6-2-oneshot/Licenses/barlowsemicondensed-OFL.txt",
+      "bytes": 4377,
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+    },
+    {
+      "path": "godot-astra-6-2-oneshot/Licenses/dmsans-OFL.txt",
+      "bytes": 4482,
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
+    },
+    {
+      "path": "godot-astra-6-2-oneshot/Licenses/ibmplexmono-OFL.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "path": "godot-astra-6-2-oneshot/Licenses/Lobe-Icons.txt",
+      "bytes": 1064,
+      "sha256": "add9d7531d1b21646317a8958e38fc727506fa39d24bdecb44154d943c82753a"
+    },
+    {
+      "path": "godot-astra-6-2-oneshot/Licenses/Godot.txt",
+      "bytes": 92691,
+      "sha256": "8912b17204dfc88edaecca57482a5e7fbc5d1ca214b75f950fbad6bd3b2b0785"
+    },
+    {
+      "path": "godot-astra-6-2-oneshot/CREDITS.txt",
+      "bytes": 405,
+      "sha256": "5e93035474392530782f657ba7f190900ec26b80606dc29f2bcfd05d7aaf8642"
+    }
+  ],
+  "downloads": [
+    {
+      "kind": "source",
+      "path": "godot-astra-6-2-oneshot/godot-astra-6-2-oneshot-source.zip",
+      "bytes": 6466601,
+      "sha256": "39e3d8f74529be29699e7691e17fd5c9d6014bc2fc0211d61ff835a049272441"
+    },
+    {
+      "kind": "web",
+      "path": "godot-astra-6-2-oneshot/godot-astra-6-2-oneshot-web.zip",
+      "bytes": 27142883,
+      "sha256": "6eeb0f79148d47d5cfe5b1987b028e3b1491fbb5223bdff3bcda2e0bd2510305"
+    }
+  ]
+}

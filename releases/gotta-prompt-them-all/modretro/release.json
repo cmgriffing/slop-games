@@ -1,0 +1,80 @@
+{
+  "group": "gotta-prompt-them-all",
+  "id": "modretro",
+  "revision": "6a32b1c808b4dbd131ee88bccd5ae81a431aa36f",
+  "player": "binjgb",
+  "runtime": "GB Studio 4.3.2 · Binjgb from 6a32b1c808b4dbd131ee88bccd5ae81a431aa36f",
+  "compatibility": [
+    "Versioned battery RAM with temporary storage fallback",
+    "Viewport and transfer adapter",
+    "GB Studio debugger excluded"
+  ],
+  "entry": {
+    "path": "modretro/index.html",
+    "bytes": 17293,
+    "sha256": "c1009d54b654d6738f0828a419b7b5c4f1c9a936efcf6cb91cac587f6ccb4f6e"
+  },
+  "assets": [
+    {
+      "name": "game.gbc",
+      "path": "modretro/game.gbc",
+      "bytes": 131072,
+      "sha256": "8783819f4f59dc51c1602a668d2ed3c0888f63b4435d2d9518cafd314916d093"
+    },
+    {
+      "name": "cartridge.js",
+      "path": "shared/e7dbbf9bc7861009/cartridge.js",
+      "bytes": 40104,
+      "sha256": "e7dbbf9bc7861009655097eb328846e1597292b20b48d613b13696ef704806af"
+    },
+    {
+      "name": "binjgb.js",
+      "path": "shared/0d8d628de318d086/binjgb.js",
+      "bytes": 13922,
+      "sha256": "0d8d628de318d0867f223797e16e8d598760ccf7f2c5a23aad12d4e46bc18cac"
+    },
+    {
+      "name": "binjgb.wasm",
+      "path": "shared/69aa17be45fec5fd/binjgb.wasm",
+      "bytes": 98840,
+      "sha256": "69aa17be45fec5fde585af4f39ed850b5d64107ec094a6482f316fef2fe7c945"
+    }
+  ],
+  "notices": [
+    {
+      "path": "modretro/Licenses/LICENSE",
+      "bytes": 1073,
+      "sha256": "6fc7dd0727262618eb53594406b778aa4fd4cde9eb1d978736fe7c07b5607e79"
+    },
+    {
+      "path": "modretro/Licenses/Binjgb.txt",
+      "bytes": 1251,
+      "sha256": "8989a4626839dcbd6080f76af5aa2154c9bc15914de8902e88a9b78188519b3e"
+    },
+    {
+      "path": "modretro/CREDITS.txt",
+      "bytes": 357,
+      "sha256": "6ed6b601cb28a5ca66fc00ff4984e11ac6133a9ce2946e5df2ab3421744ef794"
+    }
+  ],
+  "downloads": [
+    {
+      "kind": "source",
+      "path": "modretro/modretro-source.zip",
+      "bytes": 235207,
+      "sha256": "7a263bd5aa98eaa419f4b43f95e29ce172df071bb709491250232ceb54ecfc8b"
+    },
+    {
+      "kind": "web",
+      "path": "modretro/modretro-web.zip",
+      "bytes": 103274,
+      "sha256": "a0ebd8d9a3ce462c3ab80fe2a08037ee42567634fbc62a1110b67d96cad5fc5e"
+    },
+    {
+      "kind": "rom",
+      "path": "modretro/modretro-cartridge.gbc",
+      "bytes": 131072,
+      "sha256": "d2f621bb08b05ce7e376f910c37a17c72db5998a3b7b31b988b2c11649bcb7bf"
+    }
+  ]
+}

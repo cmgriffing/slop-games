@@ -1,0 +1,199 @@
+{
+  "_resourceType": "actor",
+  "id": "7bc1073d-b904-5f02-95f0-12eb7eb64122",
+  "_index": 2,
+  "name": "Project Manager",
+  "symbol": "actor_audio_pm",
+  "x": 15,
+  "y": 6,
+  "coordinateType": "tiles",
+  "direction": "down",
+  "spriteSheetId": "a5cde93f-da2d-5bde-8b83-0473e7b3a4fb",
+  "paletteId": "",
+  "frame": 0,
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "script": [
+    {
+      "id": "d9f6f12b-7697-5aa0-9df3-ffdbaf02f24a",
+      "command": "EVENT_GROUP",
+      "args": {},
+      "children": {
+        "true": [
+          {
+            "id": "ebaa0a2a-7a2d-5aec-a7da-bb0bb7606e22",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Clean our podcast.\nAUDIO IN + OUT.\nReward: 140 credits.",
+              "speedIn": -3,
+              "speedOut": -3,
+              "textHeight": 3,
+              "minHeight": 4,
+              "maxHeight": 5
+            }
+          },
+          {
+            "id": "24ab8bf2-dcca-5770-a17c-ba1507edc043",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "and",
+                "valueA": {
+                  "type": "eq",
+                  "valueA": {
+                    "type": "variable",
+                    "value": "10"
+                  },
+                  "valueB": {
+                    "type": "number",
+                    "value": 0
+                  }
+                },
+                "valueB": {
+                  "type": "eq",
+                  "valueA": {
+                    "type": "variable",
+                    "value": "11"
+                  },
+                  "valueB": {
+                    "type": "number",
+                    "value": 0
+                  }
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "4f4efd15-4a76-5989-85d4-401f10085158",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "You need AUDIO\nINPUT and OUTPUT.\nTry ECHO at MODELS.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                },
+                {
+                  "id": "f5e0e780-4360-5b0d-928c-30ee040cacd0",
+                  "command": "EVENT_STOP",
+                  "args": {}
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "5291141a-0259-5a74-8c70-4b7b4bebbcb8",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "14"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "8a070e95-0460-53bb-9dc7-528a2a275e21",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Contract delivered.\nRepeat work pays\nthe same reward.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "6d9a46b8-f408-59dd-a9c3-bec2a1f8b554",
+            "command": "EVENT_MENU",
+            "args": {
+              "variable": "1",
+              "items": 2,
+              "layout": "menu",
+              "cancelOnB": false,
+              "option1": "TAKE JOB",
+              "option2": "LATER"
+            }
+          },
+          {
+            "id": "ee045982-35a8-59ab-b058-4bb606e3eb87",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "067a1b9b-9e48-58d5-a4b8-4d41c7fdf0b3",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "3",
+                    "value": {
+                      "type": "number",
+                      "value": 3
+                    }
+                  }
+                },
+                {
+                  "id": "f8a4e8e9-1612-5fcb-a787-51696a0d23d7",
+                  "command": "EVENT_SWITCH_SCENE",
+                  "args": {
+                    "sceneId": "e33bc639-0a8d-5680-84f9-6add7c468c27",
+                    "x": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "direction": "up",
+                    "fadeSpeed": 1
+                  }
+                }
+              ],
+              "false": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

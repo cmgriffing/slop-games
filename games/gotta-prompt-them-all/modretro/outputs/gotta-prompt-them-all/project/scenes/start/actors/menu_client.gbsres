@@ -1,0 +1,199 @@
+{
+  "_resourceType": "actor",
+  "id": "5442ca5c-0a3b-5749-a6ab-429bb5259550",
+  "_index": 1,
+  "name": "Restaurant Owner",
+  "symbol": "actor_menu_client",
+  "x": 9,
+  "y": 6,
+  "coordinateType": "tiles",
+  "direction": "down",
+  "spriteSheetId": "a5cde93f-da2d-5bde-8b83-0473e7b3a4fb",
+  "paletteId": "",
+  "frame": 0,
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "script": [
+    {
+      "id": "ec5e5b51-9435-5b95-a880-9b0cb4dd00a2",
+      "command": "EVENT_GROUP",
+      "args": {},
+      "children": {
+        "true": [
+          {
+            "id": "a12d0fd7-29a6-5e59-b96d-e5cb13741b81",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Need new menu art.\nIMAGE OUTPUT.\nReward: 120 credits.",
+              "speedIn": -3,
+              "speedOut": -3,
+              "textHeight": 3,
+              "minHeight": 4,
+              "maxHeight": 5
+            }
+          },
+          {
+            "id": "4da7323a-94ce-52d6-bc90-50dbb40c5b69",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "and",
+                "valueA": {
+                  "type": "eq",
+                  "valueA": {
+                    "type": "variable",
+                    "value": "9"
+                  },
+                  "valueB": {
+                    "type": "number",
+                    "value": 0
+                  }
+                },
+                "valueB": {
+                  "type": "eq",
+                  "valueA": {
+                    "type": "variable",
+                    "value": "11"
+                  },
+                  "valueB": {
+                    "type": "number",
+                    "value": 0
+                  }
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "2279349c-097e-5eb6-a6d6-493250c4d5cb",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "You need an IMAGE\nOUTPUT model. Recruit\nMUSE at MODELS.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                },
+                {
+                  "id": "ecaf67aa-5c05-589b-8ff7-7f8395d2da51",
+                  "command": "EVENT_STOP",
+                  "args": {}
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "efe901da-5596-50b6-8fda-fd8add5b5801",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "13"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "622cfd30-dbda-5b24-8c31-fbee5584fb01",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Contract delivered.\nRepeat work pays\nthe same reward.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "868704d7-a9a0-5811-b241-d2b05f58960e",
+            "command": "EVENT_MENU",
+            "args": {
+              "variable": "1",
+              "items": 2,
+              "layout": "menu",
+              "cancelOnB": false,
+              "option1": "TAKE JOB",
+              "option2": "LATER"
+            }
+          },
+          {
+            "id": "05a86889-6c02-568d-b8aa-a10f4b79497f",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "85e8b264-971f-5165-800e-d3d04c176bff",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "3",
+                    "value": {
+                      "type": "number",
+                      "value": 2
+                    }
+                  }
+                },
+                {
+                  "id": "81426f65-864c-5fb6-841c-e1a6c3680c3e",
+                  "command": "EVENT_SWITCH_SCENE",
+                  "args": {
+                    "sceneId": "e33bc639-0a8d-5680-84f9-6add7c468c27",
+                    "x": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "direction": "up",
+                    "fadeSpeed": 1
+                  }
+                }
+              ],
+              "false": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

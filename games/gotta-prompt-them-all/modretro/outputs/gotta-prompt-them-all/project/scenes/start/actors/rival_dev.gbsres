@@ -1,0 +1,190 @@
+{
+  "_resourceType": "actor",
+  "id": "2c08e5a1-1781-54e2-a7ba-d65f4f1c9c19",
+  "_index": 7,
+  "name": "Morgan Rival Developer",
+  "symbol": "actor_rival_dev",
+  "x": 15,
+  "y": 16,
+  "coordinateType": "tiles",
+  "direction": "down",
+  "spriteSheetId": "a5cde93f-da2d-5bde-8b83-0473e7b3a4fb",
+  "paletteId": "",
+  "frame": 0,
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "script": [
+    {
+      "id": "011525e3-ee4d-5ff4-878c-cf3dc3e7a85d",
+      "command": "EVENT_GROUP",
+      "args": {},
+      "children": {
+        "true": [
+          {
+            "id": "eb702635-4fec-50ed-a31e-e3964aba22fc",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "16"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "84164ab1-7ede-5037-9a5b-f3198ebc505a",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "HACKATHON CHAMPION!\nYou shipped faster\nand kept costs down.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                },
+                {
+                  "id": "bcc74b2e-9ad6-58ba-91a0-1978ca8bf82a",
+                  "command": "EVENT_STOP",
+                  "args": {}
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "e0a0d365-1648-5d00-b072-a05deb84aa91",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "MORGAN / RIVAL DEV\nI have a powerful\nmodel and 90 credits.",
+              "speedIn": -3,
+              "speedOut": -3,
+              "textHeight": 3,
+              "minHeight": 4,
+              "maxHeight": 5
+            }
+          },
+          {
+            "id": "cd9091fe-3e53-544a-8d2f-910331719165",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "15"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "9d91748b-0079-5706-8270-cf2f2668e109",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Earn the LAUNCH CO\nbadge first. Then\nwe can race to ship.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                },
+                {
+                  "id": "beb882a8-7b2e-560c-871c-2228ebf81aef",
+                  "command": "EVENT_STOP",
+                  "args": {}
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "a137a692-9693-52f8-9b0b-9b31d775e6d6",
+            "command": "EVENT_MENU",
+            "args": {
+              "variable": "1",
+              "items": 2,
+              "layout": "menu",
+              "cancelOnB": false,
+              "option1": "BATTLE",
+              "option2": "LATER"
+            }
+          },
+          {
+            "id": "78caaea0-b96c-59e9-ae6b-7ca77d76d4de",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "efbd54db-c7ff-56d9-8f5e-27f53d869446",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "3",
+                    "value": {
+                      "type": "number",
+                      "value": 5
+                    }
+                  }
+                },
+                {
+                  "id": "af3e21af-7380-52dc-9115-9905ae68566c",
+                  "command": "EVENT_SWITCH_SCENE",
+                  "args": {
+                    "sceneId": "e33bc639-0a8d-5680-84f9-6add7c468c27",
+                    "x": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "direction": "up",
+                    "fadeSpeed": 1
+                  }
+                }
+              ],
+              "false": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

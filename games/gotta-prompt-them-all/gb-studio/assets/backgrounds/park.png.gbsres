@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "b9031533-c60b-51dc-91c5-264e50a8224a",
+  "name": "Park",
+  "symbol": "bg_park",
+  "tileColors": "013c+02b+019+02b+019+02b+067+012+02b+067+012+02b+067+015+06f+032+013+06f+072+013+06f+072+012+0610+032+015+06b+01c+034+06!01f+034+06!019+063+013+034+06!013+062+01a+03!072+03!0110+03!072+03!018+",
+  "filename": "park.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

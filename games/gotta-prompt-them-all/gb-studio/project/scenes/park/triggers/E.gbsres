@@ -1,0 +1,33 @@
+{
+  "_resourceType": "trigger",
+  "_index": 0,
+  "id": "a8a6651c-07ba-5037-a6c0-223994aa99d8",
+  "symbol": "trigger_park_E",
+  "prefabId": "",
+  "name": "E",
+  "x": 19,
+  "y": 8,
+  "width": 1,
+  "height": 4,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "bbb9f137-0a8d-5df5-977b-eabaa9404afc",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "3b99d71e-76ec-548b-967a-8bd72310d5e3",
+        "x": {
+          "type": "number",
+          "value": 2
+        },
+        "y": {
+          "type": "number",
+          "value": 9
+        },
+        "direction": "right",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "leaveScript": []
+}

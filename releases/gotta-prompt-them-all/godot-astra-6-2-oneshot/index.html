@@ -1,0 +1,247 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Gotta Prompt Them All</title></head><body><canvas tabindex="0" id="one-shot" aria-label="Mission District"></canvas><style>:root{--ratio:(16 / 10)}
+html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#090910; color:#fff; touch-action:none; }
+[hidden] { display:none !important }
+#game canvas, #one-shot {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:block;
+  width:min(100vw, 100vh * var(--ratio)); height:min(100vh, 100vw / var(--ratio));
+  outline:0; touch-action:none;
+}
+#game canvas { image-rendering:pixelated }
+#startup, #storage { font:600 16px/1.5 system-ui, sans-serif; text-align:center; position:fixed; z-index:5 }
+#startup { inset:0; background:#090910; display:grid; place-content:center; gap:1rem; justify-items:center; padding:1rem }
+#startup progress { width:min(18rem,80vw); accent-color:#f9c648 }
+#startup button { padding:0.7rem 1.3rem; color:black; background:#f9c648; border:0; cursor:pointer }
+#storage { top:0; inset-inline:0; margin:auto; padding:0.3em; background:#6e260a; pointer-events:none }
+@media (max-width:460px) {
+  #controller_dpad, #controller_b, #controller_a, #controller_start, #controller_select {
+    transform:scale(.72); transform-origin:bottom left;
+  }
+  #controller_b, #controller_a, #controller_start, #controller_select { transform-origin:bottom right }
+}
+</style>
+<section id="startup"><span role="status">Starting game…</span>
+<progress max="1" aria-label="Game download"></progress><button hidden>Try again</button></section>
+<p hidden role="status" id="storage">Storage unavailable. Saves last only for this session.</p>
+<script id="release" type="application/json">{"player":"godot","key":"slop-games/gotta-prompt-them-all/godot-astra-6-2-oneshot","assets":[{"name":"index.wasm","path":"../shared/2862a06f11ad1579/index.wasm.gz.bin","bytes":10054758,"sha256":"2862a06f11ad1579c4ceb764f724013c1e62f8916d5d8d237fe5ee209c76f56e","decoded":{"path":"index.wasm","bytes":39514754,"sha256":"fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"}},{"name":"index.pck","path":"../godot-astra-6-2-oneshot/index.pck.gz.bin","bytes":16969872,"sha256":"e8e31d05b05f31012e27ae444dc1946b7c97c07eb6435a2b6c63eeb23abe671f","decoded":{"path":"index.pck","bytes":16996904,"sha256":"f91f2052ef001075fe06de1a286028bbb94515f8988b16a75435d3e7a114aa9e"}},{"name":"index.audio.worklet.js","path":"../shared/5b476a9c9ce642c0/index.audio.worklet.js","bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"},{"name":"index.audio.position.worklet.js","path":"../shared/be33985bc7160d6b/index.audio.position.worklet.js","bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"},{"name":"index.js","path":"../shared/9b790d8872879df3/index.js","bytes":279877,"sha256":"9b790d8872879df3ad3ecbe037fbbd6ff672ae512084a35a9baf8af18f29dbb1"}],"config":{"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16996904,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}}</script>
+<script type="module">
+// Also embedded in prepared frames, so the site and the games request the same parts.
+export const PAGES_LIMIT = 25 * 1024 * 1024
+
+export function partsFor(path, bytes, limit = PAGES_LIMIT) {
+  if (bytes <= limit) return [{ path, bytes }]
+  return Array.from({ length: Math.ceil(bytes / limit) }, (_, index) => ({
+    path: path + '.part' + String(index + 1).padStart(3, '0'),
+    bytes: Math.min(bytes - index * limit, limit),
+  }))
+}
+
+export async function verifyBytes(bytes, expected) {
+  // Web Crypto needs HTTPS or loopback. On an insecure LAN still enforce lengths.
+  if (bytes.length !== expected.bytes) throw new Error('Incomplete transfer of ' + expected.path)
+  if (globalThis.crypto?.subtle) {
+    const sum = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+    const hex = Array.from(sum, n => n.toString(16).padStart(2, '0')).join('')
+    if (hex !== expected.sha256) throw new Error('Integrity check failed for ' + expected.path)
+  }
+  return bytes
+}
+
+export async function receive(file, progress, signal, limit = PAGES_LIMIT) {
+  if (file.bytes > limit && !globalThis.crypto?.subtle)
+    throw new Error('Use HTTPS or localhost to verify split downloads.')
+  const bytes = new Uint8Array(file.bytes)
+  let offset = 0
+  for (const part of partsFor(file.path, file.bytes, limit)) {
+    const response = await fetch(part.path, { signal })
+    if (!response.ok) throw new Error('Request failed (' + response.status + ') for ' + part.path)
+    const end = offset + part.bytes
+    const add = chunk => {
+      if (offset + chunk.length > end) throw new Error('Unexpected data for ' + part.path)
+      bytes.set(chunk, offset)
+      offset += chunk.length
+      progress(chunk.length)
+    }
+    const reader = response.body?.getReader()
+    if (reader) {
+      while (true) {
+        const { value, done } = await reader.read()
+        if (done) break
+        add(value)
+      }
+    } else {
+      progress(null)
+      add(new Uint8Array(await response.arrayBuffer()))
+    }
+    if (offset !== end) throw new Error('Incomplete transfer of ' + part.path)
+  }
+  return verifyBytes(bytes, file)
+}
+
+// This module runs in the game frame, or in the extracted standalone ZIP.
+const setup = JSON.parse(document.querySelector('#release').textContent)
+const canvas = document.querySelector('canvas')
+const abort = new AbortController()
+const embedded = parent !== window
+const panel = document.querySelector('#startup')
+const meter = panel.querySelector('progress')
+const notice = document.querySelector('#storage')
+const files = new Map()
+const urls = new Map()
+let failed = false
+let preparing = false
+let loaded = 0
+let measurable = true
+const total = setup.assets.reduce((sum, file) => sum + file.bytes, 0)
+
+function report(type, data = {}) {
+  if (embedded) parent.postMessage({ channel: 'slop-games', type, ...data }, location.origin)
+}
+
+function progress(delta) {
+  if (failed) return
+  if (delta == null) measurable = false
+  loaded += delta ?? 0
+  preparing = loaded === total
+  if (preparing || !measurable) meter.removeAttribute('value')
+  else meter.value = loaded / total
+  panel.querySelector('span').textContent = preparing ? 'Starting game…' : 'Downloading…'
+  report(preparing ? 'starting' : 'progress', { loaded, total: measurable ? total : 0 })
+}
+
+function fail(message) {
+  if (failed) return
+  failed = true
+  abort.abort()
+  panel.hidden = false
+  meter.hidden = true
+  panel.querySelector('span').textContent = message
+  panel.querySelector('button').hidden = false
+  report('error', { message })
+}
+
+function temporary() {
+  notice.hidden = embedded
+  report('storage')
+}
+
+function ready() {
+  if (failed) return
+  panel.hidden = true
+  canvas.dataset.ready = 'true'
+  if (!embedded) canvas.focus({ preventScroll: true })
+  report('ready')
+}
+
+function url(name) {
+  if (!urls.has(name)) {
+    const type = name.endsWith('.js') ? 'text/javascript' : 'application/octet-stream'
+    urls.set(name, URL.createObjectURL(new Blob([files.get(name)], { type })))
+  }
+  return urls.get(name)
+}
+
+function script(name) {
+  return new Promise((resolve, reject) => {
+    const element = document.createElement('script')
+    element.onload = resolve
+    element.onerror = () => reject(new Error('Could not start ' + name))
+    element.src = url(name)
+    document.body.append(element)
+  })
+}
+
+function saveCartridge(value) {
+  try { localStorage.setItem(setup.key, value) } catch { temporary() }
+}
+
+function loadCartridge() {
+  try {
+    const key = setup.key + ':probe'
+    localStorage.setItem(key, '1')
+    localStorage.removeItem(key)
+    return JSON.parse(localStorage.getItem(setup.key))
+  } catch {
+    temporary()
+    return null
+  }
+}
+
+// The engine's virtual file system stays at /userfs. The database backing it
+// has a stable per-game name, independent of the URL and Godot project title.
+window.GameFrame = {
+  key: setup.key, ready, fail, temporary, url, saveCartridge, loadCartridge,
+  get(name) {
+    const data = files.get(name)
+    if (!data) throw new Error('Missing game file ' + name)
+    return data
+  },
+  async response(name) {
+    const type = name.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream'
+    return new Response(this.get(name), { headers: { 'Content-Type': type } })
+  },
+}
+
+panel.querySelector('button').onclick = () => location.reload()
+window.addEventListener('error', event => fail(event.message || 'The game stopped unexpectedly.'))
+window.addEventListener('unhandledrejection', event =>
+  fail(event.reason?.message || 'The engine could not start in this browser.'))
+window.addEventListener('keydown', event => {
+  if (embedded && (event.key === 'F2' || (event.shiftKey && event.key === 'Escape'))) {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    report('manual')
+  }
+}, true)
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) for (const link of urls.values()) URL.revokeObjectURL(link)
+})
+canvas.addEventListener('contextmenu', event => event.preventDefault())
+canvas.addEventListener('webglcontextlost', () => fail('Graphics connection lost. Try again with hardware acceleration enabled.'))
+
+async function launch() {
+  if (location.protocol === 'file:') throw new Error('Start a local web server as described in PLAY.txt.')
+  if (typeof WebAssembly === 'undefined') throw new Error('Use a browser with WebAssembly enabled.')
+  if (setup.player === 'godot') {
+    const gl = document.createElement('canvas').getContext('webgl2')
+    if (!gl) throw new Error('This game needs WebGL 2. Enable hardware acceleration or try another browser.')
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+  }
+  progress(0)
+  await Promise.all(setup.assets.map(async file => {
+    let data = await receive(file, progress, abort.signal, setup.standalone ? Infinity : PAGES_LIMIT)
+    if (file.decoded) {
+      if (typeof DecompressionStream === 'undefined')
+        throw new Error('This browser cannot decompress the game. Try a current browser or the standalone download.')
+      const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))
+      data = await verifyBytes(new Uint8Array(await new Response(stream).arrayBuffer()), file.decoded)
+    }
+    files.set(file.name, data)
+  }))
+  if (setup.player === 'binjgb') {
+    await script('binjgb.js')
+    await script('cartridge.js')
+  } else {
+    await script('index.js')
+    await startGodot()
+    files.delete('index.wasm')
+    files.delete('index.pck')
+  }
+}
+
+launch().catch(error => fail(error.message))
+
+async function startGodot() {
+  function resize() {
+    const { width, height } = canvas.getBoundingClientRect()
+    const scale = Math.min(devicePixelRatio || 1, 1440 / width, 900 / height)
+    canvas.width = Math.round(width * scale)
+    canvas.height = Math.round(height * scale)
+  }
+  resize()
+  new ResizeObserver(resize).observe(canvas)
+  const engine = new Engine(setup.config)
+  await engine.startGame({ canvas, onExit: () => fail('The game stopped. Try again to reload your last save.') })
+  requestAnimationFrame(() => requestAnimationFrame(ready))
+}
+
+</script></body></html>

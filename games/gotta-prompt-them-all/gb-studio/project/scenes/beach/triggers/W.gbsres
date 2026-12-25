@@ -1,0 +1,33 @@
+{
+  "_resourceType": "trigger",
+  "_index": 0,
+  "id": "796c60d5-af60-5c67-9be2-592ddc375cf2",
+  "symbol": "trigger_beach_W",
+  "prefabId": "",
+  "name": "W",
+  "x": 0,
+  "y": 8,
+  "width": 1,
+  "height": 4,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "542cb725-765e-50c2-a06b-e59aafc2041e",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "609e9110-74cb-5480-864a-4f17f56430a9",
+        "x": {
+          "type": "number",
+          "value": 16
+        },
+        "y": {
+          "type": "number",
+          "value": 9
+        },
+        "direction": "left",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "leaveScript": []
+}

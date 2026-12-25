@@ -1,0 +1,115 @@
+{
+  "group": "gotta-prompt-them-all",
+  "id": "godot-astra-6-3-persistent",
+  "revision": "f1b61a0c4e5f57414ac8a63b8012420ed9c64ceefe23d95b927a81af8184ceea",
+  "player": "godot",
+  "runtime": "Godot 4.7.2 · Compatibility · single-threaded",
+  "compatibility": [
+    "Versioned user directory and IndexedDB",
+    "Viewport and transfer adapter",
+    "Shared gzip runtime"
+  ],
+  "entry": {
+    "path": "godot-astra-6-3-persistent/index.html",
+    "bytes": 27971,
+    "sha256": "2db7fe1c14f5d16a5aaced679c14a262e4b98bb0fd8fc54eddd36c3dac47d997"
+  },
+  "assets": [
+    {
+      "name": "index.wasm",
+      "path": "shared/2862a06f11ad1579/index.wasm.gz.bin",
+      "bytes": 10054758,
+      "sha256": "2862a06f11ad1579c4ceb764f724013c1e62f8916d5d8d237fe5ee209c76f56e",
+      "decoded": {
+        "path": "index.wasm",
+        "bytes": 39514754,
+        "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+      }
+    },
+    {
+      "name": "index.pck",
+      "path": "godot-astra-6-3-persistent/index.pck.gz.bin",
+      "bytes": 15554051,
+      "sha256": "807b595bbcdef149751b89a66f9b88c987c3050aa361dd31c5ee4a79da9e0f97",
+      "decoded": {
+        "path": "index.pck",
+        "bytes": 16108088,
+        "sha256": "4af0e72b7fd34be98702c1f547e6b4510c4c6d4c5131c3cb087d16661a2bbe9d"
+      }
+    },
+    {
+      "name": "index.audio.worklet.js",
+      "path": "shared/5b476a9c9ce642c0/index.audio.worklet.js",
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    {
+      "name": "index.audio.position.worklet.js",
+      "path": "shared/be33985bc7160d6b/index.audio.position.worklet.js",
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    {
+      "name": "index.js",
+      "path": "shared/9b790d8872879df3/index.js",
+      "bytes": 279877,
+      "sha256": "9b790d8872879df3ad3ecbe037fbbd6ff672ae512084a35a9baf8af18f29dbb1"
+    }
+  ],
+  "notices": [
+    {
+      "path": "godot-astra-6-3-persistent/Licenses/LICENSE",
+      "bytes": 1071,
+      "sha256": "fc83d2480d4f445d85e2adc4c12f014def74a58340a31c84b71cdece3762ed8b"
+    },
+    {
+      "path": "godot-astra-6-3-persistent/Licenses/NOTICE.txt",
+      "bytes": 1571,
+      "sha256": "57c97c3dd5cad39b0a3a74f05d9171a189f810c657f713fe26ac88bb94ea55ed"
+    },
+    {
+      "path": "godot-astra-6-3-persistent/Licenses/Lobe-Icons.txt",
+      "bytes": 1064,
+      "sha256": "add9d7531d1b21646317a8958e38fc727506fa39d24bdecb44154d943c82753a"
+    },
+    {
+      "path": "godot-astra-6-3-persistent/Licenses/DelaGothicOne-OFL.txt",
+      "bytes": 4392,
+      "sha256": "c0014792d4f4abc0508c295b277f2b17ae44465c8dc88d12af9cea48279b5fda"
+    },
+    {
+      "path": "godot-astra-6-3-persistent/Licenses/JetBrainsMono-OFL.txt",
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    {
+      "path": "godot-astra-6-3-persistent/Licenses/Outfit-OFL.txt",
+      "bytes": 4389,
+      "sha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416"
+    },
+    {
+      "path": "godot-astra-6-3-persistent/Licenses/Godot.txt",
+      "bytes": 92691,
+      "sha256": "8912b17204dfc88edaecca57482a5e7fbc5d1ca214b75f950fbad6bd3b2b0785"
+    },
+    {
+      "path": "godot-astra-6-3-persistent/CREDITS.txt",
+      "bytes": 345,
+      "sha256": "091d9636740aab16da4eeeec6a92f826f9722c93aba5a896c4c2c7f96b9efd64"
+    }
+  ],
+  "downloads": [
+    {
+      "kind": "source",
+      "path": "godot-astra-6-3-persistent/godot-astra-6-3-persistent-source.zip",
+      "bytes": 18396939,
+      "sha256": "4acbe8f0156d22d84d0212e2bf5cd303f6901ecfb9654d1544d5b5148fdfec44"
+    },
+    {
+      "kind": "web",
+      "path": "godot-astra-6-3-persistent/godot-astra-6-3-persistent-web.zip",
+      "bytes": 31441868,
+      "sha256": "b1161f761fa48658ec3aae5c7d2de09ed5a6da88969e2250996d1b51eeaf7b83"
+    }
+  ]
+}

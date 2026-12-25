@@ -1,0 +1,63 @@
+{
+  "_resourceType": "actor",
+  "_index": 0,
+  "id": "f144a4c5-f2da-5587-9d6a-30625f589ea2",
+  "symbol": "actor_jin",
+  "prefabId": "",
+  "name": "Jin",
+  "coordinateType": "tiles",
+  "x": 5,
+  "y": 7,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "227357ee-01f0-587e-9593-6e4d6ad86987",
+  "paletteId": "02a49441-4f50-5e04-8dfe-c23ed20cf615",
+  "direction": "down",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "fb9d2aa7-f34a-5cf3-9ee2-7e579d6d328a",
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "8",
+        "value": {
+          "type": "number",
+          "value": 5
+        }
+      }
+    },
+    {
+      "id": "0bdd910d-c790-56d1-9207-77a48639ba89",
+      "command": "EVENT_SCENE_PUSH_STATE",
+      "args": {}
+    },
+    {
+      "id": "49dec59a-2e43-55db-8e0d-fbd38e6c5c24",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "75bcd8b5-aab2-5407-b254-782537bd039a",
+        "x": {
+          "type": "number",
+          "value": 9
+        },
+        "y": {
+          "type": "number",
+          "value": 8
+        },
+        "direction": "",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

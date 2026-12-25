@@ -1,0 +1,63 @@
+{
+  "_resourceType": "actor",
+  "_index": 1,
+  "id": "3b2fd583-d187-51a4-aa03-2eeadb11b409",
+  "symbol": "actor_nico",
+  "prefabId": "",
+  "name": "Nico",
+  "coordinateType": "tiles",
+  "x": 5,
+  "y": 12,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "c9528299-72a9-5e7c-96d7-2db1dfbf4612",
+  "paletteId": "02a49441-4f50-5e04-8dfe-c23ed20cf615",
+  "direction": "down",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "067cc606-f19e-5789-9ab3-0c93ce80a650",
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "8",
+        "value": {
+          "type": "number",
+          "value": 2
+        }
+      }
+    },
+    {
+      "id": "9a8a47e2-fa5e-5f96-9106-59806d61afe0",
+      "command": "EVENT_SCENE_PUSH_STATE",
+      "args": {}
+    },
+    {
+      "id": "bcc12552-bdab-5f8e-97b4-c0600a8be385",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "75bcd8b5-aab2-5407-b254-782537bd039a",
+        "x": {
+          "type": "number",
+          "value": 9
+        },
+        "y": {
+          "type": "number",
+          "value": 8
+        },
+        "direction": "",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

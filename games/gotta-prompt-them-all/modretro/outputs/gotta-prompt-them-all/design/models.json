@@ -1,0 +1,90 @@
+[
+  {
+    "name": "BYTE",
+    "family": "CRAFT",
+    "rate": 1,
+    "tps": 40,
+    "coding": 65,
+    "knowledge": 45,
+    "tools": 65,
+    "design": 35,
+    "image": 0,
+    "audio": 0,
+    "video": 0,
+    "consistency": 80,
+    "cap": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "MUSE",
+    "family": "CRAFT",
+    "rate": 3,
+    "tps": 30,
+    "coding": 35,
+    "knowledge": 60,
+    "tools": 55,
+    "design": 95,
+    "image": 90,
+    "audio": 0,
+    "video": 0,
+    "consistency": 75,
+    "cap": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "ECHO",
+    "family": "WAVE",
+    "rate": 2,
+    "tps": 50,
+    "coding": 40,
+    "knowledge": 70,
+    "tools": 60,
+    "design": 40,
+    "image": 40,
+    "audio": 90,
+    "video": 40,
+    "consistency": 85,
+    "cap": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "name": "PRISM",
+    "family": "WAVE",
+    "rate": 5,
+    "tps": 25,
+    "coding": 85,
+    "knowledge": 85,
+    "tools": 90,
+    "design": 85,
+    "image": 85,
+    "audio": 80,
+    "video": 90,
+    "consistency": 90,
+    "cap": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+]

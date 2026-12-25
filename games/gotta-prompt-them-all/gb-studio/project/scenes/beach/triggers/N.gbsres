@@ -1,0 +1,33 @@
+{
+  "_resourceType": "trigger",
+  "_index": 1,
+  "id": "6a976c7d-a52d-56be-b0e7-77fed0e9416b",
+  "symbol": "trigger_beach_N",
+  "prefabId": "",
+  "name": "N",
+  "x": 8,
+  "y": 0,
+  "width": 4,
+  "height": 1,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "71ea517b-6886-5346-be3a-8948149977cf",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "f599aa2d-4317-53fa-9bb0-2e1397269feb",
+        "x": {
+          "type": "number",
+          "value": 9
+        },
+        "y": {
+          "type": "number",
+          "value": 15
+        },
+        "direction": "up",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "leaveScript": []
+}

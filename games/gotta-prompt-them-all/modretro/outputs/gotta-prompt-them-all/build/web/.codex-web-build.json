@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "builder": "gb-studio-cli",
+  "sourceRevision": "bc5b7c37e96e3190a9b29658122c5f1401f4f61da0c3bfbb72a5d55b02d3cc85",
+  "indexPath": "index.html",
+  "romPath": "rom/gotta-prompt-them-all.gbc",
+  "files": [
+    {
+      "path": "css/style.css",
+      "sha256": "5a1d25ef322248b938a0b69a586ac742ae454d921af257579c4e04a90891f62d",
+      "sizeBytes": 6607
+    },
+    {
+      "path": "gbstudio.json",
+      "sha256": "076ba53c0648601a2fc98ec3556eb940a246a424144076991e2a5c6abc2272aa",
+      "sizeBytes": 582
+    },
+    {
+      "path": "index.html",
+      "sha256": "8f9605bc1a8af2aa1846a2761107c7ed2c5ee950c06bb082c8294583a3e33a7c",
+      "sizeBytes": 1181
+    },
+    {
+      "path": "js/README.md",
+      "sha256": "99eb792898b7fecb5fd15f4b2fb36398cc181b0c97ada65d415914cbfd683e5e",
+      "sizeBytes": 1222
+    },
+    {
+      "path": "js/binjgb.js",
+      "sha256": "0d8d628de318d0867f223797e16e8d598760ccf7f2c5a23aad12d4e46bc18cac",
+      "sizeBytes": 13922
+    },
+    {
+      "path": "js/binjgb.wasm",
+      "sha256": "69aa17be45fec5fde585af4f39ed850b5d64107ec094a6482f316fef2fe7c945",
+      "sizeBytes": 98840
+    },
+    {
+      "path": "js/debugger.js",
+      "sha256": "c6b1b6bfa0ff19e07b498a1e9723fb8e71e30220d57f11a575b10605cc8f3a12",
+      "sizeBytes": 18195
+    },
+    {
+      "path": "js/script.js",
+      "sha256": "b6e02a156d6f3e72090063118c611617413827cd0fd437a474c441bf65416650",
+      "sizeBytes": 39668
+    },
+    {
+      "path": "rom/gotta-prompt-them-all.gbc",
+      "sha256": "8783819f4f59dc51c1602a668d2ed3c0888f63b4435d2d9518cafd314916d093",
+      "sizeBytes": 131072
+    }
+  ],
+  "signature": "30839e84562030b41af4d5ee2c4e8e131a35afa91b76a1f33095200f88a983b6"
+}

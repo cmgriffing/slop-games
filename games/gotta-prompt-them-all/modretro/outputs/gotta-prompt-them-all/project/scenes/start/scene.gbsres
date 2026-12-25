@@ -1,0 +1,442 @@
+{
+  "_resourceType": "scene",
+  "id": "12f07015-0a42-504a-8d39-3f689e13ad3a",
+  "_index": 0,
+  "type": "TOPDOWN",
+  "name": "SOMA / Prompt District",
+  "symbol": "scene_start",
+  "x": 0,
+  "y": 0,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "174c8a9d-03ca-5da0-ada0-0d1c0ea99bb1",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "652673ed-db87-5e16-8a77-cd666d5ec58d",
+    "48156dd3-99cc-58f8-90fb-fda7fb73f2ff",
+    "c29c682c-de0f-534a-b9c7-d5631c62baaa",
+    "d616539d-9b1b-5e26-b9e4-679880237b54"
+  ],
+  "spritePaletteIds": [
+    "48156dd3-99cc-58f8-90fb-fda7fb73f2ff"
+  ],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "id": "b2b885ed-7f30-5df7-b69a-6cc079dcdbe1",
+      "command": "EVENT_GROUP",
+      "args": {},
+      "children": {
+        "true": [
+          {
+            "id": "811e0b3c-0159-5e5c-8fc5-8bc93467a3f7",
+            "command": "EVENT_ACTOR_SHOW",
+            "args": {
+              "actorId": "player"
+            }
+          },
+          {
+            "id": "90e16f75-bdc7-514e-8beb-9c4646987938",
+            "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
+            "args": {
+              "speed": 0,
+              "speedIn": -3,
+              "speedOut": -3,
+              "allowFastForward": true
+            }
+          },
+          {
+            "id": "1489fb37-4212-5185-87c9-d607452968b1",
+            "command": "EVENT_SET_INPUT_SCRIPT",
+            "args": {
+              "input": [
+                "start"
+              ],
+              "override": true
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "b8815633-70c8-57b2-b95e-539e27d9a97b",
+                  "command": "EVENT_MENU",
+                  "args": {
+                    "variable": "1",
+                    "items": 5,
+                    "layout": "menu",
+                    "cancelOnB": false,
+                    "option1": "MODELDEX",
+                    "option2": "WALLET",
+                    "option3": "GUIDE",
+                    "option4": "SAVE",
+                    "option5": "CLOSE"
+                  }
+                },
+                {
+                  "id": "7a253cea-e6e4-5109-b9f8-9f60ad2d3f39",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "1"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "c8c77ff5-69f5-5c6e-913c-e4b5991221d3",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "MODELDEX / PARTY",
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      },
+                      {
+                        "id": "0c1fbe46-7baa-52b8-b2ef-903c603598a9",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": [
+                            "BYTE / CRAFT\n40 TPS / 1 per 100T\nCONSISTENCY 8.0",
+                            "CODE 6.5 KNOW 4.5\nTOOL 6.5 DESIGN 3.5",
+                            "IMAGE 0.0 AUDIO 0.0\nVIDEO 0.0\nNO MEDIA I/O"
+                          ],
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      },
+                      {
+                        "id": "81991d8d-f3cb-5f78-8475-c715982c9463",
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "9"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          },
+                          "__collapseElse": false
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "id": "8cb3d325-99b4-5b4b-990f-594d7a2885c0",
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": [
+                                  "MUSE / CRAFT\n30 TPS / 3 per 100T\nCONSISTENCY 7.5",
+                                  "CODE 3.5 KNOW 6.0\nTOOL 5.5 DESIGN 9.5",
+                                  "IMAGE 9.0 AUDIO 0.0\nVIDEO 0.0\nIMAGE IN + OUT"
+                                ],
+                                "speedIn": -3,
+                                "speedOut": -3,
+                                "textHeight": 3,
+                                "minHeight": 4,
+                                "maxHeight": 5
+                              }
+                            }
+                          ],
+                          "false": []
+                        }
+                      },
+                      {
+                        "id": "d0ff95f2-f42a-557d-b9f2-17856d4e472a",
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "10"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          },
+                          "__collapseElse": false
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "id": "48ef766e-fed3-5059-8bed-1a8fe936c175",
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": [
+                                  "ECHO / WAVE\n50 TPS / 2 per 100T\nCONSISTENCY 8.5",
+                                  "CODE 4.0 KNOW 7.0\nTOOL 6.0 DESIGN 4.0",
+                                  "IMAGE 4.0 AUDIO 9.0\nVIDEO 4.0\nAUDIO I/O, IMG IN\nVIDEO INPUT ONLY"
+                                ],
+                                "speedIn": -3,
+                                "speedOut": -3,
+                                "textHeight": 3,
+                                "minHeight": 4,
+                                "maxHeight": 5
+                              }
+                            }
+                          ],
+                          "false": []
+                        }
+                      },
+                      {
+                        "id": "6d8dd79e-4c97-5c7c-a7dc-6a23cb28e3fb",
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "11"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          },
+                          "__collapseElse": false
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "id": "806c532c-01db-5e2e-9f00-ef98e58c17f3",
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": [
+                                  "PRISM / WAVE\n25 TPS / 5 per 100T\nCONSISTENCY 9.0",
+                                  "CODE 8.5 KNOW 8.5\nTOOL 9.0 DESIGN 8.5",
+                                  "IMAGE 8.5 AUDIO 8.0\nVIDEO 9.0\nALL MEDIA IN + OUT"
+                                ],
+                                "speedIn": -3,
+                                "speedOut": -3,
+                                "textHeight": 3,
+                                "minHeight": 4,
+                                "maxHeight": 5
+                              }
+                            }
+                          ],
+                          "false": []
+                        }
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "cf758435-b1eb-56bd-a71b-f5b5c5686ab5",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "1"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 2
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "6d3a1ac6-cb41-5b0d-a9cd-cabacc5efed8",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "CREDITS: $000$\nSUB TIER: $006$\nBADGES: $074$",
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "8fb0eec6-b18e-554a-ab33-21e051d79cb8",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "1"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 3
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "9cc92c59-6f69-536f-93e9-5859009af0df",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": [
+                            "D-PAD: move\nA: talk / confirm\nSTART: kit + save",
+                            "North: 3 clients.\nSouth: Models,\nSupply, Launch Co.",
+                            "First: CODE client.\nThen recruit MUSE\nfrom MODELS lab.",
+                            "ECHO handles audio.\nPRISM handles video.\nBuy them at MODELS.",
+                            "Bills use fictional\ngame credits and\n100-token blocks."
+                          ],
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "9cd8218d-c4e3-5a72-875b-057c6aa0739c",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "1"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 4
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "57c1aa3b-c129-590a-9912-db36f264f953",
+                        "command": "EVENT_SAVE_DATA",
+                        "args": {
+                          "saveSlot": 0
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "id": "3a5c63c3-22fe-5dc4-adf3-160767e57c56",
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Saved your run.",
+                                "speedIn": -3,
+                                "speedOut": -3,
+                                "textHeight": 3,
+                                "minHeight": 4,
+                                "maxHeight": 5
+                              }
+                            }
+                          ],
+                          "load": [
+                            {
+                              "id": "e19dfb21-fab5-5263-9998-cae8b6c3f2a9",
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Welcome back!",
+                                "speedIn": -3,
+                                "speedOut": -3,
+                                "textHeight": 3,
+                                "minHeight": 4,
+                                "maxHeight": 5
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "false": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "64b34bfb-adc8-54cf-a4d1-fd47fa136f14",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "2"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "db826d2a-f45a-5ced-aef5-be11bbc32aff",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": [
+                      "SOMA / PROMPT CITY",
+                      "You are a freelance\nsoftware engineer.\nYour budget: 180.",
+                      "BYTE joined you!\nMeet the CODE client\non the north side.",
+                      "Recruit models.\nEarn 3 client marks.\nBeat Launch Co.",
+                      "Then challenge the\nrival dev in the\nsoutheast plaza."
+                    ],
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                },
+                {
+                  "id": "bdbc7191-108c-55c5-a2cc-841e572c03e1",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "2",
+                    "value": {
+                      "type": "number",
+                      "value": 2
+                    }
+                  }
+                }
+              ],
+              "false": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f29+00!0f4+002+0f4+002+0f4+00!0f2+00!0f4+002+0f4+002+0f7+00!0f4+002+0f4+002+0f7+00!0f4+002+0f4+002+0f7+0012+0f2+0012+0f2+0012+0f2+0012+0f2+0012+0f2+00!0f4+002+0f4+002+0f4+00!0f2+00!0f4+002+0f4+002+0f4+00!0f2+00!0f4+002+0f4+002+0f7+0011+0f3+0012+0f2+0012+0f15+"
+}

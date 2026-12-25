@@ -1,0 +1,102 @@
+{
+  "_resourceType": "trigger",
+  "_index": 4,
+  "id": "4ef6cfaf-c6e9-5b8e-a63e-36e44a4ddb83",
+  "symbol": "trigger_mission_save",
+  "prefabId": "",
+  "name": "save",
+  "x": 4,
+  "y": 7,
+  "width": 1,
+  "height": 1,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "92fb01cf-62cd-5fc7-b924-059d110e7ada",
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": [
+          "HOME TERMINAL"
+        ],
+        "speedIn": 0,
+        "speedOut": 0
+      }
+    },
+    {
+      "id": "b3e82b80-5080-587e-a958-994ae69540ac",
+      "command": "EVENT_CHOICE",
+      "args": {
+        "variable": "11",
+        "trueText": "SAVE",
+        "falseText": "LEAVE"
+      }
+    },
+    {
+      "id": "f84545f7-b554-5e37-8fb5-d46c96adc463",
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "variable",
+          "value": "11"
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "id": "0f89af83-6793-568c-be34-0800161b710e",
+            "command": "EVENT_ACTOR_SET_POSITION",
+            "args": {
+              "actorId": "player",
+              "x": {
+                "type": "number",
+                "value": 3
+              },
+              "y": {
+                "type": "number",
+                "value": 8
+              },
+              "units": "tiles"
+            }
+          },
+          {
+            "id": "46c069d3-0b8a-5ca0-a5c2-4d3c65645798",
+            "command": "EVENT_SAVE_DATA",
+            "args": {
+              "saveSlot": 0
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "609ea68c-31dd-5aaa-9c8f-b311e3aa30b0",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": [
+                      "GAME SAVED."
+                    ],
+                    "speedIn": 0,
+                    "speedOut": 0
+                  }
+                }
+              ],
+              "load": [
+                {
+                  "id": "3de10efe-3f64-546a-8d1a-0c54cf1c2b73",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": [
+                      "SAVE RESTORED."
+                    ],
+                    "speedIn": 0,
+                    "speedOut": 0
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "false": []
+      }
+    }
+  ],
+  "leaveScript": []
+}

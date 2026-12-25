@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "5d18baa3-e444-5d2d-9490-8b70980334b3",
+  "name": "Title",
+  "symbol": "bg_title",
+  "tileColors": "07a0+0078+0228+0728+",
+  "filename": "title.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

@@ -1,0 +1,11 @@
+# Site and release scratch space
+/node_modules/
+/dist/
+/.astro/
+/.work/
+/public/generated/
+/test-results/
+/playwright-report/
+.DS_Store
+*.log
+/scripts/__pycache__/

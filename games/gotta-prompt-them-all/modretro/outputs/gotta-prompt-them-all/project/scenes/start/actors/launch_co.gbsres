@@ -1,0 +1,204 @@
+{
+  "_resourceType": "actor",
+  "id": "26736a19-24fa-55b9-8108-4613b5592cd1",
+  "_index": 5,
+  "name": "Launch Co Gatekeeper",
+  "symbol": "actor_launch_co",
+  "x": 15,
+  "y": 14,
+  "coordinateType": "tiles",
+  "direction": "down",
+  "spriteSheetId": "a5cde93f-da2d-5bde-8b83-0473e7b3a4fb",
+  "paletteId": "",
+  "frame": 0,
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "script": [
+    {
+      "id": "4710f16b-5e25-5d88-871a-0d66786670f2",
+      "command": "EVENT_GROUP",
+      "args": {},
+      "children": {
+        "true": [
+          {
+            "id": "c993bb7b-8f97-5b21-bc44-5bafad5236b8",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "LAUNCH CO\nTwo tasks. One quota.\nReward: 260 credits.",
+              "speedIn": -3,
+              "speedOut": -3,
+              "textHeight": 3,
+              "minHeight": 4,
+              "maxHeight": 5
+            }
+          },
+          {
+            "id": "7df0024f-542e-582a-a491-4def79f45617",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "lt",
+                "valueA": {
+                  "type": "add",
+                  "valueA": {
+                    "type": "add",
+                    "valueA": {
+                      "type": "variable",
+                      "value": "12"
+                    },
+                    "valueB": {
+                      "type": "variable",
+                      "value": "13"
+                    }
+                  },
+                  "valueB": {
+                    "type": "variable",
+                    "value": "14"
+                  }
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 3
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "212f0f39-ab95-5419-9724-8c0b235cf73d",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Entry needs all\n3 client marks.\nVisit the north row.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                },
+                {
+                  "id": "991651d7-ac36-5c74-88b1-70f88e335347",
+                  "command": "EVENT_STOP",
+                  "args": {}
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "d7dcaded-cf8c-51cd-a024-0004631809cc",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "11"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "bed33c36-3a6c-5051-9809-b72e55d0f73d",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Second task needs\nVIDEO + AUDIO OUTPUT.\nRecruit PRISM first.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                },
+                {
+                  "id": "be6ccbfb-3bd1-571e-b544-0fca35e75e28",
+                  "command": "EVENT_STOP",
+                  "args": {}
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "5771b972-95d1-50ef-abb1-f9deb55fde47",
+            "command": "EVENT_MENU",
+            "args": {
+              "variable": "1",
+              "items": 2,
+              "layout": "menu",
+              "cancelOnB": false,
+              "option1": "ENTER",
+              "option2": "LATER"
+            }
+          },
+          {
+            "id": "a51eb983-18a0-5c21-ac5b-250070abff7e",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "c37e5d6a-14c1-5bf9-80ab-1a27adbed596",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "3",
+                    "value": {
+                      "type": "number",
+                      "value": 4
+                    }
+                  }
+                },
+                {
+                  "id": "26d018c9-15a8-5c08-9430-7f7b3d646e12",
+                  "command": "EVENT_SWITCH_SCENE",
+                  "args": {
+                    "sceneId": "e33bc639-0a8d-5680-84f9-6add7c468c27",
+                    "x": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "direction": "up",
+                    "fadeSpeed": 1
+                  }
+                }
+              ],
+              "false": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

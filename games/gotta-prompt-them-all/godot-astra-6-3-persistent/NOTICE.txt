@@ -1,0 +1,40 @@
+Gotta Prompt Them All
+
+An independent game set in the fictional city of San Faro.
+Project license and copyright information are in LICENSE.
+
+Game and data
+
+This game runs locally. Every account, fee, quota, ability rating, speed,
+payout and balance in the game is fictional. It does not create subscriptions
+or make AI requests. Provider and product names and marks identify their
+respective owners. No affiliation or endorsement is implied.
+
+Model identifiers, media directions and supported reasoning settings are
+adapted from a snapshot of the public OpenRouter models directory.
+https://openrouter.ai/api/v1/models
+
+The game uses original 3D scenery, characters, illustration and music.
+The title illustration was made with OpenAI image generation. The source
+project includes its prompt in docs/art.md. The score is in tools/score.py.
+
+Licenses
+
+The macOS and web distributions include these notices in their Licenses folders.
+
+* Godot Engine 4.7.2 and its dependencies
+  https://godotengine.org
+  assets/licenses/Godot.txt
+
+* OpenAI, Anthropic, Google, Meta, Qwen, DeepSeek and Mistral brand artwork
+  from Lobe Icons by LobeHub, MIT license
+  https://github.com/lobehub/lobe-icons
+  assets/brand/LICENSE.txt
+
+* Dela Gothic One, JetBrains Mono and Outfit, SIL Open Font License 1.1
+  https://github.com/google/fonts/tree/main/ofl/delagothicone
+  https://github.com/google/fonts/tree/main/ofl/jetbrainsmono
+  https://github.com/google/fonts/tree/main/ofl/outfit
+  assets/fonts/DelaGothicOne-OFL.txt
+  assets/fonts/JetBrainsMono-OFL.txt
+  assets/fonts/Outfit-OFL.txt

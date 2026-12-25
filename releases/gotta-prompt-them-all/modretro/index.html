@@ -1,0 +1,614 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Gotta Prompt Them All</title></head><body><style>body {
+  background: #031921;
+  color: #fff;
+  font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue",
+    Helvetica, Arial, "Lucida Grande", sans-serif;
+  font-weight: 300;
+  margin: 0;
+  padding: 0;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+#game {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#game canvas {
+  object-fit: contain;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  height: 100%;
+}
+
+#controller {
+  display: none;
+  position: fixed;
+  bottom: 0px;
+  height: 210px;
+  width: 100%;
+  touch-action: none;
+  opacity: 0.8;
+}
+
+#controller_dpad {
+  position: absolute;
+  bottom: 20px;
+  left: 0px;
+  width: 184px;
+  height: 184px;
+}
+
+#controller_dpad:before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 48px;
+  background: #5c5c5c;
+  background: radial-gradient(
+    ellipse at center,
+    #5c5c5c 0%,
+    #555 59%,
+    #5c5c5c 60%
+  );
+  position: absolute;
+  left: 68px;
+  top: 68px;
+}
+
+#controller_left {
+  position: absolute;
+  left: 20px;
+  top: 68px;
+  width: 48px;
+  height: 48px;
+  background: #666;
+  background: radial-gradient(ellipse at center, #666 0%, #5c5c5c 80%);
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+#controller_right {
+  position: absolute;
+  left: 116px;
+  top: 68px;
+  width: 48px;
+  height: 48px;
+  background: #666;
+  background: radial-gradient(ellipse at center, #666 0%, #5c5c5c 80%);
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+#controller_up {
+  position: absolute;
+  left: 68px;
+  top: 20px;
+  width: 48px;
+  height: 48px;
+  background: #666;
+  background: radial-gradient(ellipse at center, #666 0%, #5c5c5c 80%);
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+#controller_down {
+  position: absolute;
+  left: 68px;
+  top: 116px;
+  width: 48px;
+  height: 48px;
+  background: #666;
+  background: radial-gradient(ellipse at center, #666 0%, #5c5c5c 80%);
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+#controller_a {
+  position: absolute;
+  bottom: 110px;
+  right: 20px;
+}
+
+#controller_b {
+  position: absolute;
+  bottom: 80px;
+  right: 100px;
+}
+
+.roundBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 32px;
+  color: #440f1f;
+  line-height: 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 64px;
+  background: #870a4c;
+  background: radial-gradient(ellipse at center, #ab1465 0%, #8b1e57 100%);
+  box-shadow: 0px 4px 5px rgba(0, 0, 0, 0.2);
+}
+
+.capsuleBtn {
+  font-weight: bold;
+  font-size: 10px;
+  color: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 40px;
+  text-transform: uppercase;
+  width: 64px;
+  height: 32px;
+  border-radius: 40px;
+  background: #222;
+  background: radial-gradient(ellipse at center, #666 0%, #555 100%);
+  box-shadow: 0px 4px 5px rgba(0, 0, 0, 0.2);
+}
+
+#controller_start {
+  position: absolute;
+  bottom: 20px;
+  right: 15px;
+}
+
+#controller_select {
+  position: absolute;
+  bottom: 20px;
+  right: 100px;
+}
+
+.btnPressed {
+  opacity: 0.5;
+}
+
+.spinner {
+  height: 50px;
+  width: 50px;
+  margin: 0px auto;
+  -webkit-animation: rotation 0.8s linear infinite;
+  -moz-animation: rotation 0.8s linear infinite;
+  -o-animation: rotation 0.8s linear infinite;
+  animation: rotation 0.8s linear infinite;
+  border-left: 10px solid #306850;
+  border-right: 10px solid #306850;
+  border-bottom: 10px solid #306850;
+  border-top: 10px solid #88c070;
+  border-radius: 100%;
+  background-color: #031921;
+}
+@-webkit-keyframes rotation {
+  from {
+    -webkit-transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(360deg);
+  }
+}
+@-moz-keyframes rotation {
+  from {
+    -moz-transform: rotate(0deg);
+  }
+  to {
+    -moz-transform: rotate(360deg);
+  }
+}
+@-o-keyframes rotation {
+  from {
+    -o-transform: rotate(0deg);
+  }
+  to {
+    -o-transform: rotate(360deg);
+  }
+}
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media only screen and (max-width: 640px) {
+  #game canvas {
+    margin-top: 0px;
+    width: 100%;
+    max-width: 512px;
+    border: 0px;
+    border-radius: 0px;
+  }
+}
+
+@media only screen and (max-device-width: 812px) and (orientation: portrait) {
+  body {
+    margin: 0;
+  }
+
+  #game {
+    width: 100%;
+    position: fixed;
+    touch-action: none;
+  }
+
+  #game canvas {
+    margin: 0;
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+
+@media only screen and (max-device-width: 320px) and (orientation: portrait) {
+  #controller_dpad {
+    left: -5px;
+    bottom: -5px;
+  }
+
+  #controller_a {
+    right: 5px;
+    bottom: 95px;
+  }
+
+  #controller_b {
+    right: 80px;
+  }
+
+  #controller_start {
+    right: 5px;
+  }
+
+  #controller_select {
+    right: 80px;
+  }
+}
+
+@media only screen and (max-width: 500px) and (max-height: 400px) {
+  #controller {
+    display: none;
+  }
+}
+
+/* Small devices in landscape */
+@media only screen and (max-device-width: 300px) and (orientation: landscape) {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #game:after {
+    content: "PLEASE ROTATE ↻";
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  #game canvas {
+    display: none;
+    max-width: 480px;
+  }
+
+  #controller {
+    display: none;
+  }
+}
+
+/* Devices large enough for landscape */
+@media only screen and (min-width: 300px) and (orientation: landscape) {
+  #controller {
+    bottom: 50%;
+    transform: translateY(50%);
+    opacity: 0.5;
+  }
+}
+
+#debug {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:10px;
+  position:fixed;
+  top:0px;
+  left:0px;
+  right:0px;
+  bottom:0px;
+  background:rgba(0,0,0,0.5);
+}
+
+#debug div {
+  background: white;
+  color: black;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  transform: position;
+  font-size: 11px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  display: flex;
+  align-items: center;
+}
+
+#debug span {
+  padding: 5px 8px;
+}
+
+#debug button {
+  background: transparent;
+  border: none;
+  border-left: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+#debug button:hover {
+  background: #eee;
+}
+
+#debug button:active {
+  background: #ddd;
+}</style><div id="game">
+      <canvas tabindex="0" aria-label="Game Boy Color" id="mainCanvas" width="256" height="224">No Canvas Support</canvas>
+    </div>
+    <div id="controller">
+      <div id="controller_dpad">
+        <div id="controller_left"></div>
+        <div id="controller_right"></div>
+        <div id="controller_up"></div>
+        <div id="controller_down"></div>
+      </div>
+      <div id="controller_select" class="capsuleBtn">Select</div>
+      <div id="controller_start" class="capsuleBtn">Start</div>
+      <div id="controller_b" class="roundBtn">B</div>
+      <div id="controller_a" class="roundBtn">A</div>
+    </div><style>:root{--ratio:(10 / 9)}
+html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#090910; color:#fff; touch-action:none; }
+[hidden] { display:none !important }
+#game canvas, #one-shot {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:block;
+  width:min(100vw, 100vh * var(--ratio)); height:min(100vh, 100vw / var(--ratio));
+  outline:0; touch-action:none;
+}
+#game canvas { image-rendering:pixelated }
+#startup, #storage { font:600 16px/1.5 system-ui, sans-serif; text-align:center; position:fixed; z-index:5 }
+#startup { inset:0; background:#090910; display:grid; place-content:center; gap:1rem; justify-items:center; padding:1rem }
+#startup progress { width:min(18rem,80vw); accent-color:#f9c648 }
+#startup button { padding:0.7rem 1.3rem; color:black; background:#f9c648; border:0; cursor:pointer }
+#storage { top:0; inset-inline:0; margin:auto; padding:0.3em; background:#6e260a; pointer-events:none }
+@media (max-width:460px) {
+  #controller_dpad, #controller_b, #controller_a, #controller_start, #controller_select {
+    transform:scale(.72); transform-origin:bottom left;
+  }
+  #controller_b, #controller_a, #controller_start, #controller_select { transform-origin:bottom right }
+}
+</style>
+<section id="startup"><span role="status">Starting game…</span>
+<progress max="1" aria-label="Game download"></progress><button hidden>Try again</button></section>
+<p hidden role="status" id="storage">Storage unavailable. Saves last only for this session.</p>
+<script id="release" type="application/json">{"player":"binjgb","key":"slop-games/gotta-prompt-them-all/modretro","assets":[{"name":"game.gbc","path":"../modretro/game.gbc","bytes":131072,"sha256":"8783819f4f59dc51c1602a668d2ed3c0888f63b4435d2d9518cafd314916d093"},{"name":"cartridge.js","path":"../shared/e7dbbf9bc7861009/cartridge.js","bytes":40104,"sha256":"e7dbbf9bc7861009655097eb328846e1597292b20b48d613b13696ef704806af"},{"name":"binjgb.js","path":"../shared/0d8d628de318d086/binjgb.js","bytes":13922,"sha256":"0d8d628de318d0867f223797e16e8d598760ccf7f2c5a23aad12d4e46bc18cac"},{"name":"binjgb.wasm","path":"../shared/69aa17be45fec5fd/binjgb.wasm","bytes":98840,"sha256":"69aa17be45fec5fde585af4f39ed850b5d64107ec094a6482f316fef2fe7c945"}]}</script>
+<script type="module">
+// Also embedded in prepared frames, so the site and the games request the same parts.
+export const PAGES_LIMIT = 25 * 1024 * 1024
+
+export function partsFor(path, bytes, limit = PAGES_LIMIT) {
+  if (bytes <= limit) return [{ path, bytes }]
+  return Array.from({ length: Math.ceil(bytes / limit) }, (_, index) => ({
+    path: path + '.part' + String(index + 1).padStart(3, '0'),
+    bytes: Math.min(bytes - index * limit, limit),
+  }))
+}
+
+export async function verifyBytes(bytes, expected) {
+  // Web Crypto needs HTTPS or loopback. On an insecure LAN still enforce lengths.
+  if (bytes.length !== expected.bytes) throw new Error('Incomplete transfer of ' + expected.path)
+  if (globalThis.crypto?.subtle) {
+    const sum = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+    const hex = Array.from(sum, n => n.toString(16).padStart(2, '0')).join('')
+    if (hex !== expected.sha256) throw new Error('Integrity check failed for ' + expected.path)
+  }
+  return bytes
+}
+
+export async function receive(file, progress, signal, limit = PAGES_LIMIT) {
+  if (file.bytes > limit && !globalThis.crypto?.subtle)
+    throw new Error('Use HTTPS or localhost to verify split downloads.')
+  const bytes = new Uint8Array(file.bytes)
+  let offset = 0
+  for (const part of partsFor(file.path, file.bytes, limit)) {
+    const response = await fetch(part.path, { signal })
+    if (!response.ok) throw new Error('Request failed (' + response.status + ') for ' + part.path)
+    const end = offset + part.bytes
+    const add = chunk => {
+      if (offset + chunk.length > end) throw new Error('Unexpected data for ' + part.path)
+      bytes.set(chunk, offset)
+      offset += chunk.length
+      progress(chunk.length)
+    }
+    const reader = response.body?.getReader()
+    if (reader) {
+      while (true) {
+        const { value, done } = await reader.read()
+        if (done) break
+        add(value)
+      }
+    } else {
+      progress(null)
+      add(new Uint8Array(await response.arrayBuffer()))
+    }
+    if (offset !== end) throw new Error('Incomplete transfer of ' + part.path)
+  }
+  return verifyBytes(bytes, file)
+}
+
+// This module runs in the game frame, or in the extracted standalone ZIP.
+const setup = JSON.parse(document.querySelector('#release').textContent)
+const canvas = document.querySelector('canvas')
+const abort = new AbortController()
+const embedded = parent !== window
+const panel = document.querySelector('#startup')
+const meter = panel.querySelector('progress')
+const notice = document.querySelector('#storage')
+const files = new Map()
+const urls = new Map()
+let failed = false
+let preparing = false
+let loaded = 0
+let measurable = true
+const total = setup.assets.reduce((sum, file) => sum + file.bytes, 0)
+
+function report(type, data = {}) {
+  if (embedded) parent.postMessage({ channel: 'slop-games', type, ...data }, location.origin)
+}
+
+function progress(delta) {
+  if (failed) return
+  if (delta == null) measurable = false
+  loaded += delta ?? 0
+  preparing = loaded === total
+  if (preparing || !measurable) meter.removeAttribute('value')
+  else meter.value = loaded / total
+  panel.querySelector('span').textContent = preparing ? 'Starting game…' : 'Downloading…'
+  report(preparing ? 'starting' : 'progress', { loaded, total: measurable ? total : 0 })
+}
+
+function fail(message) {
+  if (failed) return
+  failed = true
+  abort.abort()
+  panel.hidden = false
+  meter.hidden = true
+  panel.querySelector('span').textContent = message
+  panel.querySelector('button').hidden = false
+  report('error', { message })
+}
+
+function temporary() {
+  notice.hidden = embedded
+  report('storage')
+}
+
+function ready() {
+  if (failed) return
+  panel.hidden = true
+  canvas.dataset.ready = 'true'
+  if (!embedded) canvas.focus({ preventScroll: true })
+  report('ready')
+}
+
+function url(name) {
+  if (!urls.has(name)) {
+    const type = name.endsWith('.js') ? 'text/javascript' : 'application/octet-stream'
+    urls.set(name, URL.createObjectURL(new Blob([files.get(name)], { type })))
+  }
+  return urls.get(name)
+}
+
+function script(name) {
+  return new Promise((resolve, reject) => {
+    const element = document.createElement('script')
+    element.onload = resolve
+    element.onerror = () => reject(new Error('Could not start ' + name))
+    element.src = url(name)
+    document.body.append(element)
+  })
+}
+
+function saveCartridge(value) {
+  try { localStorage.setItem(setup.key, value) } catch { temporary() }
+}
+
+function loadCartridge() {
+  try {
+    const key = setup.key + ':probe'
+    localStorage.setItem(key, '1')
+    localStorage.removeItem(key)
+    return JSON.parse(localStorage.getItem(setup.key))
+  } catch {
+    temporary()
+    return null
+  }
+}
+
+// The engine's virtual file system stays at /userfs. The database backing it
+// has a stable per-game name, independent of the URL and Godot project title.
+window.GameFrame = {
+  key: setup.key, ready, fail, temporary, url, saveCartridge, loadCartridge,
+  get(name) {
+    const data = files.get(name)
+    if (!data) throw new Error('Missing game file ' + name)
+    return data
+  },
+  async response(name) {
+    const type = name.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream'
+    return new Response(this.get(name), { headers: { 'Content-Type': type } })
+  },
+}
+
+panel.querySelector('button').onclick = () => location.reload()
+window.addEventListener('error', event => fail(event.message || 'The game stopped unexpectedly.'))
+window.addEventListener('unhandledrejection', event =>
+  fail(event.reason?.message || 'The engine could not start in this browser.'))
+window.addEventListener('keydown', event => {
+  if (embedded && (event.key === 'F2' || (event.shiftKey && event.key === 'Escape'))) {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    report('manual')
+  }
+}, true)
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) for (const link of urls.values()) URL.revokeObjectURL(link)
+})
+canvas.addEventListener('contextmenu', event => event.preventDefault())
+canvas.addEventListener('webglcontextlost', () => fail('Graphics connection lost. Try again with hardware acceleration enabled.'))
+
+async function launch() {
+  if (location.protocol === 'file:') throw new Error('Start a local web server as described in PLAY.txt.')
+  if (typeof WebAssembly === 'undefined') throw new Error('Use a browser with WebAssembly enabled.')
+  if (setup.player === 'godot') {
+    const gl = document.createElement('canvas').getContext('webgl2')
+    if (!gl) throw new Error('This game needs WebGL 2. Enable hardware acceleration or try another browser.')
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+  }
+  progress(0)
+  await Promise.all(setup.assets.map(async file => {
+    let data = await receive(file, progress, abort.signal, setup.standalone ? Infinity : PAGES_LIMIT)
+    if (file.decoded) {
+      if (typeof DecompressionStream === 'undefined')
+        throw new Error('This browser cannot decompress the game. Try a current browser or the standalone download.')
+      const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))
+      data = await verifyBytes(new Uint8Array(await new Response(stream).arrayBuffer()), file.decoded)
+    }
+    files.set(file.name, data)
+  }))
+  if (setup.player === 'binjgb') {
+    await script('binjgb.js')
+    await script('cartridge.js')
+  } else {
+    await script('index.js')
+    await startGodot()
+    files.delete('index.wasm')
+    files.delete('index.pck')
+  }
+}
+
+launch().catch(error => fail(error.message))
+
+
+</script></body></html>

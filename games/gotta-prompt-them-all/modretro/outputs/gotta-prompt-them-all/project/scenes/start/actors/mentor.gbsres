@@ -1,0 +1,106 @@
+{
+  "_resourceType": "actor",
+  "id": "729b7d38-e5cc-5c29-bfc5-6c66579a2592",
+  "_index": 6,
+  "name": "Senior Engineer",
+  "symbol": "actor_mentor",
+  "x": 3,
+  "y": 16,
+  "coordinateType": "tiles",
+  "direction": "down",
+  "spriteSheetId": "36a842f6-4a2e-5f67-b576-903f841f3bd6",
+  "paletteId": "",
+  "frame": 0,
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "script": [
+    {
+      "id": "43c23b54-7891-564e-b9fa-ae81e540dfbd",
+      "command": "EVENT_GROUP",
+      "args": {},
+      "children": {
+        "true": [
+          {
+            "id": "a01e5668-44f9-5d66-9c02-16cad5814ea9",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": [
+                "Hi, fellow dev!\nEach prompt turn\nis four seconds.",
+                "Tasks keep progress.\nUse strong matching\nstats to ship faster.",
+                "Skills use Tool\nCalling to improve\ntheir bonus.",
+                "Subscription quotas\nare shared by each\nprovider family.",
+                "Over quota? You see\nthe exact API bill\nbefore confirming."
+              ],
+              "speedIn": -3,
+              "speedOut": -3,
+              "textHeight": 3,
+              "minHeight": 4,
+              "maxHeight": 5
+            }
+          },
+          {
+            "id": "4d38b142-8565-52a4-a61e-e139fcdb96cd",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "lt",
+                "valueA": {
+                  "type": "variable",
+                  "value": "0"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 20
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "77cdf9a8-abaa-54a1-9ae8-87b252e46980",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Emergency bug fix!\nYou earn 30 credits\nto get back to work.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                },
+                {
+                  "id": "7988dc93-9233-5585-a776-7048a921cd39",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "0",
+                    "value": {
+                      "type": "add",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "0"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 30
+                      }
+                    }
+                  }
+                }
+              ],
+              "false": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}
