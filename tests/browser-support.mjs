@@ -1,5 +1,5 @@
 import { chromium } from 'playwright'
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { once } from 'node:events'
 import { resolve } from 'node:path'
@@ -8,6 +8,11 @@ export async function launch() {
   const mac = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
   const executablePath = process.env.PLAYWRIGHT_EXECUTABLE || (existsSync(mac) ? mac : undefined)
   return chromium.launch({ executablePath, args: process.platform === 'darwin' ? ['--use-angle=metal'] : ['--enable-unsafe-swiftshader'] })
+}
+
+export function buildStatic() {
+  execFileSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build'], { stdio: ['ignore', 'ignore', 'inherit'] })
+  execFileSync(process.execPath, ['scripts/check-dist.mjs'], { stdio: 'inherit' })
 }
 
 export async function serve(cwd, run) {

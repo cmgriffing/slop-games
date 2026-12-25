@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import { coverPath } from '../../../../lib/catalog.mjs'
 import type { Group } from '../../../../lib/ui'
 import Site from '../../../../layouts/Site.astro'
 import Icon from '../../../../components/Icon.astro'
@@ -15,7 +16,7 @@ const { group, doc } = Astro.props
 ---
 <Site>
   <div class="wrap guide-page">
-    <a class="back-link" href={group.path}><Icon name="back" size={18}/>Back to comparison</a>
+    <a class="back-link" href={coverPath(group) + '#journal'}><Icon name="back" size={18}/>Back to notes</a>
     <p class="eyebrow">{group.title} / Experiment notes</p>
     <article class="prose" set:html={doc.html}/>
   </div>

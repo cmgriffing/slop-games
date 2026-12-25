@@ -1,11 +1,13 @@
 import { failures, storage, touch } from './conditions.mjs'
 import { sessions } from './sessions.mjs'
+import { collection } from './collection.mjs'
 import { launch, serve, ids } from './browser-support.mjs'
 import { pages, downloads } from './downloads.mjs'
 import { enter } from './player.mjs'
 
 const suites = {
   pages,
+  collection,
   downloads,
   failures, storage, touch,
   sessions,

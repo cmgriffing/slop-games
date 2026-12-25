@@ -19,7 +19,7 @@ const origin = import.meta.env.DEV && Astro.site?.origin === localOrigin ? Astro
 const canonical = new URL(path, origin).href
 const image = new URL(preview.image, origin).href
 const games = await getCollection('games')
-const paths = games.flatMap(g => g.data.versions.map(v => v.path)).filter(other => other !== path)
+const paths = games.map(g => g.data.versions.map(v => v.path))
 const home = path === '/'
 ---
 <!doctype html>
@@ -70,9 +70,9 @@ const home = path === '/'
       <button class="icon-button dismiss" aria-label="Close about" type="button"><Icon name="close" /></button>
       <img src={mascot} alt="" width="66" height="54"/>
       <h2 id="about-title">About Slop Games</h2>
-      <p>What happens when you give the same game idea to different AI tools? This little arcade keeps the results playable, quirks and all.</p>
-      <p>Compare versions, jump into a game, or take the source apart. Everything runs in your browser. There’s no sign-in, real token bill, or live AI service.</p>
-      <p>Each version keeps its own saves in this browser. Check the manual for where to save.</p>
+      <p>Slop Games is a collection of games made with AI, quirks and all. Pick a cover to play in your browser. Feeling lucky? Try “Surprise me.”</p>
+      <p>Some ideas get a second take. When they do, you can choose which version to play. Each keeps its own saves in this browser.</p>
+      <p>Look below the player for the original manual and downloads, including the source if you want to tinker.</p>
     </dialog>}
     <script>
       const about = document.querySelector<HTMLDialogElement>('#about')
@@ -86,8 +86,9 @@ const home = path === '/'
       const random = document.querySelector<HTMLButtonElement>('[data-random]')
       if (random) {
         random.hidden = false
-        const choices = JSON.parse(random.dataset.random!) as string[]
-        random.addEventListener('click', () => location.assign(choices[Math.floor(Math.random() * choices.length)]))
+        const games = JSON.parse(random.dataset.random!) as string[][]
+        const pick = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)]
+        random.addEventListener('click', () => location.assign(pick(pick(games))))
       }
     </script>
   </body>

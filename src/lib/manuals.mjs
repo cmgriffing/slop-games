@@ -3,7 +3,7 @@ import { posix } from 'node:path'
 import { decodeHTML } from 'entities'
 import { Marked, Renderer } from 'marked'
 import { readAsset } from '../../scripts/files.mjs'
-import { requireFile } from './catalog.mjs'
+import { coverPath, requireFile } from './catalog.mjs'
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
@@ -53,10 +53,17 @@ export function renderManual(root, version, media, override) {
   const base = version.path
   const main = version.readme
   const journal = !version.release
+  const mainFragment = hash => journal ? '#journal-' + hash.slice(1) : hash
 
   function render(path, content, doc) {
     const renderer = new Renderer()
-    const ids = new Map()
+    // Keep page anchors usable even for a project titled “Manual” or a
+    // README with its own “Downloads” section.
+    const ids = new Set(journal && !doc ? [] : ['main'])
+    if (!doc && !journal) {
+      for (const id of ['player', 'manual', 'journal', 'downloads', 'cartridge-manual']) ids.add(id)
+    }
+    let hasTitle = false
     function local(href) {
       const [part, fragment] = href.split('#')
       const target = posix.normalize(posix.join(posix.dirname(path), decodeURIComponent(part)))
@@ -70,11 +77,15 @@ export function renderManual(root, version, media, override) {
     }
     renderer.html = ({ text }) => escape(text)
     renderer.heading = function ({ tokens, depth, text }) {
-      const name = anchor(text)
-      const count = ids.get(name) ?? 0
-      ids.set(name, count + 1)
-      const id = count ? name + '-' + count : name
-      const level = Math.min(6, depth + Number(!journal && path === main))
+      const name = anchor(text) || 'section'
+      let id = name
+      for (let n = 1; ids.has(id); n++) id = name + '-' + n
+      ids.add(id)
+      if (journal && path === main) id = 'journal-' + id
+      const level = doc
+        ? Math.max(hasTitle ? 2 : 1, depth)
+        : Math.min(6, Math.max(2, depth + headingOffset))
+      if (level === 1) hasTitle = true
       return '<h' + level + ' id="' + id + '">' + this.parser.parseInline(tokens) + '</h' + level + '>\n'
     }
     renderer.table = function (token) {
@@ -95,9 +106,13 @@ export function renderManual(root, version, media, override) {
           return label + ' <code class="example">Local example · ' + escape(href) + '</code>'
         return link(href)
       }
-      if (/^(?:#|mailto:)/i.test(href)) return link(href)
+      if (href.startsWith('#')) return link(path === main ? mainFragment(href) : href)
+      if (/^mailto:/i.test(href)) return link(href)
       const { target, hash } = local(href)
-      if (target === main) return link(base + (hash || (journal ? '' : '#manual')))
+      if (target === main) {
+        const page = journal ? coverPath(version) : base
+        return link(page + (hash ? mainFragment(hash) : journal ? '#journal' : '#manual'))
+      }
       if (journal) {
         const game = version.versions.find(v => target === v.id || target === v.id + '/' + v.readme)
         if (game) return link(game.path + (hash || (target === game.id ? '' : '#manual')))
@@ -125,7 +140,11 @@ export function renderManual(root, version, media, override) {
         if (!next || (next.type === 'heading' && next.depth <= tokens[i].depth)) tokens.splice(i, 1)
       }
     }
-    return md.parser(tokens)
+    // A journal and a README can share the player's h1. Supporting documents
+    // have a page of their own, even when the source has no top-level heading.
+    const headingOffset = Number(tokens.some(token => token.type === 'heading' && token.depth === 1))
+    const html = md.parser(tokens)
+    return doc && !hasTitle ? '<h1>' + escape(doc.subject) + '</h1>\n' + html : html
   }
 
   const html = render(main, override ?? read(posix.join(root, main)))

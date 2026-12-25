@@ -43,23 +43,32 @@ svg { flex: none; vertical-align: middle }
 .shuffle:hover { background: #292b34; border-color: #696a74 }
 .shuffle .dice { color: var(--gold); transition: transform .35s }
 .shuffle:hover .dice { transform: rotate(85deg) }
-.library > section + section { margin-top: 5rem }
-.feature { background: #141923; border-radius: 24px; isolation: isolate; overflow: hidden; position: relative; display: flex; align-items: center; min-height: clamp(392px, 31vw, 490px) }
-.feature::before, .feature::after, .cover { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
-.cover { object-fit: cover; object-position: 58% 47%; z-index: -3 }
-.feature::before { content: ''; z-index: -2; background: linear-gradient(90deg, #080f23f5, #091025d6 24%, #0911278a 45%, #09112708 69%), linear-gradient(0deg, #0a102668, transparent 41%) }
-.feature::after { content: ''; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff1f }
-.feature-copy { padding: clamp(35px, 2.9vw, 46px) clamp(38px, 4.6vw, 75px); max-width: min(64%, 810px) }
+.library .section-title { margin-block: clamp(18px, 2vw, 32px) clamp(20px, 2vw, 32px) }
+.library h1 { font-size: clamp(28px, 2.5vw, 38px); line-height: 1.2; letter-spacing: -.035em }
+.library .star { color: var(--gold) }
+.game-grid { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: clamp(20px, 2vw, 32px) }
+.game-cover { position: relative; isolation: isolate; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--surface); border-radius: 20px }
+.game-cover::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff1f; transition: box-shadow .2s }
+.game-cover:is(:hover, :focus-visible)::after { box-shadow: inset 0 0 0 2px var(--gold) }
+.game-cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover }
+.game-copy { flex: 1; display: flex; align-items: start; flex-direction: column; padding: clamp(22px, 2vw, 32px); overflow-wrap: anywhere }
+.game-copy .display { font-size: clamp(24px, 2vw, 32px); line-height: 1.17 }
+.game-copy p { margin: 14px 0 24px; font-size: 17px; color: #d5d5df; text-wrap: pretty }
+.open-game { display: inline-flex; align-items: center; gap: 12px; margin-top: auto; color: var(--gold); font-weight: 650 }
+.open-game .arrow { transition: transform .2s }
+.game-cover:is(:hover, :focus-visible) .arrow { transform: translateX(4px) }
+.game-grid > :only-child .game-cover { justify-content: center; min-height: clamp(460px, 39vw, 590px) }
+.game-grid > :only-child .game-cover img { position: absolute; inset: 0; height: 100%; object-position: 66% 35%; z-index: -2 }
+.game-grid > :only-child .game-cover::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #080f23f7, #091025dc 30%, #091127aa 50%, transparent 71%) }
+.game-grid > :only-child .game-copy { flex: none; max-width: 64%; padding: clamp(35px, 4.6vw, 75px) }
+.game-grid > :only-child .display { max-width: 10em; font-size: clamp(45px, 5vw, 76px); line-height: 1.08 }
+.game-grid > :only-child p { margin: 22px 0 32px; max-width: 23em; color: #f2f2fb; font-size: clamp(18px, 1.45vw, 22px) }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; object-fit: cover; object-position: 58% 47%; z-index: -3 }
 .eyebrow { gap: 9px; font: 700 12px/1.4 var(--mono); color: var(--gold); letter-spacing: .13em; text-transform: uppercase }
 .display { font: 400 clamp(48px, 4.95vw, 76px)/1.08 var(--display); letter-spacing: -.03em; text-wrap: balance }
-.feature-copy .display { margin: 18px 0; max-width: 10em }
-.feature-copy p, .group-head p { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.46; text-wrap: pretty; max-width: 26em; color: #f2f2fb }
-.primary { display: inline-flex; justify-content: center; gap: 13px; min-height: 52px; padding: .8rem 1.55rem; border-radius: 12px; color: #191613; background: var(--gold); font-weight: 700; font-size: 17px; transition: background .16s, transform .16s }
-.feature .primary { margin-top: clamp(24px, 2.2vw, 36px) }
+.primary, .game-grid > :only-child .open-game { display: inline-flex; justify-content: center; gap: 13px; min-height: 52px; padding: .8rem 1.55rem; border-radius: 12px; color: #191613; background: var(--gold); font-weight: 700; font-size: 17px; transition: background .16s, transform .16s }
 .primary:hover { background: #ffdd7d; transform: translateY(-2px) }
 .primary:active { transform: translateY(1px) }
-.primary .arrow { transition: transform .2s }
-.primary:hover .arrow { transform: translateX(3px) }
 .section-title { gap: 14px; margin: clamp(32px, 3.2vw, 48px) 0 22px }
 h2 { font-size: clamp(25px, 2.2vw, 34px); font-weight: 700; letter-spacing: -.035em; line-height: 1.2 }
 .count { display: inline-grid; place-content: center; background: #282933; color: #cacbd5; min-width: 27px; height: 27px; padding-inline: .4rem; border-radius: 8px; font: 650 14px var(--mono) }
@@ -95,8 +104,8 @@ body:has(dialog[open]) { overflow: hidden }
 .comparison { max-width: 1160px }
 .group-head { padding-top: clamp(22px, 3vw, 46px) }
 .group-head .display { font-size: clamp(40px, 4.6vw, 67px); margin: 26px 0 20px }
-.group-head p { color: #c4c5d1; max-width: 42em }
-.journal { margin-top: 2rem }
+.group-head p { color: #c4c5d1; max-width: 42em; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.46; text-wrap: pretty }
+.comparison .journal { margin-top: 2rem }
 .comparison .section-title { margin-bottom: 8px }
 .experiments { padding: 0; list-style: none }
 .experiments > li { display: grid; grid-template-columns: minmax(225px, 30%) 1fr auto; align-items: center; gap: clamp(22px, 3vw, 48px); padding: 30px 0; border-bottom: 1px solid var(--line) }
@@ -104,16 +113,15 @@ body:has(dialog[open]) { overflow: hidden }
 .experiment h3 { margin: .45rem 0 .6rem; font-size: clamp(24px, 2.1vw, 32px); line-height: 1.2; letter-spacing: -.035em }
 .experiment h3 a:hover { color: var(--gold) }
 .experiment > p:not(.eyebrow) { font-size: 17px; color: #c5c6d1; max-width: 50ch }
-.experiment dl { margin-top: 1rem; display: flex; gap: .5rem 1.5rem; flex-wrap: wrap; font-size: 14px }
-.experiment dt, .experiment dd { display: inline; overflow-wrap: anywhere }
-.experiment dt { color: #a5a6b5; margin-right: .45rem }
+.facts { display: flex; gap: .5rem 1.5rem; flex-wrap: wrap; font-size: 14px }
+.experiment .facts { margin-top: 1rem }
+.facts dt, .facts dd { display: inline; overflow-wrap: anywhere }
+.facts dt { color: #a5a6b5; margin-right: .45rem }
 .action { display: grid; justify-items: center; gap: 10px; margin-right: 1rem }
 .action .primary { padding: .55rem 1.4rem; min-height: 45px; gap: 8px; font-size: 16px }
 .action small { font: 500 13px var(--mono); color: var(--muted) }
 @media (max-width: 1040px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .feature-copy { max-width: 69% }
-  .feature .display { font-size: 5.6vw }
   .experiments > li { grid-template-columns: 30% 1fr auto }
   .action { margin-right: 0 }
 }
@@ -125,11 +133,13 @@ body:has(dialog[open]) { overflow: hidden }
   .shuffle { margin-left: 0; padding-inline: 12px }
   .brand { gap: 8px }
   .brand img { width: 35px }
-  .feature { align-items: end; min-height: clamp(455px, 90vw, 535px); border-radius: 19px }
-  .feature-copy { padding: 30px; max-width: 100% }
-  .feature-copy .display { font-size: clamp(37px, 8vw, 54px); margin: 13px 0 }
+  .game-grid > :only-child .game-cover { justify-content: end; min-height: clamp(480px, 95vw, 580px) }
+  .game-grid > :only-child .game-cover img { object-position: 78% 35% }
+  .game-grid > :only-child .game-cover::before { background: linear-gradient(0deg, #080e20fa 3%, #0a1229e8 28%, #0a122974 62%, transparent 89%) }
+  .game-grid > :only-child .game-copy { max-width: 100%; padding: 175px 7% 30px }
+  .game-grid > :only-child .display { font-size: clamp(29px, 8.5vw, 52px) }
+  .game-grid > :only-child p { font-size: 17px; margin: 16px 0 24px }
   .cover { object-position: 73% 35% }
-  .feature::before { background: linear-gradient(0deg, #080e20fa 3%, #0a1229e8 25%, #0a122974 61%, transparent 89%) }
   .experiments > li { grid-template-columns: 1fr; gap: 20px }
   .comparison-art { aspect-ratio: 2 }
   .action { display: flex; gap: 20px }
@@ -141,9 +151,6 @@ body:has(dialog[open]) { overflow: hidden }
   .masthead nav button { font-size: 15px }
   .shuffle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   .shuffle { padding: 0 10px }
-  .feature-copy { padding: 24px }
-  .feature-copy .display { font-size: clamp(29px, 8.8vw, 48px); margin: 11px 0 14px }
-  .feature-copy p { font-size: 16px }
   .primary { min-height: 48px; font-size: 16px; padding: .6rem 1.2rem }
   .section-title { margin-bottom: 16px }
   .cards { gap: 14px; grid-template-columns: 1fr }

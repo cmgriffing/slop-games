@@ -2,15 +2,15 @@
 import type { Group } from '../lib/ui'
 import { title } from '../lib/ui'
 import Icon from './Icon.astro'
-interface Props { group: Group; omit?: string }
+interface Props { group: Group; omit: string }
 const { group, omit } = Astro.props
 const versions = group.versions.filter(v => v.id !== omit)
 ---
 <ul class="cards">
   {versions.map(version => <li>
-    <a class="card" href={version.path} aria-label={'Play ' + version.platform + ' · ' + title(version)}>
+    <a class="card" href={version.path} aria-label={'Play ' + version.platform + ' · ' + title(group, version)}>
       <div class="still">
-        <img class:list={{ pixel: version.player === 'binjgb' }} src={version.preview} alt="" loading={omit ? 'lazy' : 'eager'}/>
+        <img class:list={{ pixel: version.player === 'binjgb' }} src={version.preview} alt="" loading="lazy"/>
         <span class="play-cue"><Icon name="play" size={20}/></span>
       </div>
       <div class="card-meta">

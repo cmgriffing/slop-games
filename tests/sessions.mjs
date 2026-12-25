@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
 import { mkdirSync } from 'node:fs'
-import { ids, oneShot, persistent } from './browser-support.mjs'
+import { buildStatic, ids, oneShot, persistent } from './browser-support.mjs'
 import { cartridge, checkText, keyFor, moveAndSave, oneShotGame, persistentGame, saved } from './campaigns.mjs'
 import { enter } from './player.mjs'
 import { digest } from '../scripts/files.mjs'
@@ -56,8 +55,7 @@ export async function sessions(browser, origin) {
     assert.notEqual(updated[1], first[1], 'Moving and saving did not change ModRetro')
     assert.deepEqual(updated, first.with(1, updated[1]), 'Saving ModRetro changed another game')
     // Keep the same browser origin and profile as we replace the static output.
-    execFileSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build'], {stdio: ['ignore', 'ignore', 'inherit']})
-    execFileSync(process.execPath, ['scripts/check-dist.mjs'], {stdio: 'inherit'})
+    buildStatic()
     for (const id of ids) await play(id, 'rebuilt')
     await page.goto(origin + '/')
     assert.deepEqual(await fingerprints(page), updated)

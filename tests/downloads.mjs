@@ -10,6 +10,45 @@ import { resolvePreviews } from '../scripts/previews.mjs'
 import { group, ids, serve } from './browser-support.mjs'
 import { versionPath } from './player.mjs'
 
+async function followCovers(page, origin, groups) {
+  await page.goto(origin + '/')
+  const grid = page.locator('.library')
+  assert.equal(await grid.locator('h1').innerText(), 'Game library')
+  assert.equal(await grid.locator('a').count(), groups.length)
+  assert.equal(await grid.locator('.cards, .experiments, .facts, .edition, .count').count(), 0)
+  assert.doesNotMatch(await grid.innerText(), /Compare versions|Pick a version/)
+  for (const game of groups) {
+    const cover = grid.getByRole('link', { name: game.title, exact: true })
+    assert.equal(await cover.locator('img').getAttribute('src'), game.artwork)
+    assert.equal(await cover.locator('h2').innerText(), game.title)
+    assert.equal(await cover.locator('p').innerText(), game.summary)
+    const standalone = game.versions.length === 1
+    const destination = standalone ? game.versions[0].path : game.path
+    assert.equal(await cover.getAttribute('href'), destination)
+    await cover.press('Enter')
+    await page.waitForURL(origin + destination)
+    assert(await page.locator(standalone ? '#play-game' : '#versions').isVisible())
+    await page.goto(origin + '/')
+  }
+}
+
+async function surprise(page, origin, groups) {
+  // Exercise every interval in both draws without relying on a random sample.
+  const order = await page.locator('.game-cover h2').allInnerTexts()
+  assert.equal(order.length, groups.length)
+  for (const [index, name] of order.entries()) {
+    const { versions } = groups.find(game => game.title === name)
+    for (const [i, version] of versions.entries()) {
+      await page.evaluate(rolls => { Math.random = () => rolls.shift() },
+        [(index + .5) / order.length, (i + .5) / versions.length])
+      await page.locator('[data-random]').click()
+      await page.waitForURL(origin + version.path)
+      assert(await page.locator('#player[data-state=poster] .estimate').isVisible())
+      await page.goto(origin + '/')
+    }
+  }
+}
+
 async function preventPayloads(page, origin, failures) {
   await page.route('**/*', route => {
     const url = new URL(route.request().url())
@@ -21,12 +60,13 @@ async function preventPayloads(page, origin, failures) {
   })
 }
 
-async function checkCrawler(browser, origin, records) {
+async function checkCrawler(browser, origin, records, groups) {
   const page = await browser.newPage({ javaScriptEnabled: false })
   const failures = []
   const seen = new Set()
   try {
     await preventPayloads(page, origin, failures)
+    await followCovers(page, origin, groups)
     for (const [path, record] of records) {
       const response = await page.goto(origin + path)
       assert.equal(response.status(), 200, path)
@@ -60,7 +100,7 @@ export async function pages(browser, origin) {
   const catalog = library()
   const { groups } = catalog
   const records = resolvePreviews(catalog)
-  await checkCrawler(browser, origin, records)
+  await checkCrawler(browser, origin, records, groups)
   const routes = new Set(records.keys())
   const assets = new Set()
   const anchors = []
@@ -71,6 +111,8 @@ export async function pages(browser, origin) {
   page.on('response', r => { if (r.status() >= 400) failures.push(r.url()) })
   try {
     await preventPayloads(page, origin, failures)
+    await followCovers(page, origin, groups)
+    await surprise(page, origin, groups)
     for (const route of routes) {
       const response = await page.goto(origin + route)
       assert.equal(response.status(), 200, route)
@@ -99,19 +141,38 @@ export async function pages(browser, origin) {
       }
       const game = groups.find(g => g.path === route)
       if (game) {
+        assert(game.versions.length > 1)
         assert.equal(await page.locator('.experiments > li').count(), game.versions.length)
+        assert.deepEqual(await page.locator('.experiments .primary').evaluateAll(links => links.map(a => a.pathname)),
+          game.versions.map(v => v.path))
         assert.equal(await page.locator('.journal').count(), game.journal.html ? 1 : 0)
         if (game.journal.html) assert.equal(await page.locator('.journal ~ #versions').count(), 1)
       }
-      if (ids.some(id => route === versionPath(id))) {
-        assert.equal(await page.locator('.return-group').getAttribute('href'), '/games/' + group + '/')
+      const owner = groups.find(g => g.versions.some(v => v.path === route))
+      if (owner) {
+        const version = owner.versions.find(v => v.path === route)
+        const standalone = owner.versions.length === 1
+        for (const link of ['.return-group', '.manual-nav a:first-child'])
+          assert.equal(await page.locator(link).getAttribute('href'), standalone ? '/' : owner.path)
         assert.deepEqual((await page.locator('.siblings .card').evaluateAll(items => items.map(a => a.pathname))).sort(),
-          ids.map(versionPath).filter(path => path !== route).sort())
+          owner.versions.map(v => v.path).filter(path => path !== route).sort())
+        assert.equal(await page.locator('#player h1').innerText(), owner.title)
+        assert.equal(await page.locator('#player').getAttribute('data-total'), String(version.launchBytes))
+        assert(await page.locator('#play-game').isVisible())
+        assert(await page.locator('.estimate').isVisible())
+        assert.equal(await page.locator('.journal').count(), standalone && owner.journal.html ? 1 : 0)
+        assert.equal(await page.locator('.edition').count(), standalone ? 0 : 1)
         assert(await page.locator('#manual .prose').first().innerText())
+        for (const file of version.release.downloads) {
+          const url = await page.locator('#download-' + file.kind).evaluate(control =>
+            control.getAttribute('href') ?? JSON.parse(control.dataset.parts).path)
+          assert.equal(url, '/play/' + owner.id + '/' + file.path)
+        }
       }
       if (route === '/') {
         await page.locator('[data-about]').click()
         await page.locator('dialog[open]').waitFor()
+        assert.match(await page.locator('#about').innerText(), /collection of games/)
         await page.keyboard.press('Escape')
         assert.equal(await page.locator('dialog[open]').count(), 0)
       }

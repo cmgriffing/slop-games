@@ -37,7 +37,8 @@ test('invalid measurements, lists, required fields and dates point to a version 
 
 test('duplicate URLs, missing files, and swapped manifests fail early', () => {
   const version = original.versions[0]
-  assert.throws(() => parseCatalog({ ...original, versions: [version, version] }), /Duplicate.*gb-studio/)
+  assert.throws(() => parseCatalog({ ...original, versions: [] }), /gotta-prompt-them-all versions/)
+  assert.throws(() => parseCatalog({ ...original, versions: [version, version] }), /Duplicate.*gotta-prompt-them-all\/gb-studio/)
   for (const field of ['project', 'readme', 'artwork', 'preview', 'manual', 'manifest'])
     assert.throws(() => versionPaths('games/' + original.id, { ...version, [field]: 'missing' }),
       new RegExp('gb-studio ' + field))

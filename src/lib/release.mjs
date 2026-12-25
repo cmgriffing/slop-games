@@ -83,6 +83,6 @@ export function verifyRelease(raw, version, root) {
     expect(isDeepStrictEqual(embedded.assets, assets), 'entry point references stale launch assets')
     return release
   } catch (error) {
-    throw new Error(id + ': ' + error.message, { cause: error })
+    throw new Error(group + '/' + id + ': ' + error.message, { cause: error })
   }
 }

@@ -73,6 +73,22 @@ test('static head verification decodes entities and reports missing pages and ev
   assert.throws(verify, /second\/: cannot read page head/)
 })
 
+test('page checks catch stale comparison links and duplicate or missing document anchors', t => {
+  const root = scratch(t)
+  const write = (path, body) => {
+    mkdirSync(join(root, path), { recursive: true })
+    writeFileSync(join(root, path, 'index.html'), page(path).replace('</body>', body + '</body>'))
+  }
+  write('/first/', '<a href="/second/#journal-caf%C3%A9">Notes</a>')
+  write('/second/', '<h2 id="journal-café">Café</h2>')
+  verifyHeads(root, records, origin)
+  write('/second/', '<a href="/removed/">Gone</a><h2 id="manual"></h2><div id="manual"></div>')
+  assert.throws(() => verifyHeads(root, records, origin), error =>
+    error.message.includes('/second/: duplicate id #manual') &&
+    error.message.includes('/first/: broken page link /second/#journal-caf%C3%A9') &&
+    error.message.includes('/second/: broken page link /removed/'))
+})
+
 test('wrong URLs, blank or conflicting fields, preloads and normalized duplicates fail with their owners', t => {
   const root = scratch(t)
   for (const path of records.keys()) mkdirSync(join(root, path))

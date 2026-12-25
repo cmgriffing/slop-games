@@ -73,13 +73,25 @@ test('the library and games use the catalog captures, including small and large 
   for (const n of [1, 2, 3, 5]) {
     const versions = n === 5 ? [extra, ...group.versions] : group.versions.slice(0, n)
     const records = resolvePreviews({ ...catalog, groups: [{ ...group, versions }] })
+    if (n === 1) {
+      assert(!records.has(group.path))
+      const player = records.get(versions[0].path)
+      assert.equal(player.heading, group.title)
+      assert.equal(player.parent, undefined)
+      assert.equal(player.action, 'Play in your browser')
+      assert.equal(records.get('/').art.length, 1)
+      const withoutInvite = await renderCard({ ...player, action: 'Play now' })
+      const card = await renderCard(player)
+      await checkPng(card)
+      assert(!(await pixels(card)).equals(await pixels(withoutInvite)))
+      continue
+    }
     const comparison = records.get(group.path)
     assert.equal(comparison.art.length, Math.min(n, 4))
     assert.equal(records.get('/').art.length, comparison.art.length)
-    if (n === 1) assert.doesNotMatch(comparison.title, /Compare/)
     if (n === 5) {
       assert.match(comparison.label, /five versions/)
-      assert.match(records.get('/').label, /five ways/)
+      assert.equal(records.get('/').label, previews.get('/').label)
       assert.deepEqual(comparison.art.map(shot => shot.source), art.map(shot => shot.source))
     }
     await checkPng(await renderCard(comparison))
@@ -88,7 +100,7 @@ test('the library and games use the catalog captures, including small and large 
 
 test('each guide has its own artwork and a new journal guide can use the cover', async () => {
   const digests = new Set()
-  for (const [path, record] of previews) if (record.template === 'guide') {
+  for (const [path, record] of previews) if (group.versions.some(v => path.startsWith(v.path + 'guide/'))) {
     assert(record.parent && record.alt && record.heading, path)
     if (path.endsWith('/assets-art/')) assert.match(record.art[0].source, /maps\/mission\.jpg$/)
     if (path.endsWith('/docs-art/')) assert.match(record.art[0].source, /art\/homeward\.png$/)
@@ -116,7 +128,7 @@ test('publisher keeps a private index, updates only changed cards and cleans ret
   const doc = { path: version.path + 'guide/controls/', subject: 'Controls' }
   version.guide.docs.push(doc)
   const media = new Map([...catalog.media].filter(([, url]) => url === version.preview))
-  const sample = { groups: [{ ...group, versions: [version] }], media }
+  const sample = { groups: [{ ...group, journal: { docs: [] }, versions: [version] }], media }
   async function refresh() {
     await publish(sample, work)
     const index = readPreviewIndex(work)
@@ -135,7 +147,8 @@ test('publisher keeps a private index, updates only changed cards and cleans ret
   doc.subject = 'Game controls'
   const second = await refresh()
   assert.notEqual(first[doc.path].image, second[doc.path].image)
-  for (const path of ['/', group.path, version.path]) assert.deepEqual(first[path], second[path])
+  assert(!Object.hasOwn(first, group.path))
+  for (const path of ['/', version.path]) assert.deepEqual(first[path], second[path])
   version.guide.docs.pop()
   const third = await refresh()
   assert(!third[doc.path])

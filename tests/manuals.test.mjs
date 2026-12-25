@@ -36,6 +36,20 @@ test('every rebuild reads the selected manual from disk', t => {
   assert.match(render(), /Local example/)
 })
 
+test('embedded headings leave player anchors intact and guides have a single page title', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'headings-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  writeFileSync(join(dir, 'Notes.md'), '## Setup\n\nA detail.')
+  writeFileSync(join(dir, 'More.md'), '# One\n\n# Two')
+  const manual = { release: {}, readme: 'README.md', path: '/games/example/first/' }
+  const { html, docs } = renderManual(dir, manual, null,
+    '# Manual\n\n## Downloads\n\n[Files](#downloads) [Notes](Notes.md) [More](More.md)')
+  assert.match(html, /<h2 id="manual-1">Manual/)
+  assert.match(html, /<h3 id="downloads-1">Downloads/)
+  assert.match(html, /href="#downloads"/)
+  for (const doc of docs) assert.equal(doc.html.match(/<h1[ >]/g).length, 1)
+})
+
 test('manual source links point inside the corresponding downloadable ZIP', () => {
   for (const version of group.versions) {
     const { guide, release } = version

@@ -46,7 +46,7 @@ async function montage(art) {
 async function gameCard({ art, heading, label, parent, action }) {
   const layers = await brand()
   const shot = art[0]
-  if (!parent) layers.push(...await montage(art))
+  if (!action) layers.push(...await montage(art))
   else if (shot.pixel) {
     layers.push(at(svg(`${dots}<rect x="591" width="609" height="630" fill="url(#dots)"/>
       <path fill="${gold}" d="M658 105h500v454H658z"/>
@@ -57,17 +57,20 @@ async function gameCard({ art, heading, label, parent, action }) {
       at(svg(`<rect x="602" width="8" height="630" fill="${gold}"/>`)))
   }
 
-  const width = parent ? (shot.pixel ? 525 : 506) : 470
+  const width = action ? (shot.pixel ? 525 : 506) : 470
   const title = await lettering(heading, width, parent ? 168 : 295, parent ? 96 : 101, { wrap: !parent || heading.length > 13 })
   const line = await lettering(label.toUpperCase(), width, 40, 30, { face: 'mono', color: gold })
   // Keep wrapped edition headings above the game name and play invitation.
   const height = line.height + 34 + title.height
-  const top = parent ? Math.min(288 - height / 2, 370 - height) : 370 - height / 2
+  const top = parent ? Math.min(288 - height / 2, 370 - height) : (action ? 310 : 370) - height / 2
   layers.push(at(line.input, 64, top), at(title.input, 60, top + line.height + 34))
   if (parent) {
     const name = await lettering(parent, width, 82, 39, { face: 'body', wrap: true })
+    layers.push(at(name.input, 62, 399))
+  }
+  if (action) {
     const invite = await lettering(action, width - 44, 46, 38, { face: 'body', color: gold })
-    layers.push(at(name.input, 62, 399),
+    layers.push(
       at(svg(`<path fill="${gold}" d="M64 503h5v3h5v3h5v3h5v3h5v6h-5v3h-5v3h-5v3h-5v3h-5z"/>`)),
       at(invite.input, 105, 519 - invite.height / 2))
   }

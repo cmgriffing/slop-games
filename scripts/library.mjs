@@ -1,7 +1,7 @@
-import { readdirSync, readFileSync, unlinkSync } from 'node:fs'
+import { lstatSync, readdirSync, readFileSync, unlinkSync } from 'node:fs'
 import { basename, extname, join, relative } from 'node:path'
 import sharp from 'sharp'
-import { readCatalogs } from '../src/lib/catalog.mjs'
+import { readCatalogs, requireFile } from '../src/lib/catalog.mjs'
 import { renderManual } from '../src/lib/manuals.mjs'
 import { previewIndex } from '../src/lib/share.mjs'
 import { imagePath, resolvePreviews } from './previews.mjs'
@@ -30,7 +30,12 @@ export function library() {
   }
   const groups = readCatalogs().map(group => {
     const root = 'games/' + group.id
-    const journal = renderManual(root, { ...group, readme: 'README.md' }, image)
+    const readme = 'README.md'
+    let journal = { html: '', docs: [], plainText: '' }
+    if (lstatSync(join(root, readme), { throwIfNoEntry: false })) {
+      requireFile(root, readme, group.id + ' journal')
+      journal = renderManual(root, { ...group, readme }, image)
+    }
     return {
       ...group, journal, artwork: image(join(root, group.artwork)),
       versions: group.versions.map(version => ({

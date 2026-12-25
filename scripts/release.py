@@ -13,7 +13,7 @@ from frames import BINJGB, MOD, cartridge_files, frame, godot_files
 
 RELEASES = ROOT / "releases" / GROUP
 ORIGINALS = json.loads((ROOT / "archives/inventory.json").read_text())["versions"]
-SOURCES = {v["id"]: v for v in ORIGINALS}
+SOURCES = {v["id"]: v for v in ORIGINALS if v["root"] == f"games/{GROUP}/{v['id']}"}
 GODOT = ROOT / SOURCES[PERSISTENT]["root"]
 NESTED = "outputs/" + GROUP + "/"
 GBC = "Gotta-Prompt-Them-All.gbc"
