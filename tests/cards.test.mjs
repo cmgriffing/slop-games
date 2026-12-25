@@ -49,6 +49,19 @@ test('cartridge art keeps the whole capture and scales in native pixel blocks', 
   }
 })
 
+test('only playable versions show the browser invitation and include it in the image alt text', async () => {
+  const players = new Set(catalog.groups.flatMap(game => game.versions.map(version => version.path)))
+  const action = 'Play in your browser'
+  for (const [path, record] of previews) {
+    assert.equal(record.action, players.has(path) ? action : undefined, path)
+    assert.equal(record.alt.includes(action), players.has(path), path)
+  }
+  const player = previews.get(group.versions[0].path)
+  const original = await renderCard(player)
+  const changed = await renderCard({ ...player, action: 'Play now' })
+  assert(!(await pixels(original)).equals(await pixels(changed)))
+})
+
 test('the library and games use the catalog captures, including small and large groups', async () => {
   for (const [path, record] of previews) if (record.template !== 'guide') {
     await checkPng(await renderCard(record))
