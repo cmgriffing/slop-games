@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
+import { localOrigin } from '../lib/origin.mjs'
+import { imageHeight, imageWidth, readPreviewIndex, siteName } from '../lib/share.mjs'
 import mascot from '../assets/mascot.svg?url'
 import Icon from '../components/Icon.astro'
 import '@fontsource/dela-gothic-one/latin.css'
@@ -7,11 +9,18 @@ import '@fontsource-variable/outfit'
 import '@fontsource-variable/jetbrains-mono'
 import '../styles/site.css'
 
-interface Props { title?: string; description?: string; player?: boolean }
-const { title, description = 'An arcade of AI-made games. Play each experiment and compare versions.', player = false } = Astro.props
+interface Props { player?: boolean }
+const { player = false } = Astro.props
+const path = decodeURI(Astro.url.pathname)
+const preview = readPreviewIndex()[path]
+if (!preview) throw new Error('Missing share preview for ' + path)
+const { title, description, alt } = preview
+const origin = import.meta.env.DEV && Astro.site?.origin === localOrigin ? Astro.url.origin : Astro.site
+const canonical = new URL(path, origin).href
+const image = new URL(preview.image, origin).href
 const games = await getCollection('games')
-const paths = games.flatMap(g => g.data.versions.map(v => v.path)).filter(path => path !== Astro.url.pathname)
-const home = Astro.url.pathname === '/'
+const paths = games.flatMap(g => g.data.versions.map(v => v.path)).filter(other => other !== path)
+const home = path === '/'
 ---
 <!doctype html>
 <html lang="en">
@@ -19,9 +28,25 @@ const home = Astro.url.pathname === '/'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101015" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={alt} />
     <link rel="icon" type="image/svg+xml" href={mascot} />
-    <title>{title ? title + ' · Slop Games' : 'Slop Games · Game library'}</title>
   </head>
   <body>
     <a class="skip" href={player ? '#manual' : '#main'}>{player ? 'Skip to manual' : 'Skip to content'}</a>

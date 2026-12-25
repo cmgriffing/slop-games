@@ -1,0 +1,78 @@
+{
+  "/games/gotta-prompt-them-all/gb-studio/": {
+    "alt": "GB Studio’s pixel-art street with the graduate and Luz between the HOME and TACOS signs."
+  },
+  "/games/gotta-prompt-them-all/modretro/": {
+    "alt": "ModRetro’s pixel-art Prompt District, with the developer surrounded by six storefronts."
+  },
+  "/games/gotta-prompt-them-all/godot-astra-6-2-oneshot/": {
+    "crop": [330, 82, 536, 463],
+    "alt": "The engineer and Alba outside the striped green awning of Packet Café in Astra 6.2 One-shot."
+  },
+  "/games/gotta-prompt-them-all/godot-astra-6-3-persistent/": {
+    "crop": [728, 155, 460, 425],
+    "alt": "Kit in her yellow jacket and Pip hovering beside the red front door in Astra 6.3 Persistent."
+  },
+  "/games/gotta-prompt-them-all/modretro/guide/outputs-gotta-prompt-them-all-license/": {
+    "label": "GB Studio format",
+    "style": "pixel",
+    "image": "modretro/outputs/gotta-prompt-them-all/assets/backgrounds/workshop.png",
+    "alt": "A pixel-art document in the green workshop frame beside ModRetro’s MIT license heading.",
+    "description": "Read Chris Maltby’s MIT license notice for the original GB Studio project format preserved in the ModRetro edition of Gotta Prompt Them All."
+  },
+  "/games/gotta-prompt-them-all/godot-astra-6-2-oneshot/guide/assets-art/": {
+    "heading": "Illustration sources",
+    "label": "Districts & characters",
+    "image": "godot-astra-6-2-oneshot/assets/maps/mission.jpg",
+    "crop": [568, 0, 774, 812],
+    "alt": "The painted Mission District café with a turquoise awning, flower baskets, and a sunset mural in Astra 6.2 One-shot.",
+    "description": "Explore the prompts behind the painted districts and character sprites in the Astra 6.2 One-shot edition of Gotta Prompt Them All."
+  },
+  "/games/gotta-prompt-them-all/godot-astra-6-3-persistent/guide/docs-web/": {
+    "label": "Web guide",
+    "style": "browser",
+    "image": "godot-astra-6-3-persistent/docs/screenshots/ferry.png",
+    "crop": [401, 18, 656, 453],
+    "alt": "A browser window framing Kit, Pip, and the red-roofed San Faro ferry at Ferry Landing.",
+    "description": "Launch the web ZIP, adjust the lighting for smoother play, and learn how to host the Godot build of Gotta Prompt Them All."
+  },
+  "/games/gotta-prompt-them-all/godot-astra-6-3-persistent/guide/docs-gameplay/": {
+    "label": "Gameplay guide",
+    "style": "panorama",
+    "image": "godot-astra-6-3-persistent/docs/screenshots/overage.png",
+    "crop": [92, 153, 1096, 288],
+    "alt": "Kit and Mira face off at their laptops with their flying companions in a Marigold Line rival encounter.",
+    "description": "Help Kit win jobs on the Marigold Line. Weigh effort against token costs, race rivals, and unlock new districts in Gotta Prompt Them All."
+  },
+  "/games/gotta-prompt-them-all/godot-astra-6-3-persistent/guide/docs-development/": {
+    "heading": "Godot project notes",
+    "label": "Development",
+    "style": "diagram",
+    "image": "godot-astra-6-3-persistent/assets/icons/pip.svg",
+    "alt": "Pip’s robot face above a diagram connecting the Godot scene director to the city and interface scripts.",
+    "description": "Build and test Gotta Prompt Them All from source. Follow the Godot scene tree, write a client job, and see how the persistent campaign saves progress."
+  },
+  "/games/gotta-prompt-them-all/godot-astra-6-3-persistent/guide/docs-art/": {
+    "heading": "The prompt behind Homeward",
+    "label": "Key art",
+    "style": "poster",
+    "image": "godot-astra-6-3-persistent/assets/art/homeward.png",
+    "alt": "Homeward shows Kit in orange headphones and Pip above San Faro’s cable car, bridge, and sunlit bay.",
+    "description": "Read the original image prompt for Homeward, the title illustration of Kit and Pip overlooking San Faro in Gotta Prompt Them All."
+  },
+  "/games/gotta-prompt-them-all/godot-astra-6-3-persistent/guide/notice/": {
+    "heading": "Credits & notices",
+    "label": "Engine, art & data",
+    "style": "credits",
+    "alt": "Type specimens for the three bundled fonts, Dela Gothic One, Outfit, and JetBrains Mono.",
+    "description": "Find the engine, model data, brand artwork, and typeface credits for the Astra 6.3 Persistent edition of Gotta Prompt Them All."
+  },
+  "/games/gotta-prompt-them-all/godot-astra-6-3-persistent/guide/license/": {
+    "label": "Project license",
+    "style": "stamp",
+    "image": "godot-astra-6-3-persistent/assets/art/homeward.png",
+    "crop": [288, 280, 660, 660],
+    "alt": "San Faro’s cable car and red suspension bridge in a circular seal next to the Astra 6.3 Persistent MIT license.",
+    "description": "Read Chris Griffing’s MIT license for the Astra 6.3 Persistent edition of Gotta Prompt Them All, including the terms for copying and changing the project."
+  }
+}

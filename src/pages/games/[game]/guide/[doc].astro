@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 interface Props { group: Group; doc: Group['journal']['docs'][number] }
 const { group, doc } = Astro.props
 ---
-<Site title={doc.title + ' · ' + group.title}>
+<Site>
   <div class="wrap guide-page">
     <a class="back-link" href={group.path}><Icon name="back" size={18}/>Back to comparison</a>
     <p class="eyebrow">{group.title} / Experiment notes</p>

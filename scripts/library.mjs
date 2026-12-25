@@ -3,11 +3,19 @@ import { basename, extname, join, relative } from 'node:path'
 import sharp from 'sharp'
 import { readCatalogs } from '../src/lib/catalog.mjs'
 import { renderManual } from '../src/lib/manuals.mjs'
+import { previewIndex } from '../src/lib/share.mjs'
+import { imagePath, resolvePreviews } from './previews.mjs'
 import { readAsset, digest } from './files.mjs'
 import { publishReleases, writeSiteFile } from './distribution.mjs'
 
-export const publicRoot = '.work/site-public'
 const fonts = ['@fontsource/dela-gothic-one', '@fontsource-variable/outfit', '@fontsource-variable/jetbrains-mono']
+
+export function isLibraryInput(path) {
+  const file = relative('.', path).replaceAll('\\', '/')
+  if (file === 'src/previews.json') return true
+  if (!file.startsWith('games/') && !file.startsWith('src/assets/')) return false
+  return /\/(?:catalog\.json|LICENSE)$|\.(?:md|txt|png|jpe?g|svg|webp|gif|ttf)$/i.test(file)
+}
 
 export function library() {
   const media = new Map()
@@ -34,7 +42,10 @@ export function library() {
   return { groups, media }
 }
 
-export async function publish({ groups, media }) {
+export async function publish(catalog, work = '.work') {
+  const { groups, media } = catalog
+  const publicRoot = join(work, 'site-public')
+  const previews = resolvePreviews(catalog)
   // Keep the existing player files available during a documentation refresh.
   const allowed = publishReleases(groups, publicRoot)
   for (const [source, url] of media) {
@@ -47,6 +58,24 @@ export async function publish({ groups, media }) {
   const licenses = fonts.map(name => readFileSync(join('node_modules', name, 'LICENSE'), 'utf8'))
   writeSiteFile(join(publicRoot, 'fonts.txt'), Buffer.from(licenses.join('\n\n')))
   allowed.add('fonts.txt')
+
+  // Publish all new bytes before changing the index or retiring any old URL.
+  const { renderCard } = await import('./cards/templates.mjs')
+  const index = {}
+  for (const [path, record] of previews) {
+    const { title, description, alt } = record
+    try {
+      const bytes = await renderCard(record)
+      const image = imagePath(path, bytes)
+      writeSiteFile(join(publicRoot, image), bytes)
+      allowed.add(image.slice(1))
+      index[path] = { title, description, alt, image }
+    } catch (error) {
+      throw new Error(path + ': cannot render preview: ' + error.message, { cause: error })
+    }
+  }
+  writeSiteFile(previewIndex(work), Buffer.from(JSON.stringify(index, null, 2)))
+
   for (const entry of readdirSync(publicRoot, { recursive: true, withFileTypes: true })) {
     if (entry.isDirectory()) continue
     const file = join(entry.parentPath, entry.name)
