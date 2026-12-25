@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 interface Props { group: Group; version: Version }
 const { group, version } = Astro.props
 ---
-<Site title={title(version) + ' · ' + group.title} description={version.summary} player>
+<Site player>
   <Player group={group} version={version}/>
   <section id="manual" aria-label="Manual and downloads" tabindex="-1">
     <div class="manual-nav">

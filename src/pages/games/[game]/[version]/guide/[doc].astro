@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 interface Props { version: Version; doc: Version['guide']['docs'][number] }
 const { version, doc } = Astro.props
 ---
-<Site title={doc.title + ' · ' + title(version)}>
+<Site>
   <div class="wrap guide-page">
     <a class="back-link" href={version.path + '#manual'}><Icon name="back" size={18}/>Back to manual</a>
     <p class="eyebrow">{title(version)} / Project documentation</p>

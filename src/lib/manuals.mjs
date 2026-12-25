@@ -1,5 +1,6 @@
 import { statSync } from 'node:fs'
 import { posix } from 'node:path'
+import { decodeHTML } from 'entities'
 import { Marked, Renderer } from 'marked'
 import { readAsset } from '../../scripts/files.mjs'
 import { requireFile } from './catalog.mjs'
@@ -8,6 +9,41 @@ const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const anchor = text => text.toLowerCase().replace(/[^\p{Letter}\p{Number} -]/gu, '').trim().replaceAll(/\s+/g, '-')
 const read = file => readAsset(file).toString('utf8')
+
+function plain(tokens) {
+  return tokens.map(token => {
+    if (['image', 'html', 'del'].includes(token.type)) return ''
+    if (token.type === 'br') return ' '
+    if (token.tokens) return plain(token.tokens)
+    return token.type === 'text' ? decodeHTML(token.text) : token.text
+  }).join('')
+}
+
+const clean = token => plain(token.tokens).replace(/\s+/g, ' ').trim()
+const localServer = /localhost|127\.0\.0\.1|\[::1\]|\.command\b|http\.server/i
+const command = /(?:^|\s)(?:\.\/|(?:python3?|node|godot)\s+(?:[./-]|\S+\.(?:m?js|py))|(?:npm|pnpm|npx|yarn)\s+\S+)/i
+
+// Use the same tokens as the manual, without copying HTML or shell examples
+// into the page description. Leave the visible source heading untouched.
+function documentCopy(path, content, tokens) {
+  const name = posix.basename(path).replace(/\.(?:md|txt)$/i, '')
+  if (/^licen[sc]e$/i.test(name))
+    return { subject: /^MIT License\s*$/im.test(content) ? 'MIT license' : 'Project license' }
+  if (/^notices?$/i.test(name)) return { subject: 'Credits and notices' }
+  const heading = tokens.find(token => token.type === 'heading' && token.depth === 1)
+    ?? tokens.find(token => token.type === 'heading')
+  const words = name.replace(/[-_]+/g, ' ').toLowerCase()
+  const subject = (heading && clean(heading)) || words.charAt(0).toUpperCase() + words.slice(1)
+  for (const token of tokens) {
+    if (token.type !== 'paragraph' || localServer.test(token.raw) ||
+        token.tokens.every(t => ['image', 'codespan', 'link', 'br'].includes(t.type) || !t.text?.trim())) continue
+    const text = clean(token)
+    if (!/\p{Letter}/u.test(text) || command.test(text) || text === subject) continue
+    const summary = text.length > 160 ? text.slice(0, 157).replace(/\s+\S*$/, '') + '…' : text
+    return { subject, summary }
+  }
+  return { subject }
+}
 
 // Treat README links like paths on disk. Keep only reachable supporting documents,
 // and keep source code, launcher files and private test metadata out of the site.
@@ -18,7 +54,7 @@ export function renderManual(root, version, media, override) {
   const main = version.readme
   const journal = !version.release
 
-  function render(path, content) {
+  function render(path, content, doc) {
     const renderer = new Renderer()
     const ids = new Map()
     function local(href) {
@@ -47,6 +83,7 @@ export function renderManual(root, version, media, override) {
     }
     renderer.image = function ({ href, text }) {
       const src = image(local(href).target)
+      if (doc && text.trim()) doc.illustration ??= { src, alt: text.trim() }
       return '<img src="' + escape(src) + '" alt="' + escape(text) + '" loading="lazy" decoding="async">'
     }
     renderer.link = function ({ href, tokens }) {
@@ -79,6 +116,7 @@ export function renderManual(root, version, media, override) {
     }
     const md = new Marked({ renderer, gfm: true })
     const tokens = md.lexer(content.replace(/<!--[\s\S]*?-->/g, '').trim())
+    if (doc) Object.assign(doc, documentCopy(path, content, tokens))
     if (journal && path === main) {
       // Allow the owner to leave headings for future entries without showing stubs.
       for (let i = tokens.length - 1; i >= 0; i--) {
@@ -95,8 +133,11 @@ export function renderManual(root, version, media, override) {
     requireFile(root, path, version.id + ' documentation')
     const content = read(posix.join(root, path))
     const title = content.match(/^# (.*)$/m)?.[1] || posix.basename(path)
-    docs.push({ ...doc, title, html: path.endsWith('.md') ? render(path, content)
-      : '<h1>' + escape(title) + '</h1><pre class="plain">' + escape(content) + '</pre>' })
+    const markdown = /\.md$/i.test(path)
+    const html = markdown ? render(path, content, doc)
+      : '<h1>' + escape(title) + '</h1><pre class="plain">' + escape(content) + '</pre>'
+    if (!markdown) Object.assign(doc, documentCopy(path, content, new Marked().lexer(content)))
+    docs.push({ ...doc, title, html })
   }
   return { html, docs, plainText: version.manual ? read(posix.join(root, version.manual)) : '' }
 }

@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content'
 import { z } from 'astro/zod'
 import { catalogSchema, versionSchema } from './lib/catalog.mjs'
 import { releaseSchema } from './lib/release.mjs'
-import { library, publish } from '../scripts/library.mjs'
+import { isLibraryInput, library, publish } from '../scripts/library.mjs'
 
 const manual = z.object({
   html: z.string(), plainText: z.string(),
@@ -20,7 +20,7 @@ const games = defineCollection({
   schema: game,
   loader: {
     name: 'game-catalog',
-    async load({ store, parseData, watcher }) {
+    async load({ store, parseData, watcher, logger }) {
       async function refresh() {
         const catalog = library()
         await publish(catalog)
@@ -31,8 +31,16 @@ const games = defineCollection({
         }
       }
       await refresh()
-      watcher?.on('change', async path => {
-        if (/[/\\]games[/\\].*(?:catalog\.json|\.md|\.txt)$/.test(path)) await refresh()
+      // Coalesce editor saves and serialize publishes so one cleanup cannot
+      // remove another refresh's new images or interrupt a game in progress.
+      let pending = Promise.resolve()
+      let timer: ReturnType<typeof setTimeout>
+      watcher?.on('all', (event, path) => {
+        if (!['change', 'add', 'unlink'].includes(event) || !isLibraryInput(path)) return
+        clearTimeout(timer)
+        timer = setTimeout(() => {
+          pending = pending.then(refresh).catch(error => logger.error(String(error)))
+        }, 80)
       })
     },
   },

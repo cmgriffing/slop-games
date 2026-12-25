@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 interface Props { group: Group }
 const { group } = Astro.props
 ---
-<Site title={group.title} description={group.summary}>
+<Site>
   <div class="wrap comparison">
     <section class="group-head">
       <a class="back-link" href="/"><Icon name="back" size={17}/>Game library</a>

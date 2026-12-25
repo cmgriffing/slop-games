@@ -44,6 +44,41 @@ The [shared schema](src/lib/catalog.mjs) checks the catalog during build. Metada
 
 Omit unknown fields or leave them null or blank. Empty lists are hidden. Zero tokens, zero cost and zero seconds are displayed. Keep IDs stable across releases so URLs and browser saves continue to work.
 
+## Share previews
+
+Every library, comparison, player and linked guide page gets a canonical URL, matching HTML, Open Graph and X metadata, and its own 1200 × 630 PNG. The manual and downloads share the player page’s preview. Embedded game frames keep their original release files.
+
+**Before publishing**, set `SITE_URL` in the build environment to your permanent HTTPS origin. It takes precedence over the deployment’s `CF_PAGES_URL`, including on preview builds. Use just the origin, without credentials, a subdirectory, a query or a fragment. Cloudflare Pages builds need one of these public origins. An unconfigured local build uses `http://localhost:4321` and prints a warning. Use the same environment when rerunning `pnpm verify:dist`.
+
+```sh
+SITE_URL=https://games.example pnpm build
+pnpm review:previews
+```
+
+Replace the example domain with yours. The review command writes a thumbnail sheet to `.work/preview-sheet.png` and prints the title, alt text and full-size path for each card. The original PNGs for review are in `.work/site-public/og/`. Only `dist/` is for publication. Its `og/` filenames change with the rendered bytes. The route index in `.work/previews.json` stays private.
+
+### Add or customize a card
+
+Link a Markdown or text document from a journal, a manual or another linked guide. Its preview uses the subject, opening prose and parent context, with a local illustration or a detail from the parent’s artwork. Removing the last link retires the guide and its image on rebuild. `pnpm dev` refreshes the previews when the catalog, documents, overrides or artwork change.
+
+For editorial changes, add a key for the trailing-slash page path to [src/previews.json](src/previews.json). These entries are optional. For example, a new guide could use the following entry.
+
+```json
+{
+  "/games/gotta-prompt-them-all/guide/street-map/": {
+    "heading": "Street map",
+    "label": "Field notes",
+    "description": "Find the taco shop and the first client in the GB Studio edition of Gotta Prompt Them All.",
+    "image": "art/mission.png",
+    "alt": "A pixel-art street with the HOME and TACOS storefronts."
+  }
+}
+```
+
+Use `description` alone to change the shared text. `heading` sets the large card text and the guide subject. `label` sets the short caption. An `image` path starts in the owning game directory, or use `site:` for a file under `src/assets/`. A `crop` selects `[left, top, width, height]` in original pixels before fitting the frame. Supply descriptive `alt` text with any new image or crop. See the current guides for examples of the optional `style` field.
+
+The renderer uses Sharp, the local controller, original captures, and the three TrueType fonts in the persistent edition. Normal builds need no running game or browser. To select another capture, use `pnpm test:browser sessions` after a local build. Inspect the canvas screenshots in `.work/browser/`, choose a clear moment without player controls or private data, and copy the image into `games/<game>/art/`. Set the catalog’s `preview` for a new gameplay capture, or use an override for a share-only illustration. Leave the historical projects intact.
+
 ## Refresh one release
 
 The site uses prepared files under `releases/<game>/`. Neither site development nor a production build invokes a game engine. Rebuild only the version being changed, from the repository root, with Python 3.10+.
@@ -97,5 +132,5 @@ pnpm test:browser
 - The import check compares all 584 original paths, executable bits and digests. It reports intentional source or README edits too. The archive check independently restores three histories and verifies all refs and pinned trees. See [recovery instructions](archives/README.md) before considering retirement.
 - The tests require Git with SHA-256 support and Git LFS. **Before staging**, inspect actual file sizes, including archives. For each file over **50,000,000 bytes**, run `git lfs track --filename "<relative-path>"` and stage `.gitattributes` with the asset. Check `git lfs ls-files` and run `pnpm verify:lfs` on the staged index. The initial release has no assets over this threshold.
 - The browser suite uses Python 3, Playwright and an isolated Chrome or Chromium profile. It detects Chrome on macOS. Otherwise set `PLAYWRIGHT_EXECUTABLE` or run `pnpm exec playwright install chromium`. Run after `pnpm build`. It serves the site on loopback, checks all downloads and independent ZIPs, plays and saves all four games, then rebuilds and verifies the saves on the same origin. Captures go in `.work/browser/`. Run `pnpm test:browser pages downloads` for a shorter check.
-- `pnpm build` creates static `dist/` and runs `pnpm verify:dist`. This checks the public allowlist, file lengths, SHA-256 digests, unresolved LFS pointers and the **26,214,400-byte** Pages limit per file. Godot runtime and game data are precompressed and decoded in the browser. Oversized archives are split into ordered parts, reassembled and verified on localhost or HTTPS, then saved under the original filename. Extracted web ZIPs use whole files.
+- `pnpm build` creates static `dist/` and runs `pnpm verify:dist`. This checks each page’s metadata, image ownership, dimensions and distinct pixels, the public allowlist, file lengths, SHA-256 digests, unresolved LFS pointers and the **26,214,400-byte** Pages limit per file. Godot runtime and game data are precompressed and decoded in the browser. Oversized archives are split into ordered parts, reassembled and verified on localhost or HTTPS, then saved under the original filename. Extracted web ZIPs use whole files.
 - Run `pnpm preview` to inspect the result. Only `dist/` is intended for static hosting. Publishing and retiring the original repositories are separate owner decisions.

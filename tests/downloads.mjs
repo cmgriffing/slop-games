@@ -3,32 +3,74 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { basename, dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { unzipSync } from 'fflate'
+import sharp from 'sharp'
 import { digest } from '../scripts/files.mjs'
 import { library } from '../scripts/library.mjs'
+import { resolvePreviews } from '../scripts/previews.mjs'
 import { group, ids, serve } from './browser-support.mjs'
 import { versionPath } from './player.mjs'
 
+async function preventPayloads(page, origin, failures) {
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url())
+    if (url.origin !== origin || /^\/(play|og)\//.test(url.pathname)) {
+      failures.push('Unexpected request ' + url)
+      return route.abort()
+    }
+    return route.continue()
+  })
+}
+
+async function checkCrawler(browser, origin, records) {
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  const failures = []
+  const seen = new Set()
+  try {
+    await preventPayloads(page, origin, failures)
+    for (const [path, record] of records) {
+      const response = await page.goto(origin + path)
+      assert.equal(response.status(), 200, path)
+      const head = page.locator('head')
+      const meta = property => head.locator('meta[property="' + property + '"]').getAttribute('content')
+      const canonical = new URL(await head.locator('link[rel="canonical"]').getAttribute('href'))
+      assert.equal(canonical.href, new URL(path, canonical.origin).href, path)
+      assert.equal(await meta('og:url'), canonical.href, path)
+      assert.equal(await page.title(), record.title, path)
+      assert.equal(await meta('og:description'), record.description, path)
+      assert.equal(await meta('og:image:alt'), record.alt, path)
+      const image = new URL(await meta('og:image'))
+      assert.equal(image.origin, canonical.origin, path)
+      assert(image.pathname.startsWith('/og/') && !seen.has(image.pathname), path)
+      seen.add(image.pathname)
+      // The HTML may name the permanent domain. Fetch only from this server,
+      // and do not follow a redirect off the local origin.
+      const file = await page.request.get(origin + image.pathname, { maxRedirects: 0 })
+      assert.equal(file.status(), 200, image.pathname)
+      assert.equal(file.headers()['content-type'].split(';')[0], 'image/png', path)
+      const { info } = await sharp(await file.body()).raw().toBuffer({ resolveWithObject: true })
+      assert.equal(String(info.width), await meta('og:image:width'), path)
+      assert.equal(String(info.height), await meta('og:image:height'), path)
+    }
+    assert.deepEqual(failures, [])
+    console.log('Checked ' + seen.size + ' previews with JavaScript disabled and no game requests')
+  } finally { await page.close() }
+}
+
 export async function pages(browser, origin) {
-  const { groups } = library()
-  const routes = new Set(['/'])
+  const catalog = library()
+  const { groups } = catalog
+  const records = resolvePreviews(catalog)
+  await checkCrawler(browser, origin, records)
+  const routes = new Set(records.keys())
   const assets = new Set()
   const anchors = []
   const idsAt = new Map()
-  for (const game of groups) {
-    for (const entry of [game, ...game.versions]) {
-      routes.add(entry.path)
-      for (const doc of (entry.guide ?? entry.journal).docs) routes.add(doc.path)
-    }
-  }
   const page = await browser.newPage()
   const failures = []
   page.on('pageerror', error => failures.push(error.message))
   page.on('response', r => { if (r.status() >= 400) failures.push(r.url()) })
-  page.on('request', req => {
-    const url = new URL(req.url())
-    if (url.origin !== origin || url.pathname.startsWith('/play/')) failures.push('Unexpected request ' + url)
-  })
   try {
+    await preventPayloads(page, origin, failures)
     for (const route of routes) {
       const response = await page.goto(origin + route)
       assert.equal(response.status(), 200, route)
