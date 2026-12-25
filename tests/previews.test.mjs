@@ -10,13 +10,14 @@ import { renderManual } from '../src/lib/manuals.mjs'
 const catalog = library()
 const game = catalog.groups.find(g => g.id === 'gotta-prompt-them-all')
 
-test('the library, comparison, four players and eight guides have distinct page owners', () => {
+test('the library, comparison, players and guides have distinct page owners', () => {
   const pages = previewPages([game])
-  assert.equal(pages.size, 14)
+  const playersAndGuides = game.versions.reduce((n, v) => n + 1 + v.guide.docs.length, 0)
+  assert.equal(pages.size, 2 + playersAndGuides + game.journal.docs.length)
   assert.equal(pages.get('/').groups[0], game)
   assert.equal(pages.get(game.path).group, game)
   for (const version of game.versions) assert.equal(pages.get(version.path).version, version)
-  assert.equal([...pages.values()].filter(page => page.doc).length, 8)
+  for (const doc of game.journal.docs) assert.equal(pages.get(doc.path).doc, doc)
   for (const path of pages.keys()) assert(!path.includes('#') && !path.startsWith('/play/'))
 })
 
@@ -47,25 +48,41 @@ test('a new game discovers reachable journal and manual documents and drops remo
 test('page copy distinguishes editions of the same game and uses only recorded facts', () => {
   const library = pageCopy({ groups: [game] })
   assert.equal(library.title, 'Slop Games · Game library')
-  assert.match(library.label, /four ways/)
+  assert.match(library.label, /arcade of AI-made games/)
   const comparison = pageCopy({ group: game })
   assert.match(comparison.title, /Gotta Prompt Them All · Compare four versions · Slop Games/)
   assert(comparison.description.includes(game.summary))
   const editions = game.versions.map(version => pageCopy({ group: game, version }))
   for (const field of ['title', 'description'])
-    assert.equal(new Set([library, comparison, ...editions].map(page => page[field])).size, 6)
+    assert.equal(new Set([library, comparison, ...editions].map(page => page[field])).size, editions.length + 2)
   assert.equal(editions[0].title, 'GB Studio · Gotta Prompt Them All · Slop Games')
   assert.equal(editions[1].label, 'Game Boy Color')
   assert.match(editions[2].title, /Astra 6.2 One-shot/)
   assert.match(editions[3].title, /Astra 6.3 Persistent/)
   assert.equal(editions[3].description, game.versions[3].summary)
-  const group = { title: 'Cats & "Dogs" <3' }
   const version = { name: 'Ada’s build', platform: 'Web', summary: 'Can A & B win?' }
+  const group = { title: 'Cats & "Dogs" <3', versions: [version, game.versions[0]] }
   const copy = pageCopy({ group, version })
   // Leave escaping to the output format. HTML and Pango each escape once.
   assert.equal(copy.title, 'Ada’s build · Cats & "Dogs" <3 · Slop Games')
   assert.equal(copy.description, version.summary)
   assert.equal(copy.label, 'Web')
+})
+
+test('a full library card names only the four games whose artwork fits', () => {
+  const media = new Map(catalog.media)
+  const others = ['Tiles', 'Pinball', 'Pirates', 'Race'].map(title => {
+    const path = '/games/' + title.toLowerCase() + '/'
+    const preview = path + 'cover.png'
+    media.set(title + '.png', preview)
+    const version = { ...game.versions[0], path: path + 'gb-studio/', preview }
+    return { title, path, versions: [version], journal: { docs: [] }, summary: 'Play ' + title }
+  })
+  const groups = [game, ...others]
+  assert.deepEqual(pageCopy({ groups }), pageCopy({ groups: [game] }))
+  const home = resolvePreviews({ groups, media }).get('/')
+  assert.deepEqual(home.art.map(shot => shot.source.split('/').at(-1)), ['mission.png', 'Tiles.png', 'Pinball.png', 'Pirates.png'])
+  assert.equal(home.alt, 'The gold Slop Games controller with gameplay from Gotta Prompt Them All, Tiles, Pinball, and Pirates.')
 })
 
 test('document copy uses plain headings, readable prose and contextual fallbacks', t => {
@@ -96,10 +113,10 @@ test('document copy uses plain headings, readable prose and contextual fallbacks
   assert.equal(read('Learn to play.', 'new_tactics.txt').summary, 'Learn to play.')
 })
 
-test('each supporting document describes its own subject and edition', () => {
+test('each version guide describes its own subject and edition', () => {
   const guides = []
   const records = resolvePreviews(catalog)
-  for (const [path, page] of previewPages([game])) if (page.doc) {
+  for (const [path, page] of previewPages([game])) if (page.doc && page.version) {
     const copy = records.get(path)
     assert(copy.title.includes(page.version.name))
     assert.doesNotMatch(copy.title, /\.txt|\.md|LICENSE/)

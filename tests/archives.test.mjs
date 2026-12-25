@@ -12,7 +12,7 @@ const root = 'releases/' + group
 const get = path => readFileSync(join(root, path))
 const readJson = path => JSON.parse(get(path))
 
-for (const version of inventory.versions) {
+for (const version of inventory.versions.filter(v => v.root === 'games/' + group + '/' + v.id)) {
   test(version.id + ' source and standalone downloads match the pinned release', () => {
     const player = version.id.startsWith('godot') ? 'godot' : 'binjgb'
     const release = verifyRelease(readJson(version.id + '/release.json'), { ...version, group, player }, root)

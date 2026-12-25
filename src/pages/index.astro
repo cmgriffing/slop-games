@@ -1,31 +1,30 @@
 ---
 import { getCollection } from 'astro:content'
+import { coverPath } from '../lib/catalog.mjs'
 import Site from '../layouts/Site.astro'
-import Cards from '../components/Cards.astro'
 import Icon from '../components/Icon.astro'
 const groups = (await getCollection('games')).map(entry => entry.data)
 ---
 <Site>
   <div class="wrap library">
-    {groups.map((group, index) => {
-      const Heading = index === 0 ? 'h1' : 'h2'
-      return <section aria-labelledby={group.id}>
-        <div class="feature">
-          <img class="cover" src={group.artwork} alt="" fetchpriority={index === 0 ? 'high' : 'auto'}/>
-          <div class="feature-copy">
-            <div class="eyebrow"><Icon name="star" size={16}/>{index === 0 ? 'Featured game' : 'In the library'}</div>
-            <Heading id={group.id} class="display">{group.title}</Heading>
-            <p>{group.summary}</p>
-            <a class="primary" href={group.path}>Compare versions <Icon name="arrow" size={21}/></a>
+    <div class="section-title">
+      <h1>Game library</h1>
+      <span class="rule"></span>
+      <Icon name="star" size={17}/>
+    </div>
+    <ul class="game-grid">
+      {groups.map((group, index) => <li>
+        <a class="game-cover" href={coverPath(group)} aria-labelledby={'title-' + group.id} aria-describedby={'summary-' + group.id}>
+          <img src={group.artwork} alt=""
+            class:list={{ pixel: group.versions.some(v => v.player === 'binjgb' && v.artwork === group.artwork) }}
+            fetchpriority={index === 0 ? 'high' : 'auto'} loading={index < 3 ? 'eager' : 'lazy'}/>
+          <div class="game-copy">
+            <h2 id={'title-' + group.id} class="display">{group.title}</h2>
+            <p id={'summary-' + group.id}>{group.summary}</p>
+            <span class="open-game">Open game <Icon name="arrow" size={21}/></span>
           </div>
-        </div>
-        <div class="section-title">
-          <h2>Pick a version</h2>
-          <span class="count">{group.versions.length}</span>
-          <span class="rule"></span>
-        </div>
-        <Cards group={group}/>
-      </section>
-    })}
+        </a>
+      </li>)}
+    </ul>
   </div>
 </Site>

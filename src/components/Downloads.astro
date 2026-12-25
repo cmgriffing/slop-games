@@ -1,9 +1,10 @@
 ---
-import { size, releaseUrl, type Group, type Version } from '../lib/ui'
+import { size, releaseUrl, title, type Group, type Version } from '../lib/ui'
 import { PAGES_LIMIT } from '../lib/transfer.mjs'
 import Icon from './Icon.astro'
 interface Props { group: Group; version: Version }
 const { group, version } = Astro.props
+const game = title(group, version)
 const labels = { rom: 'Cartridge', web: 'Standalone web', source: 'Source project', desktop: 'Desktop build' }
 const icons = { rom: 'cartridge', web: 'desktop', source: 'code', desktop: 'desktop' } as const
 const items = [...version.release.downloads].reverse()
@@ -14,9 +15,9 @@ const credits = version.release.notices.map(file => {
   return { url: releaseUrl(group, file.path), label }
 })
 ---
-<aside id="downloads" aria-label="Download this version">
+<aside id="downloads" aria-label={'Download ' + game}>
   <h2>Downloads</h2>
-  <p>{version.name} · {version.platform}</p>
+  <p>{game} · {version.platform}</p>
   {items.map(file => {
     const url = releaseUrl(group, file.path)
     const name = labels[file.kind]
@@ -26,7 +27,7 @@ const credits = version.release.notices.map(file => {
     return <Element class="download" id={'download-' + file.kind}
       href={multipart ? undefined : url} download={multipart ? undefined : true}
       data-parts={multipart ? JSON.stringify({...file, path: url}) : undefined}
-      aria-label={'Download ' + version.name + ' ' + name + ' · ' + type + ' · ' + size(file.bytes)}>
+      aria-label={'Download ' + game + ' ' + name + ' · ' + type + ' · ' + size(file.bytes)}>
       <Icon name={icons[file.kind]} size={20}/>
       <span><strong>{name}</strong><small>{type} · {size(file.bytes)}</small></span>
       <Icon name="download" size={18}/>

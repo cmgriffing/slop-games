@@ -7,7 +7,7 @@ import { verifyTree } from '../scripts/snapshots.mjs'
 import inventory from '../archives/inventory.json' with { type: 'json' }
 
 test('snapshot check finds omissions, edited assets and lost launcher permissions', t => {
-  const project = inventory.versions.find(v => v.id === 'godot-astra-6-3-persistent')
+  const project = inventory.versions.find(v => v.root === 'games/gotta-prompt-them-all/godot-astra-6-3-persistent')
   const root = mkdtempSync(join(tmpdir(), 'damage-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const launcher = project.files.find(f => f.path === 'play.command')

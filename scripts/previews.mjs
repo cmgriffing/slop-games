@@ -1,6 +1,6 @@
 import { join } from 'node:path'
 import { z } from 'zod'
-import { requireFile } from '../src/lib/catalog.mjs'
+import { hasComparison, requireFile } from '../src/lib/catalog.mjs'
 import { localPath } from '../src/lib/release.mjs'
 import { siteName } from '../src/lib/share.mjs'
 import { digest, readAsset } from './files.mjs'
@@ -20,7 +20,7 @@ export function previewPages(groups) {
     pages.set(path, page)
   }
   for (const group of groups) {
-    add(group.path, { group })
+    if (hasComparison(group)) add(group.path, { group })
     for (const doc of group.journal.docs) add(doc.path, { group, doc })
     for (const version of group.versions) {
       add(version.path, { group, version })
@@ -35,25 +35,31 @@ const edition = version => [version.name, version.experiment?.executionMode].fil
 
 export function pageCopy({ groups, group, version, doc }, edit = {}) {
   if (groups) {
-    const total = groups.reduce((sum, game) => sum + game.versions.length, 0)
     return {
       title: siteName + ' · Game library',
-      description: 'Play AI-made games in your browser. Compare versions, read the original manuals, and explore the source behind each experiment.',
+      description: 'Explore a collection of games made with AI. Play in your browser, read the original manuals, and download the source to tinker.',
       heading: siteName,
-      label: groups.length === 1 && total > 1 ? 'Play the same idea ' + count(total) + ' ways' : 'An arcade of AI-made games',
+      label: 'An arcade of AI-made games',
     }
   }
+  const compare = hasComparison(group)
   if (doc) {
-    const parent = version ? edition(version) : group.title
+    const parent = version && compare ? edition(version) : group.title
     const subject = edit.heading ?? doc.subject
-    const context = version ? group.title + ' (' + parent + ')' : parent
+    const context = version && compare ? group.title + ' (' + parent + ')' : parent
     return {
-      title: [subject, parent, siteName].join(' · '),
-      description: doc.summary ? subject + ' for ' + parent + '. ' + doc.summary
+      title: [subject, context, siteName].join(' · '),
+      description: doc.summary ? subject + ' for ' + context + '. ' + doc.summary
         : 'Read “' + subject + '” for ' + context + '.',
       heading: subject, parent,
       label: version ? 'Game guide' : 'Journal',
     }
+  }
+  if (version && !compare) return {
+    title: [group.title, siteName].join(' · '),
+    description: 'Play ' + group.title + ' in your browser. ' + group.summary,
+    heading: group.title, label: version.platform,
+    action: 'Play in your browser',
   }
   if (version) return {
     title: [edition(version), group.title, siteName].join(' · '),
@@ -63,11 +69,10 @@ export function pageCopy({ groups, group, version, doc }, edit = {}) {
     parent: group.title,
     action: 'Play in your browser',
   }
-  const n = group.versions.length
-  const label = n > 1 ? 'Compare ' + count(n) + ' versions' : 'Explore the game'
+  const label = 'Compare ' + count(group.versions.length) + ' versions'
   return {
     title: [group.title, label, siteName].join(' · '),
-    description: (n > 1 ? label + ' of ' + group.title + '. ' : '') + group.summary,
+    description: label + ' of ' + group.title + '. ' + group.summary,
     heading: group.title, label,
   }
 }
@@ -113,6 +118,23 @@ export function resolvePreviews({ groups, media }, edits = JSON.parse(readAsset(
     const pixel = version.player === 'binjgb' && !crop ? { width: version.width, height: version.height } : undefined
     return { source: image ?? originals.get(version.preview), crop, pixel }
   }
+  // Give each game one turn per pass, skipping already-used captures.
+  function montage(group) {
+    const games = group ? [group] : groups
+    const samples = new Map()
+    while (samples.size < 4) {
+      const before = samples.size
+      for (const game of games) {
+        const item = game.versions.find(v => !samples.has(capture(v).source))
+        if (!item) continue
+        const shot = capture(item)
+        samples.set(shot.source, { ...shot, name: group ? edition(item) : game.title })
+        if (samples.size === 4) break
+      }
+      if (samples.size === before) break
+    }
+    return [...samples.values()]
+  }
   const records = new Map()
   for (const [path, page] of pages) {
     const { group, version, doc } = page
@@ -130,17 +152,11 @@ export function resolvePreviews({ groups, media }, edits = JSON.parse(readAsset(
         : record.heading + ' beside ' + (version ? 'gameplay from ' : 'the cover art for ') + record.parent + '.'
     } else if (version) {
       art = [capture(version)]
-      fallback = edition(version) + ' gameplay from ' + group.title + '.'
+      fallback = (hasComparison(group) ? edition(version) + ' gameplay' : 'Gameplay') + ' from ' + group.title + '.'
     } else {
-      const samples = new Map()
-      for (const item of (group ? group.versions : groups.flatMap(g => g.versions))) {
-        const shot = capture(item)
-        if (!samples.has(shot.source)) samples.set(shot.source, { ...shot, name: edition(item) })
-        if (samples.size === 4) break
-      }
-      art = image ? [{ source: image, crop }] : [...samples.values()]
+      art = image ? [{ source: image, crop }] : montage(group)
       if (!alt) fallback = (group ? group.title : 'The gold Slop Games controller') + ' with gameplay from ' +
-        new Intl.ListFormat('en').format(art.map(shot => shot.name)) + '.'
+        new Intl.ListFormat('en').format(new Set(art.map(shot => shot.name))) + '.'
     }
     const template = page.groups ? 'library' : doc ? 'guide' : 'game'
     const scene = alt ?? fallback

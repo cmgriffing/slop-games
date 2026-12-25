@@ -38,7 +38,7 @@
 }
 .poster:has(.pixel)::before { background: linear-gradient(95deg, #0b0920f2 5%, #0c0a20ce 32%, #0c0a2038 85%), linear-gradient(0deg, #17132888, transparent 48%) }
 .poster .pixel { object-position: 65% 36% }
-.return-group, #toolbar > *, .read-more, .tools, #toolbar, .launch-controls, .estimate, .manual-nav nav, .manual-nav nav > *, .credits {
+.return-group, #toolbar > *, .read-more, .read-more a, .tools, #toolbar, .launch-controls, .estimate, .manual-nav nav, .manual-nav nav > *, .credits {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -52,8 +52,9 @@
 .return-group, .tools { top: var(--edge) }
 .return-group { left: var(--edge) }
 .tools { right: var(--edge) }
-.read-more { bottom: var(--edge); left: var(--edge); padding: 8px 0; text-shadow: 0 1px 8px #000 }
-.read-more:hover, .manual-nav a:hover, .credits:hover { color: var(--gold) }
+.read-more { bottom: var(--edge); left: var(--edge); gap: 24px; text-shadow: 0 1px 8px #000 }
+.read-more a { padding: 8px 0 }
+.read-more a:hover, .manual-nav a:hover, .credits:hover { color: var(--gold) }
 .return-group, #toolbar > *, .reveal {
   padding: 0 15px;
   height: 44px;
@@ -120,6 +121,9 @@
   text-align: center;
   pointer-events: none;
 }
+.player-notes { max-width: 790px; padding-block: clamp(42px, 5vw, 78px) }
+.player-notes .facts { font-size: 16px }
+.player-notes .journal + .facts { margin-top: 2rem }
 #manual { outline: 0 }
 .manual-nav {
   z-index: 3;
@@ -187,6 +191,8 @@
   .poster-copy { padding: 95px 6vw max(100px, 15dvh) }
   .poster-copy .display { font-size: clamp(32px, 8.65vw, 52px); margin-block: 15px }
   .tools, .return-group, .read-more { font-size: 14px }
+  .read-more { gap: 14px }
+  .read-more a { gap: 5px }
   #toolbar kbd { display: none }
   .return-group, #toolbar > * { padding-inline: 11px }
   .manual-nav nav { gap: 15px; font-size: 14px; height: 64px }
@@ -195,6 +201,7 @@
   #downloads { padding: 22px }
 }
 @media (max-width: 390px) {
+  .read-more a:last-child:not(:only-child) svg { display: none }
   .manual-nav svg, #toolbar .book { display: none }
   .manual-nav nav { gap: 10px; font-size: 13px }
   #resume { padding-inline: .45rem }

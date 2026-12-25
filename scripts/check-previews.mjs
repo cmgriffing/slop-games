@@ -5,10 +5,9 @@ import { imageHeight, imageWidth, siteName } from '../src/lib/share.mjs'
 import { digest, readAsset } from './files.mjs'
 import { imagePath } from './previews.mjs'
 
-function readHead(html) {
+function readHead(document) {
   // Parse exactly what a static crawler can see. Meta-looking text in scripts,
   // comments, templates and the body must not satisfy a missing field.
-  const document = parse(html)
   const head = document.childNodes.find(node => node.tagName === 'html').childNodes.find(node => node.tagName === 'head')
   const fields = new Map()
   function add(key, value) {
@@ -32,6 +31,25 @@ function readHead(html) {
   return fields
 }
 
+// Index the rendered pages while checking their heads. Only the final HTML
+// knows which section owns a fragment after journals and manuals are combined.
+function pageLinks(document, path, errors) {
+  const ids = new Set()
+  const links = []
+  function visit(node) {
+    for (const { name, value } of node.attrs ?? []) {
+      if (name === 'id') {
+        if (ids.has(value)) errors.push(path + ': duplicate id #' + value)
+        ids.add(value)
+      }
+      if (node.tagName === 'a' && name === 'href' && /^[#/]/.test(value)) links.push(value)
+    }
+    for (const child of node.childNodes ?? []) visit(child)
+  }
+  visit(document)
+  return { ids, links }
+}
+
 function unique(seen, value, owner, field, errors) {
   if (seen.has(value)) errors.push('Duplicate ' + field + ': ' + seen.get(value) + ' and ' + owner)
   else seen.set(value, owner)
@@ -39,6 +57,7 @@ function unique(seen, value, owner, field, errors) {
 
 export function verifyHeads(root, records, origin) {
   const errors = []
+  const pages = new Map()
   const seen = new Map(['title', 'description', 'canonical', 'og:image'].map(key => [key, new Map()]))
   const files = new Set()
   for (const [path, { title, description, image, alt }] of records) {
@@ -46,7 +65,9 @@ export function verifyHeads(root, records, origin) {
     files.add(file)
     let fields
     try {
-      fields = readHead(readAsset(join(root, file)).toString('utf8'))
+      const document = parse(readAsset(join(root, file)).toString('utf8'))
+      fields = readHead(document)
+      pages.set(path, pageLinks(document, path, errors))
     } catch (error) {
       errors.push(path + ': cannot read page head: ' + error.message)
       continue
@@ -71,6 +92,13 @@ export function verifyHeads(root, records, origin) {
       if (actual[0] !== value) errors.push(path + ': ' + key + ' expected "' + value + '", got "' + actual[0] + '"')
       if (seen.has(key)) unique(seen.get(key), actual[0].trim().replace(/\s+/g, ' '), path, key, errors)
     }
+  }
+  for (const [path, { links }] of pages) for (const href of links) {
+    const url = new URL(href, new URL(path, origin))
+    if (url.origin !== origin || !url.pathname.endsWith('/')) continue
+    const target = pages.get(decodeURI(url.pathname))
+    if (!target || (url.hash && !target.ids.has(decodeURIComponent(url.hash.slice(1)))))
+      errors.push(path + ': broken page link ' + href)
   }
   if (errors.length) throw new Error(errors.join('\n'))
   return files

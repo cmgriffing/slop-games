@@ -34,6 +34,11 @@ export const catalogSchema = z.strictObject({
   versions: z.array(versionSchema).nonempty(),
 })
 
+// The game path stays the base for players and journal guides even when
+// the only page to open is a single version's player.
+export const hasComparison = group => group.versions.length > 1
+export const coverPath = group => hasComparison(group) ? group.path : group.versions[0].path
+
 export function facts(experiment) {
   const e = experiment
   return [
@@ -51,13 +56,14 @@ export function parseCatalog(input) {
   if (!result.success) {
     throw new Error(result.error.issues.map(issue => {
       const [field, index] = issue.path
-      const owner = field === 'versions' ? input.versions?.[index]?.id : input?.id
-      return (owner || 'catalog') + ' ' + issue.path.join('.') + ': ' + issue.message
+      const version = field === 'versions' ? input.versions?.[index]?.id : undefined
+      const owner = [input?.id, version].filter(Boolean).join('/') || 'catalog'
+      return owner + ' ' + issue.path.join('.') + ': ' + issue.message
     }).join('\n'))
   }
   const ids = new Set()
   for (const version of result.data.versions) {
-    if (ids.has(version.id)) throw new Error('Duplicate version id and URL: ' + version.id)
+    if (ids.has(version.id)) throw new Error('Duplicate version id and URL: ' + result.data.id + '/' + version.id)
     ids.add(version.id)
   }
   return result.data
@@ -99,12 +105,11 @@ export function readCatalogs() {
     const group = parseCatalog(json(join(dir, 'catalog.json')))
     if (group.id !== folder.name) throw new Error('Mismatched game id: ' + group.id + ' in ' + dir)
     requireFile(dir, group.artwork, group.id + ' artwork')
-    requireFile(dir, 'README.md', group.id + ' journal')
     const path = '/games/' + group.id + '/'
     const versions = group.versions.map(version => {
       const { root, releaseRoot } = versionPaths(dir, version)
-      const original = inventory.find(source => source.root === root)
-      if (!original) throw new Error(version.id + ': missing source revision in archives/inventory.json')
+      const original = inventory.find(source => source.root === root && source.id === version.id)
+      if (!original) throw new Error(root + ': missing source revision in archives/inventory.json')
       const expected = { ...version, group: group.id, revision: original.revision }
       const release = verifyRelease(json(version.manifest), expected, releaseRoot)
       return { ...version, release, launchBytes: launchBytes(release), path: path + version.id + '/' }

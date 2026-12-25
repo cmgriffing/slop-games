@@ -58,8 +58,7 @@ export async function moveAndSave(page, frame) {
   await frame.waitForFunction(([k, old]) => localStorage.getItem(k) !== old, [key, before], { timeout: 6000 })
 }
 
-export async function cartridge(page, frame, id, capture, resume = false) {
-  const key = keyFor(id)
+export async function cartridge(page, frame, id, capture, resume = false, key = keyFor(id)) {
   const { wait, press } = controls(page, frame)
   await wait(145)
   if (id === ids[0]) {
