@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content'
+import mascot from '../assets/mascot.svg?url'
+import Icon from '../components/Icon.astro'
+import '@fontsource/dela-gothic-one/latin.css'
+import '@fontsource-variable/outfit'
+import '@fontsource-variable/jetbrains-mono'
+import '../styles/site.css'
+
+interface Props { title?: string; description?: string; player?: boolean }
+const { title, description = 'An arcade of AI-made games. Play each experiment and compare versions.', player = false } = Astro.props
+const games = await getCollection('games')
+const paths = games.flatMap(g => g.data.versions.map(v => v.path)).filter(path => path !== Astro.url.pathname)
+const home = Astro.url.pathname === '/'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101015" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={mascot} />
+    <title>{title ? title + ' · Slop Games' : 'Slop Games · Game library'}</title>
+  </head>
+  <body>
+    <a class="skip" href={player ? '#manual' : '#main'}>{player ? 'Skip to manual' : 'Skip to content'}</a>
+    {!player && <header class="masthead wrap">
+      <a class="brand" href="/"><img src={mascot} width="42" height="36" alt="" />Slop Games</a>
+      <nav aria-label="Main">
+        <a href="/" aria-current={home ? 'page' : undefined}><Icon name="grid" size={16}/>Library</a>
+        <button type="button" data-about><Icon name="info" size={18}/>About</button>
+      </nav>
+      {paths.length > 0 && <button class="shuffle" hidden type="button" data-random={JSON.stringify(paths)}>
+        <Icon name="dice" size={20}/><span>Surprise me</span>
+      </button>}
+    </header>}
+    <main id="main"><slot /></main>
+    <footer class="wrap site-footer">
+      <a class="brand" href="/"><img src={mascot} alt="" width="30" height="26"/>Slop Games</a>
+      <a href="/fonts.txt">Font licenses</a>
+      <a href={player ? '#player' : '#main'}>Back to top <Icon name="up" size={15}/></a>
+    </footer>
+    {!player && <dialog id="about" aria-labelledby="about-title">
+      <button class="icon-button dismiss" aria-label="Close about" type="button"><Icon name="close" /></button>
+      <img src={mascot} alt="" width="66" height="54"/>
+      <h2 id="about-title">About Slop Games</h2>
+      <p>What happens when you give the same game idea to different AI tools? This little arcade keeps the results playable, quirks and all.</p>
+      <p>Compare versions, jump into a game, or take the source apart. Everything runs in your browser. There’s no sign-in, real token bill, or live AI service.</p>
+      <p>Each version keeps its own saves in this browser. Check the manual for where to save.</p>
+    </dialog>}
+    <script>
+      const about = document.querySelector<HTMLDialogElement>('#about')
+      document.querySelector('[data-about]')?.addEventListener('click', () => about?.showModal())
+      about?.querySelector('.dismiss')?.addEventListener('click', () => about.close())
+      about?.addEventListener('click', e => {
+        if (e.target !== about) return
+        const r = about.getBoundingClientRect()
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) about.close()
+      })
+      const random = document.querySelector<HTMLButtonElement>('[data-random]')
+      if (random) {
+        random.hidden = false
+        const choices = JSON.parse(random.dataset.random!) as string[]
+        random.addEventListener('click', () => location.assign(choices[Math.floor(Math.random() * choices.length)]))
+      }
+    </script>
+  </body>
+</html>

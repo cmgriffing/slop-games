@@ -1,0 +1,28 @@
+.prose { width: min(100%, 790px); font-size: clamp(17px, 1.27vw, 19px); color: #d5d5df; line-height: 1.72; overflow-wrap: anywhere }
+.prose > * + * { margin-top: 1.12em }
+.prose :where(h1,h2,h3,h4) { line-height: 1.22; color: var(--ink); text-wrap: balance; letter-spacing: -.03em; scroll-margin-top: 6rem }
+.prose :where(h1,h2) { font-size: clamp(27px, 2.3vw, 36px) }
+.prose :where(h3,h4) { font-size: clamp(23px, 1.8vw, 28px) }
+.prose * + :where(h2,h3,h4) { margin-top: 1.9em }
+.prose strong { color: var(--ink); font-weight: 650 }
+.prose a { color: var(--gold); text-underline-offset: 4px; text-decoration: underline; text-decoration-color: #ffd1557d }
+.prose a:hover { text-decoration-color: currentColor }
+.prose :where(ul,ol) { padding-left: 1.45em }
+.prose li { padding-left: .32em }
+.prose li + li { margin-top: .8em }
+.prose li::marker { color: var(--gold) }
+.prose img { border-radius: 12px; width: 100%; margin-block: 2em }
+.prose blockquote { padding-left: 1.2em; border-left: 3px solid var(--gold); margin: 1.1em 0; color: #e7e6ed }
+.prose pre, .table-wrap { border-radius: 12px; background: #191a22; border: 1px solid var(--line); overflow: auto }
+.prose code, pre.plain, .source-link small { font: 450 .84em/1.65 var(--mono) }
+.prose code:not(pre code) { padding: .14em .3em; background: #272832; border-radius: 5px; color: #f0ebff; white-space: break-spaces }
+.prose pre { padding: clamp(15px, 2vw, 25px); margin-inline: 0; white-space: pre-wrap }
+.prose table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: .92em; line-height: 1.5 }
+.prose th, .prose td { text-align: left; padding: .76rem 1.1rem; vertical-align: top; overflow-wrap: normal }
+.prose th { color: var(--ink); background: #252630; font-weight: 600 }
+.prose td { border-top: 1px solid var(--line) }
+.source-link small { color: #c1c1cb; font-size: .75em }
+.guide-page { margin-top: 3rem; max-width: 790px }
+.guide-page .back-link { margin-bottom: 2rem }
+.guide-page .eyebrow { margin-bottom: 1.25rem }
+.prose .plain { font-size: clamp(12px, 1.08vw, 15px); white-space: pre-wrap; overflow-wrap: anywhere }

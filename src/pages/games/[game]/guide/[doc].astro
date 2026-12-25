@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content'
+import type { Group } from '../../../../lib/ui'
+import Site from '../../../../layouts/Site.astro'
+import Icon from '../../../../components/Icon.astro'
+import '../../../../styles/manual.css'
+
+export async function getStaticPaths() {
+  return (await getCollection('games')).flatMap(({ data: group }) => group.journal.docs.map(doc => ({
+    params: { game: group.id, doc: doc.slug }, props: { group, doc },
+  })))
+}
+interface Props { group: Group; doc: Group['journal']['docs'][number] }
+const { group, doc } = Astro.props
+---
+<Site title={doc.title + ' · ' + group.title}>
+  <div class="wrap guide-page">
+    <a class="back-link" href={group.path}><Icon name="back" size={18}/>Back to comparison</a>
+    <p class="eyebrow">{group.title} / Experiment notes</p>
+    <article class="prose" set:html={doc.html}/>
+  </div>
+</Site>

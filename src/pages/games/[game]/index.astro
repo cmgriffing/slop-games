@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content'
+import type { Group } from '../../../lib/ui'
+import { title, size } from '../../../lib/ui'
+import { facts } from '../../../lib/catalog.mjs'
+import Icon from '../../../components/Icon.astro'
+import Site from '../../../layouts/Site.astro'
+import '../../../styles/manual.css'
+
+export async function getStaticPaths() {
+  return (await getCollection('games')).map(({ data: group }) => ({
+    params: { game: group.id }, props: { group },
+  }))
+}
+interface Props { group: Group }
+const { group } = Astro.props
+---
+<Site title={group.title} description={group.summary}>
+  <div class="wrap comparison">
+    <section class="group-head">
+      <a class="back-link" href="/"><Icon name="back" size={17}/>Game library</a>
+      <h1 class="display">{group.title}</h1>
+      <p>{group.description}</p>
+    </section>
+    {group.journal.html && <article class="prose journal" set:html={group.journal.html}/>}
+    <div class="section-title" id="versions">
+      <h2>Compare versions</h2>
+      <span class="count">{group.versions.length}</span>
+      <span class="rule"></span>
+    </div>
+    <ol class="experiments">
+      {group.versions.map((version, index) => <li>
+        <a class="comparison-art" href={version.path} aria-label={'Open ' + title(version)}>
+          <img class:list={{ pixel: version.player === 'binjgb' }} src={version.preview} alt=""/>
+        </a>
+        <div class="experiment">
+          <p class="eyebrow">{String(index + 1).padStart(2, '0')} / {version.platform}</p>
+          <h3><a href={version.path}>{title(version)}</a></h3>
+          <p>{version.summary}</p>
+          <dl>
+            {facts(version.experiment).map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+        </div>
+        <div class="action">
+          <a class="primary" href={version.path} aria-label={'Play ' + title(version)}><Icon name="play" size={17}/>Play</a>
+          <small>{size(version.launchBytes)}</small>
+        </div>
+      </li>)}
+    </ol>
+  </div>
+</Site>
