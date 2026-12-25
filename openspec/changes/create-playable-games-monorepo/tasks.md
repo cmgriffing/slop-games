@@ -40,5 +40,5 @@
 
 - [x] 6.1 Exercise the original GB Studio campaign and recovery checks, compare ModRetro with its native playtest report, and run the one-shot 3D smoke test and persistent game's browser checks.
 - [x] 6.2 Run the [browser checks](design.md#browser-verification) against the built site. Verify each opening interaction, save distinct checkpoints in one profile, reload, update one save, and confirm the others survive a rebuild.
-- [ ] 6.3 From an independent checkout with LFS files present and no game engines or upstream checkouts, run `pnpm install`, `pnpm dev`, and `pnpm build`. Verify direct URLs, local assets, documentation links, and all downloads against the static output.
+- [x] 6.3 From an independent checkout with LFS files present and no game engines or upstream checkouts, run `pnpm install`, `pnpm dev`, and `pnpm build`. Verify direct URLs, local assets, documentation links, and all downloads against the static output.
 - [x] 6.4 Document installation, release regeneration, adding a game, editing the journal, restoring bundles, and checking the Pages output. Leave publication and repository retirement to the owner.
