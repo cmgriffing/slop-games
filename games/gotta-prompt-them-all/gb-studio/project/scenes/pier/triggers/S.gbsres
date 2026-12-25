@@ -1,0 +1,33 @@
+{
+  "_resourceType": "trigger",
+  "_index": 1,
+  "id": "27e711c0-cd3c-55e9-a09f-42ef431522a3",
+  "symbol": "trigger_pier_S",
+  "prefabId": "",
+  "name": "S",
+  "x": 8,
+  "y": 17,
+  "width": 4,
+  "height": 1,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "50487707-3d6c-5ac4-88dd-880de8cf9c23",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "0bf44ac2-f1ef-5232-a8f6-7716396264b2",
+        "x": {
+          "type": "number",
+          "value": 9
+        },
+        "y": {
+          "type": "number",
+          "value": 2
+        },
+        "direction": "down",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "leaveScript": []
+}

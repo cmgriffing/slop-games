@@ -1,0 +1,63 @@
+{
+  "_resourceType": "actor",
+  "_index": 0,
+  "id": "559668aa-ede5-5445-a497-1d49aaf67cf9",
+  "symbol": "actor_sol",
+  "prefabId": "",
+  "name": "Sol",
+  "coordinateType": "tiles",
+  "x": 5,
+  "y": 9,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "fcc1da71-5217-544a-8f56-9864ecade681",
+  "paletteId": "7eace36a-9c44-5165-b14c-c853fec8d46b",
+  "direction": "down",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "366c3345-5fec-57a0-953d-fca72e64e77f",
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "8",
+        "value": {
+          "type": "number",
+          "value": 7
+        }
+      }
+    },
+    {
+      "id": "8f769c23-0f6e-55e3-be9c-e8e51cee6f95",
+      "command": "EVENT_SCENE_PUSH_STATE",
+      "args": {}
+    },
+    {
+      "id": "8e5c7189-a0d7-5a93-a889-a6480a807333",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "75bcd8b5-aab2-5407-b254-782537bd039a",
+        "x": {
+          "type": "number",
+          "value": 9
+        },
+        "y": {
+          "type": "number",
+          "value": 8
+        },
+        "direction": "",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

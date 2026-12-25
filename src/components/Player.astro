@@ -1,0 +1,54 @@
+---
+import type { Group, Version } from '../lib/ui'
+import { title, size, releaseUrl } from '../lib/ui'
+import Icon from './Icon.astro'
+import '../styles/player.css'
+
+interface Props { group: Group; version: Version }
+const { group, version } = Astro.props
+const entry = version.release.entry
+const cartridge = version.player === 'binjgb'
+---
+<section id="player" data-state="poster" data-player={version.player} aria-label="Game player" data-url={releaseUrl(group, entry.path)}
+  data-entry-bytes={entry.bytes} data-total={version.launchBytes} data-name={title(version)}
+  style={'--native-w:' + version.width + ';--native-h:' + version.height}>
+  <div class="poster">
+    <img class:list={['cover', { pixel: cartridge }]} src={version.artwork} alt="" fetchpriority="high"/>
+    <a href={group.path} class="return-group"><Icon name="back" size={19}/> All versions</a>
+    <div class="poster-copy">
+      <div class="eyebrow">
+        <Icon name={cartridge ? 'cartridge' : 'desktop'} size={18}/>
+        {version.platform}
+      </div>
+      <h1 class="display">{group.title}</h1>
+      <p class="edition">{title(version)}</p>
+      <div class="launch-controls">
+        <button class="primary" id="play-game"><Icon name="play" size={21}/><span>Play game</span></button>
+        <span class="estimate"><Icon name="download" size={17}/> Initial download · {size(version.launchBytes)}</span>
+      </div>
+      <div id="loading" hidden>
+        <div><span role="status">Opening player…</span><span id="percent"></span></div>
+        <progress max={version.launchBytes} aria-label="Game download"></progress>
+      </div>
+      <p role="alert" class="error" id="failure" hidden></p>
+      <noscript>Enable JavaScript to play here. The manual and downloads are below.</noscript>
+    </div>
+    <a href="#manual" class="read-more" data-manual><Icon name="down" size={17}/> Manual &amp; downloads</a>
+  </div>
+  <div class="tools">
+    <button type="button" class="reveal" aria-label="Show player controls" aria-expanded="false" aria-controls="toolbar">
+      <svg aria-hidden="true" viewBox="0 0 24 6" width="24" fill="currentColor">
+        <circle cx="3" cy="3" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="21" cy="3" r="2"/>
+      </svg>
+    </button>
+    <div id="toolbar">
+      <a href="#manual" data-manual aria-keyshortcuts="F2 Shift+Escape"><Icon name="book" size={18}/> Manual <kbd>F2</kbd></a>
+      <button id="fullscreen" type="button" hidden aria-label="Enter fullscreen">
+        <Icon name="fullscreen" size={20}/><Icon name="exit" size={20}/>
+      </button>
+    </div>
+  </div>
+  <p role="status" id="temporary" hidden>Storage is blocked. Progress lasts only for this session.</p>
+  <p role="status" id="fullscreen-error" hidden>Fullscreen is unavailable in this browser. You can keep playing here.</p>
+</section>
+<script src="../scripts/player.ts"></script>

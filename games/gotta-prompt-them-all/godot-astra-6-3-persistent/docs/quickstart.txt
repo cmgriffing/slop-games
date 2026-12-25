@@ -1,0 +1,48 @@
+GOTTA PROMPT THEM ALL
+A single-player adventure on the Marigold Line
+
+Open Gotta Prompt Them All.app. Choose New game, then Begin.
+Kit starts with $14. The API fees, subscriptions and money are all fictional.
+The game runs offline without an AI account.
+
+First stop
+
+Press R or click the gold objective to walk to June at the bakery.
+Use E to talk. Try gpt-oss-20B on medium for her dashboard.
+The last selection each turn immediately spends the quoted tokens.
+If a task still has work left, it stays on the board. Misses cost money.
+
+Save before you take a risk
+
+Save at your red front door in Juniper Hill or at a mint-striped internet
+café with the large cup and Wi-Fi sign. An initial checkpoint is made
+at home. Winning a job, traveling and quitting do not save your progress.
+
+A missed deadline or a lost race costs the API fees you spent.
+Insolvency during a job restores the last checkpoint, including its
+balance and party. Need cash? Carry a parcel from a café, collect a
+floating postcard or look for a blue side job.
+
+Shortcuts
+
+WASD or arrows     Walk and navigate menus
+Shift              Run
+E / Enter / Space  Interact or select
+Esc                Back, skip dialogue or pause in the city
+Tab                Field guide
+B                  Model exchange
+M                  District map and free cable car
+R                  Walk to the current objective
+1 to 6             Pick a battle option
+F                  Toggle faster battle effects
+H                  Align one junction tile
+F11                Toggle fullscreen
+
+The mouse works too. Click a marker to walk there. Right-click to go back.
+On a gamepad use the left stick, A, B, X to run, Y for the guide and
+the shoulder buttons to switch tabs.
+
+This Mac build has an ad hoc signature and no Apple notarization.
+The source project also runs in the Godot 4.7.2 editor.
+
+See Licenses for credits and third-party notices.

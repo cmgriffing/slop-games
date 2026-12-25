@@ -1,0 +1,18 @@
+{
+  "_resourceType": "palette",
+  "id": "default-bg-4",
+  "name": "Brick",
+  "colors": [
+    "fff2d5",
+    "e0b5a1",
+    "a37380",
+    "312440"
+  ],
+  "defaultName": "Brick",
+  "defaultColors": [
+    "fff2d5",
+    "e0b5a1",
+    "a37380",
+    "312440"
+  ]
+}

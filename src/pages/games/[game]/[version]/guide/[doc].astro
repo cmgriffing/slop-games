@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content'
+import { title, type Version } from '../../../../../lib/ui'
+import Site from '../../../../../layouts/Site.astro'
+import Icon from '../../../../../components/Icon.astro'
+import '../../../../../styles/manual.css'
+
+export async function getStaticPaths() {
+  return (await getCollection('games')).flatMap(({ data: group }) => group.versions.flatMap(version =>
+    version.guide.docs.map(doc => ({
+      params: { game: group.id, version: version.id, doc: doc.slug }, props: { version, doc },
+    }))))
+}
+interface Props { version: Version; doc: Version['guide']['docs'][number] }
+const { version, doc } = Astro.props
+---
+<Site title={doc.title + ' · ' + title(version)}>
+  <div class="wrap guide-page">
+    <a class="back-link" href={version.path + '#manual'}><Icon name="back" size={18}/>Back to manual</a>
+    <p class="eyebrow">{title(version)} / Project documentation</p>
+    <article class="prose" set:html={doc.html}/>
+  </div>
+</Site>

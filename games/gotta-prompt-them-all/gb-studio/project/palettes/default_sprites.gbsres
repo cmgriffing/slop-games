@@ -1,0 +1,18 @@
+{
+  "_resourceType": "palette",
+  "id": "default-sprite",
+  "name": "Red cap",
+  "colors": [
+    "ffdfa3",
+    "f74342",
+    "c53146",
+    "211938"
+  ],
+  "defaultName": "Red cap",
+  "defaultColors": [
+    "ffdfa3",
+    "f74342",
+    "c53146",
+    "211938"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "_resourceType": "palette",
+  "id": "default-bg-5",
+  "name": "Poppy",
+  "colors": [
+    "fff7bb",
+    "ff9363",
+    "e74051",
+    "331f47"
+  ],
+  "defaultName": "Poppy",
+  "defaultColors": [
+    "fff7bb",
+    "ff9363",
+    "e74051",
+    "331f47"
+  ]
+}

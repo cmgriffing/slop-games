@@ -1,0 +1,33 @@
+{
+  "_resourceType": "trigger",
+  "_index": 1,
+  "id": "9b3b6d89-09f7-512c-b817-d749a9c140be",
+  "symbol": "trigger_mission_N",
+  "prefabId": "",
+  "name": "N",
+  "x": 8,
+  "y": 0,
+  "width": 4,
+  "height": 1,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "173bcc13-a9ea-5581-9e9d-cb72bae32342",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "e7ff2a40-2a95-5f63-9e09-a5342dbab5df",
+        "x": {
+          "type": "number",
+          "value": 9
+        },
+        "y": {
+          "type": "number",
+          "value": 15
+        },
+        "direction": "up",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "leaveScript": []
+}

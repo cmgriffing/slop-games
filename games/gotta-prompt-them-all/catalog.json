@@ -1,0 +1,93 @@
+{
+  "id": "gotta-prompt-them-all",
+  "title": "Gotta Prompt Them All",
+  "summary": "Collect AI models, take on freelance jobs, and try to make rent before the token bill comes due.",
+  "description": "One idea, four RPGs. Two fit on a Game Boy Color cartridge. The other two take the same premise into 3D, with a one-shot build and a longer, persistent run.",
+  "artwork": "godot-astra-6-3-persistent/assets/art/homeward.png",
+  "versions": [
+    {
+      "id": "gb-studio",
+      "name": "GB Studio",
+      "platform": "Game Boy Color",
+      "summary": "Turn $24 and a single API key into a studio. Start with a website for Luz’s taco shop.",
+      "player": "binjgb",
+      "width": 160,
+      "height": 144,
+      "project": "project.gbsproj",
+      "readme": "README.md",
+      "artwork": "art/mission.png",
+      "preview": "art/mission.png",
+      "manifest": "releases/gotta-prompt-them-all/gb-studio/release.json",
+      "experiment": {
+        "tools": [
+          "GB Studio 4.3.2"
+        ]
+      }
+    },
+    {
+      "id": "modretro",
+      "name": "ModRetro",
+      "platform": "Game Boy Color",
+      "summary": "Meet Byte, collect five badges, and race a rival developer across the Prompt District.",
+      "player": "binjgb",
+      "width": 160,
+      "height": 144,
+      "project": "outputs/gotta-prompt-them-all/project.gbsproj",
+      "readme": "outputs/gotta-prompt-them-all/README.md",
+      "manual": "outputs/gotta-prompt-them-all/README.txt",
+      "artwork": "art/soma.png",
+      "preview": "art/soma.png",
+      "manifest": "releases/gotta-prompt-them-all/modretro/release.json",
+      "experiment": {
+        "skills": [
+          "ModRetro Chromatic"
+        ],
+        "tools": [
+          "GB Studio 4.3.2"
+        ]
+      }
+    },
+    {
+      "id": "godot-astra-6-2-oneshot",
+      "name": "Astra 6.2",
+      "platform": "Godot",
+      "summary": "Take your first $8.50 to the Mission District and build a team for the Ferry Plaza hackathon.",
+      "player": "godot",
+      "width": 1440,
+      "height": 900,
+      "project": "project.godot",
+      "readme": "README.md",
+      "artwork": "godot-astra-6-2-oneshot/assets/maps/mission.jpg",
+      "preview": "art/packet.png",
+      "manifest": "releases/gotta-prompt-them-all/godot-astra-6-2-oneshot/release.json",
+      "experiment": {
+        "model": "Astra 6.2",
+        "executionMode": "One-shot",
+        "tools": [
+          "Godot"
+        ]
+      }
+    },
+    {
+      "id": "godot-astra-6-3-persistent",
+      "name": "Astra 6.3",
+      "platform": "Godot",
+      "summary": "Team up with a flying receipt printer to save a city network. First, fix June’s breakfast order.",
+      "player": "godot",
+      "width": 1600,
+      "height": 900,
+      "project": "project.godot",
+      "readme": "README.md",
+      "artwork": "godot-astra-6-3-persistent/assets/art/homeward.png",
+      "preview": "art/hill.png",
+      "manifest": "releases/gotta-prompt-them-all/godot-astra-6-3-persistent/release.json",
+      "experiment": {
+        "model": "Astra 6.3",
+        "executionMode": "Persistent",
+        "tools": [
+          "Godot 4.7.2"
+        ]
+      }
+    }
+  ]
+}

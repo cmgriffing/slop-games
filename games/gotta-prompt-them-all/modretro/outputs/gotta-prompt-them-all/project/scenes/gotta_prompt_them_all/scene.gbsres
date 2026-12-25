@@ -1,0 +1,991 @@
+{
+  "_resourceType": "scene",
+  "id": "989c6f7c-175d-5b66-9b5c-73a6fca53ce5",
+  "_index": 2,
+  "type": "TOPDOWN",
+  "name": "Gotta Prompt Them All",
+  "symbol": "scene_gotta_prompt_them_all",
+  "x": 0,
+  "y": 220,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "bace1940-2598-5d84-a721-952022405c44",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "652673ed-db87-5e16-8a77-cd666d5ec58d",
+    "48156dd3-99cc-58f8-90fb-fda7fb73f2ff",
+    "c29c682c-de0f-534a-b9c7-d5631c62baaa",
+    "d616539d-9b1b-5e26-b9e4-679880237b54"
+  ],
+  "spritePaletteIds": [
+    "48156dd3-99cc-58f8-90fb-fda7fb73f2ff"
+  ],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "id": "cd8ea709-a2b3-5d34-ab87-f9c7518f139a",
+      "command": "EVENT_GROUP",
+      "args": {},
+      "children": {
+        "true": [
+          {
+            "id": "2aca4d80-14aa-5329-9f50-14f38630e1cc",
+            "command": "EVENT_ACTOR_HIDE",
+            "args": {
+              "actorId": "player"
+            }
+          },
+          {
+            "id": "caf2f98a-9eb4-5d70-8751-d4ba67204d6c",
+            "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
+            "args": {
+              "speed": 0,
+              "speedIn": -3,
+              "speedOut": -3,
+              "allowFastForward": true
+            }
+          },
+          {
+            "id": "10b2a532-1b35-5d72-a471-e7b5ac9eb2a0",
+            "command": "EVENT_DEFINE_LABEL",
+            "args": {
+              "label": "TITLE"
+            }
+          },
+          {
+            "id": "61fd75cf-0967-53eb-badb-e2ce484fedc4",
+            "command": "EVENT_MENU",
+            "args": {
+              "variable": "1",
+              "items": 2,
+              "layout": "dialogue",
+              "cancelOnB": false,
+              "option1": "NEW GAME",
+              "option2": "CONTINUE"
+            }
+          },
+          {
+            "id": "3bac5525-002b-5aea-ae4e-8b42e423cdb4",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 2
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "3c272903-f3f1-5709-973c-7770167741b6",
+                  "command": "EVENT_IF_SAVED_DATA",
+                  "args": {
+                    "saveSlot": 0
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "f797d249-0a35-5a46-a9b9-0d876e4e5010",
+                        "command": "EVENT_LOAD_DATA",
+                        "args": {
+                          "saveSlot": 0
+                        }
+                      }
+                    ],
+                    "false": [
+                      {
+                        "id": "272678a0-428e-5004-a3ab-e0c3559ee0d0",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "No saved game yet.\nUse START in town\nto save your run.",
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      },
+                      {
+                        "id": "f52d5e6a-05a0-5847-bda4-379e11370e34",
+                        "command": "EVENT_GOTO_LABEL",
+                        "args": {
+                          "label": "TITLE"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "b32ad20b-4e6d-566d-b9f4-86f5042e03ee",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "0",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "b36b6eaa-e37c-56e2-8350-8807a04d8d67",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "2",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "51d831f5-a853-5496-b296-4ac960e4a096",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "3",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "77dd37f2-4aba-5232-b460-484fed3abddb",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "4",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "2a1f9f9c-5926-53ce-9f14-deca76234bac",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "5",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "1ed92696-efb4-532b-a4d5-beb828896ce5",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "6",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "4de925f2-a9a0-585f-bfba-8024e9c802bc",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "7",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "38212606-f7b9-530c-ae7e-b55acfe56979",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "8",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "ea00cdc2-cd9f-565f-9092-6700095fe4e0",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "9",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "727ca319-590d-508c-b701-b9831e2850cc",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "10",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "e624477e-5b33-5c8d-94e3-001d6e328ee4",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "11",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "55ee47ea-25ee-5432-8ab7-fd75b81652ad",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "12",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "bfbb14f8-b3ab-5a8f-a5a4-df14bd07e724",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "13",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "e4b060a4-cc0a-5f17-bb60-936d8724994a",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "14",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "93391ef4-74fe-53db-96be-03885a98f222",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "15",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "39b30026-c2ab-5588-b7b9-a614579551c4",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "16",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "853780ce-6787-574c-8cb1-8357fa4ed8b6",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "17",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "15087abe-57b4-59c4-a8da-1b767887d2be",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "18",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "778fcf54-0aa1-5248-9d07-f9c0dde43b68",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "19",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "9ae4d032-13ae-514f-9880-61ce3d21cb9b",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "20",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "312890ae-43f6-5373-8767-5606c0fcffdd",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "21",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "996ce931-9db6-5e6f-93d3-cbcf94a973e8",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "22",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "8069b35a-73ce-5772-ba85-d8f10e8e7bca",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "23",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "53a72c93-39af-5d9d-8c26-130ff093eb32",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "24",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "efe67a46-a3da-555e-b35e-7462c9dab254",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "25",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "2bf74398-9b06-5bc0-b9f3-9b066d3053c0",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "26",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "4e7771f3-0acc-5edd-af98-b72d2c9effc3",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "27",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "0cb50588-d1ec-5943-b88b-5b78a6cf1b26",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "28",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "71461460-9a7f-5a01-a545-40e5cabe08e7",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "29",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "e0c07a52-bbfe-5986-bb3d-c17ba97d8248",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "30",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "5756c633-73a1-5bf2-b212-b9debbe5d2b0",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "31",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "17ada592-61bd-50ec-b682-99f3370646ee",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "32",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "7e9a8c75-67c2-5dd1-acfc-c45d3c82d8ad",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "33",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "6c21a8a8-0c96-5c97-be4d-28e3a2277e1f",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "34",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "04692839-d15a-5c51-be71-6fa65689a5c0",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "35",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "71463ad5-37b7-5209-a6d6-9d4c06f6e167",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "36",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "ae5f0357-a8d5-5b1e-ab42-8fdca93b0b9b",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "37",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "6d552b28-3e8e-543e-b8d0-c77a453e76dd",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "38",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "f882eef1-b898-5014-bb83-8689e08077b3",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "39",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "b4a27a5e-a888-5efe-b80e-a4abb91e2a0b",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "40",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "ed7c0a83-472d-5813-88a0-bf3346d60cd5",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "41",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "b7ba3679-af5a-5d82-91fd-3af9240c47b2",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "42",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "ebcd1ef4-53f3-5f06-a92f-81e74727dabd",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "43",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "23f34da4-e930-5a99-b1cb-7be1b8117efc",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "44",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "3212a270-937a-5971-82a2-b2ff5ec48df2",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "45",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "015883be-e372-589a-adc7-5aaaa08d7f79",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "46",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "77e29201-ed99-5e91-8fb7-4c39ff02d3e1",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "47",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "80282cf7-d504-568d-9d94-ba695d2c1e88",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "48",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "bc186a72-7e79-5d46-b958-5d0d23a528c5",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "49",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "633ea7ec-8b96-5f19-bce5-c6ea646b720e",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "50",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "623b6499-867f-5c04-a9de-cd7f5815052f",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "51",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "c54acca1-8744-5e05-81e5-ad1cdde9659e",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "52",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "fe3e96f5-6579-57f8-82f3-2eca35886a72",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "53",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "02b75fff-a0c9-5c60-87da-dfc7508514b8",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "54",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "0053c545-c51d-50b3-86bc-f359701a5246",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "55",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "631db7c9-3d66-5dfc-81c5-5c83193ca04f",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "56",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "7728d8cd-94d9-5f70-a5ea-42baaf72b8ec",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "57",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "8cf1c39b-5266-50a4-b87e-bee7e1608ed6",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "58",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "c3f06e51-cf71-52cd-9a0d-e9476d944a30",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "59",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "9ce4f235-6064-5d27-b9be-92e9ca041d44",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "60",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "9d97eb1d-3d3b-5fb3-96d6-b9c4a192786e",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "61",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "7a8bbce1-f235-5f41-95c8-6d7488d0a6e4",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "62",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "14dd0e39-eaed-5b2b-afc3-393e7dbddcb1",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "63",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "459bda95-fee2-58cd-bd87-7d57a95b1e7b",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "64",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "18c0ab4c-0dec-5e21-be26-d904b37c0a24",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "65",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "c26172e1-e045-548a-9c4e-cb512d85012a",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "66",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "f4215dfc-c654-5141-a5b6-3061e2b478db",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "67",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "191606fa-28c0-543f-a780-3f4ae6127645",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "68",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "7a455979-76ba-5b27-bfb1-83bf27adfaa5",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "69",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "ffb0b9f1-e7cd-5e50-ade3-69c5a86be87a",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "70",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "149a08bd-4105-57b5-abe4-d282a58884d9",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "71",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "f04c32d4-69b8-5b2c-8e80-3dadaff64cdf",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "72",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "6a25b7a8-c4f5-5929-85e2-6b47f2341d0d",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "73",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "fd0eb896-b51f-5aaa-ac09-56f9cfd0a87b",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "74",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "37896f3f-6b7c-5f19-9314-02ec3e314fa6",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "0",
+              "value": {
+                "type": "number",
+                "value": 180
+              }
+            }
+          },
+          {
+            "id": "38846246-4d88-5260-b518-053605e03691",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "2",
+              "value": {
+                "type": "number",
+                "value": 1
+              }
+            }
+          },
+          {
+            "id": "28d3f8b8-3917-52cb-9151-e40ac0e64b94",
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "12f07015-0a42-504a-8d39-3f689e13ad3a",
+              "x": {
+                "type": "number",
+                "value": 9
+              },
+              "y": {
+                "type": "number",
+                "value": 9
+              },
+              "direction": "up",
+              "fadeSpeed": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f168+"
+}

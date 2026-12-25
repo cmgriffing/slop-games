@@ -1,0 +1,146 @@
+{
+  "_resourceType": "scene",
+  "id": "648ad0da-08a4-5f60-8041-644a38a01760",
+  "_index": 0,
+  "type": "TOPDOWN",
+  "name": "MISSION",
+  "symbol": "scene_mission",
+  "x": 300,
+  "y": 280,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "6b533422-a085-5fc2-915e-f8b19dfe1afc",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "default-bg-1",
+    "default-bg-2",
+    "default-bg-3",
+    "default-bg-4",
+    "default-bg-5",
+    "default-bg-6",
+    "8659380b-f5d6-597e-ab72-e1c4432ff03a",
+    "default-ui"
+  ],
+  "spritePaletteIds": [
+    "default-sprite",
+    "901544fd-fc64-5a93-9baf-3cdc4d4ca3ef",
+    "7eace36a-9c44-5165-b14c-c853fec8d46b",
+    "02a49441-4f50-5e04-8dfe-c23ed20cf615",
+    "default-sprite",
+    "901544fd-fc64-5a93-9baf-3cdc4d4ca3ef",
+    "7eace36a-9c44-5165-b14c-c853fec8d46b",
+    "02a49441-4f50-5e04-8dfe-c23ed20cf615"
+  ],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "id": "5ef2da5a-ed92-59e0-ad2b-86ca007787b3",
+      "command": "EVENT_ACTOR_SHOW",
+      "args": {
+        "actorId": "player"
+      }
+    },
+    {
+      "id": "dfbc3972-4b7b-5af7-8716-ff6ffd973e6d",
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "9",
+        "value": {
+          "type": "number",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "444fea1a-f1ad-543d-83b7-77c87fcf4e59",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": [
+          {
+            "id": "f14dada9-4cec-5921-8316-2c1689f9c4b6",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "8",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "0e7d6e21-4ba0-54aa-89a2-69a1324ac61f",
+            "command": "EVENT_SCENE_PUSH_STATE",
+            "args": {}
+          },
+          {
+            "id": "b7bc3a8e-1513-526b-b86e-0655706f48b7",
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "75bcd8b5-aab2-5407-b254-782537bd039a",
+              "x": {
+                "type": "number",
+                "value": 9
+              },
+              "y": {
+                "type": "number",
+                "value": 8
+              },
+              "direction": "",
+              "fadeSpeed": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "36c7f726-4343-5950-bd05-0fada02f8097",
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "variable",
+          "value": "12"
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "id": "fd91f449-d6cf-5642-9d01-152f9f31c0b0",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "12",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "0d856227-83f8-5702-8a85-7d25be5e446b",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": [
+                "DEGREE IN HAND.\n$24 IN THE BANK.\nRENT DUE MONDAY.",
+                "LUZ NEEDS A SITE.\nFACE HER. TAP A.\nSTART OPENS SHOP.",
+                "WALK TO HOME OR\nA STRIPED CAFE\nDOOR TO SAVE."
+              ],
+              "speedIn": 0,
+              "speedOut": 0
+            }
+          }
+        ],
+        "false": []
+      }
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f8+004+0f10+004+0f10+004+0f10+004+0f10+004+0f10+004+0f10+004+0fa+0010+0f4+004e+0f4+00b+0f9+00b+0fb+008+0fc+002+0f4+002+0f2e+"
+}

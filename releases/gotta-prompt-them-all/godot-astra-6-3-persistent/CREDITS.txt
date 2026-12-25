@@ -1,0 +1,7 @@
+Gotta Prompt Them All / godot-astra-6-3-persistent
+gotta-prompt-them-all-godot @ f1b61a0c4e5f57414ac8a63b8012420ed9c64ceefe23d95b927a81af8184ceea
+Runtime: Godot 4.7.2 · Compatibility · single-threaded
+See README.md and Licenses/ for credits and notices.
+Versioned user directory and IndexedDB
+Viewport and transfer adapter
+Shared gzip runtime

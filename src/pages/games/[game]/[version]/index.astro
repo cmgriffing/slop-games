@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content'
+import { title, type Group, type Version } from '../../../../lib/ui'
+import Site from '../../../../layouts/Site.astro'
+import Icon from '../../../../components/Icon.astro'
+import Player from '../../../../components/Player.astro'
+import Downloads from '../../../../components/Downloads.astro'
+import Cards from '../../../../components/Cards.astro'
+import '../../../../styles/manual.css'
+
+export async function getStaticPaths() {
+  return (await getCollection('games')).flatMap(({ data: group }) => group.versions.map(version => ({
+    params: { game: group.id, version: version.id }, props: { group, version },
+  })))
+}
+interface Props { group: Group; version: Version }
+const { group, version } = Astro.props
+---
+<Site title={title(version) + ' · ' + group.title} description={version.summary} player>
+  <Player group={group} version={version}/>
+  <section id="manual" aria-label="Manual and downloads" tabindex="-1">
+    <div class="manual-nav">
+      <nav class="wrap" aria-label="Player">
+        <a href={group.path}><Icon name="back" size={18}/>All versions</a>
+        <a href="#downloads">Downloads</a>
+        <button id="resume" type="button" aria-keyshortcuts="F2"><Icon name="up" size={17}/><span>Back to player</span></button>
+      </nav>
+    </div>
+    <div class="wrap book-layout">
+      <article>
+        <p class="eyebrow"><Icon name="book" size={16}/>{title(version)} / Manual</p>
+        {version.player === 'godot' && <p class="local-note">The original Play instructions below cover local builds. Use the player above for browser play. Available releases are listed under <a href="#downloads">Downloads</a>.</p>}
+        <div class="prose" set:html={version.guide.html}/>
+        {version.guide.plainText && <section class="prose" id="cartridge-manual">
+          <h3>Cartridge manual</h3>
+          <pre class="plain">{version.guide.plainText}</pre>
+        </section>}
+      </article>
+      <Downloads group={group} version={version}/>
+    </div>
+  </section>
+  {group.versions.length > 1 && <section class="wrap siblings">
+    <div class="section-title"><h2>Other versions</h2><span class="rule"></span></div>
+    <Cards group={group} omit={version.id}/>
+  </section>}
+</Site>

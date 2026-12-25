@@ -1,0 +1,46 @@
+; Gotta Prompt Them All
+config_version=5
+
+[application]
+
+config/name="Gotta Prompt Them All"
+config/version="1.0.0"
+config/description="A turn-based adventure through San Faro."
+run/main_scene="res://game/main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(0.046, 0.08, 0.17, 1)
+boot_splash/show_image=false
+config/icon="res://assets/icons/pip.svg"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=1
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.web="gl_compatibility"
+rendering_device/driver.macos="metal"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=1
+anti_aliasing/quality/msaa_3d.web=1
+anti_aliasing/quality/screen_space_aa=1
+anti_aliasing/quality/screen_space_aa.web=0
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/size.web=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality.web=1
+environment/ssao/quality=2
+environment/glow/upscale_mode=1
+environment/defaults/default_clear_color=Color(0.055, 0.1, 0.19, 1)
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
+

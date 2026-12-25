@@ -1,0 +1,7 @@
+Gotta Prompt Them All / gb-studio
+gotta-prompt-em-all-gbs @ 759a6710844d19e5d603e1c1480fba464e9eb0de
+Runtime: GB Studio 4.3.2 · Binjgb from 6a32b1c808b4dbd131ee88bccd5ae81a431aa36f
+See README.md and Licenses/ for credits and notices.
+Versioned battery RAM with temporary storage fallback
+Viewport and transfer adapter
+GB Studio debugger excluded

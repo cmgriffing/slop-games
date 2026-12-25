@@ -1,0 +1,756 @@
+{
+  "_resourceType": "actor",
+  "id": "f2171859-793e-5f26-8dab-dd4c2cc4d510",
+  "_index": 3,
+  "name": "Model Recruiter",
+  "symbol": "actor_model_lab",
+  "x": 3,
+  "y": 14,
+  "coordinateType": "tiles",
+  "direction": "down",
+  "spriteSheetId": "36a842f6-4a2e-5f67-b576-903f841f3bd6",
+  "paletteId": "",
+  "frame": 0,
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "script": [
+    {
+      "id": "835b75aa-de9c-542a-bcbe-e62f64f235f9",
+      "command": "EVENT_GROUP",
+      "args": {},
+      "children": {
+        "true": [
+          {
+            "id": "7eec0aa9-a7b3-5e09-b8c6-b06d6e107cd5",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "MODEL LAB\nFind your next\nparty member.",
+              "speedIn": -3,
+              "speedOut": -3,
+              "textHeight": 3,
+              "minHeight": 4,
+              "maxHeight": 5
+            }
+          },
+          {
+            "id": "bc472d0a-800c-5e8c-a682-76e7a32efe2c",
+            "command": "EVENT_MENU",
+            "args": {
+              "variable": "1",
+              "items": 5,
+              "layout": "menu",
+              "cancelOnB": false,
+              "option1": "MUSE FREE",
+              "option2": "ECHO 60",
+              "option3": "PRISM 120",
+              "option4": "MODELDEX",
+              "option5": "LEAVE"
+            }
+          },
+          {
+            "id": "0a4e02aa-e1c0-5026-b8fc-25c92d269a40",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "600a2f59-caba-5ea0-bdef-d66ea7380ae0",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "12"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 0
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "884a811b-b6b0-57c9-9cfc-c91fffb5444f",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Finish the CODE\nclient first. MUSE\nwill join for free.",
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      },
+                      {
+                        "id": "70aa63cf-e063-5be1-95d4-f948d989868e",
+                        "command": "EVENT_STOP",
+                        "args": {}
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "dd0c3ccb-54f6-5cf5-a26a-5ac1f2e29cb8",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "9"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "676279c9-e55e-51d5-8be7-0da868bf41c8",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "You already own it.",
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      },
+                      {
+                        "id": "e85f92dc-0abc-5683-bf64-a8b3e60a2841",
+                        "command": "EVENT_STOP",
+                        "args": {}
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "278572bf-faa1-5034-94b8-8bbdb63b927a",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "lt",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "0"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 0
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "c336e4b5-875d-5391-abb0-f2065fa90f4b",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Not enough credits.\nTake a client job!",
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      },
+                      {
+                        "id": "42d85250-5c22-5ee5-ba8a-25e99fdc2fde",
+                        "command": "EVENT_STOP",
+                        "args": {}
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "717412bf-50a7-5498-a8d4-7a323607b24d",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "0",
+                    "value": {
+                      "type": "sub",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "0"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "6d4b9422-a845-571a-b255-a1d5479cdf8a",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "9",
+                    "value": {
+                      "type": "number",
+                      "value": 1
+                    }
+                  }
+                },
+                {
+                  "id": "a4e948ef-249e-5985-b8db-a768141ed7e1",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "MUSE joined you!\nImage input/output\nand excellent design.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "2dce8d82-6caf-517e-9a5f-d4477a467cc8",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 2
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "7e4771f3-158f-5ae4-a0e7-ad81c1c637e6",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "10"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "01915137-ba4d-53c2-8aef-f58d2e364191",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "You already own it.",
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      },
+                      {
+                        "id": "64fe249c-b99b-5f1a-a6a6-6e3b51085f96",
+                        "command": "EVENT_STOP",
+                        "args": {}
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "c45e5c15-448d-5007-9467-72e134163b5a",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "lt",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "0"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 60
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "6306f628-1505-59f8-b3f9-f47d61beec0b",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Not enough credits.\nTake a client job!",
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      },
+                      {
+                        "id": "007b2a9f-6e2f-52ed-b407-2a5d809bc7c7",
+                        "command": "EVENT_STOP",
+                        "args": {}
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "6d569950-88d5-5f1f-8761-cc4918b9d21a",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "0",
+                    "value": {
+                      "type": "sub",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "0"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 60
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "6b2aca78-d500-5534-9598-431d793f602f",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "10",
+                    "value": {
+                      "type": "number",
+                      "value": 1
+                    }
+                  }
+                },
+                {
+                  "id": "4998222e-4d21-5a8d-adfe-77b46740626e",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "ECHO joined you!\nAudio in/out and\nvideo input.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "ec5db69b-980f-549f-a1ff-714329c667b7",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 3
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "e7319a81-e74d-5984-9c58-bc931d82cd03",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "lt",
+                      "valueA": {
+                        "type": "add",
+                        "valueA": {
+                          "type": "add",
+                          "valueA": {
+                            "type": "variable",
+                            "value": "12"
+                          },
+                          "valueB": {
+                            "type": "variable",
+                            "value": "13"
+                          }
+                        },
+                        "valueB": {
+                          "type": "variable",
+                          "value": "14"
+                        }
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 3
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "b4e036f7-a79e-580b-ae38-2e74d9c9383e",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "PRISM needs all\n3 client marks\nbefore joining.",
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      },
+                      {
+                        "id": "e4554867-fe2d-5bab-a3d5-455131eee4a4",
+                        "command": "EVENT_STOP",
+                        "args": {}
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "a48612b4-e9d5-5a24-8b62-dd8b707d85ff",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "7afe82e3-8859-5f15-918a-ac1d2d62962d",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "You already own it.",
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      },
+                      {
+                        "id": "7b33107b-9f4b-5dec-a672-13b59b4efdcb",
+                        "command": "EVENT_STOP",
+                        "args": {}
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "0808e823-bf56-5384-97be-7b3ac5ec5b73",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "lt",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "0"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 120
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "f36c834f-61a0-51e6-a89d-db6bd3f9ed3a",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Not enough credits.\nTake a client job!",
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      },
+                      {
+                        "id": "3fd5a455-eb44-5e9d-b08e-c3170281af21",
+                        "command": "EVENT_STOP",
+                        "args": {}
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "002067f6-a6f8-515b-98c2-d241c1bdb899",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "0",
+                    "value": {
+                      "type": "sub",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "0"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 120
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "039d02ee-9e9d-578c-9523-304f4ec660ff",
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "11",
+                    "value": {
+                      "type": "number",
+                      "value": 1
+                    }
+                  }
+                },
+                {
+                  "id": "349ae791-c6c0-5f30-9fbc-e13411dbcc85",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "PRISM joined you!\nAll media in/out.\nPremium API rate.",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                }
+              ],
+              "false": []
+            }
+          },
+          {
+            "id": "bd11eabb-9f8f-5c45-b0a7-cec63c0f4a38",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 4
+                }
+              },
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "68c8a730-e7f7-5447-aa53-ccf589942247",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "MODELDEX / PARTY",
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                },
+                {
+                  "id": "aabd5f85-277f-50a0-8327-4c7bccee7d97",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": [
+                      "BYTE / CRAFT\n40 TPS / 1 per 100T\nCONSISTENCY 8.0",
+                      "CODE 6.5 KNOW 4.5\nTOOL 6.5 DESIGN 3.5",
+                      "IMAGE 0.0 AUDIO 0.0\nVIDEO 0.0\nNO MEDIA I/O"
+                    ],
+                    "speedIn": -3,
+                    "speedOut": -3,
+                    "textHeight": 3,
+                    "minHeight": 4,
+                    "maxHeight": 5
+                  }
+                },
+                {
+                  "id": "2fca023f-a1d3-5886-a6fe-529c72cd24d7",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "9"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "664633c7-07ab-5b2c-816f-8f862bc7b5c4",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": [
+                            "MUSE / CRAFT\n30 TPS / 3 per 100T\nCONSISTENCY 7.5",
+                            "CODE 3.5 KNOW 6.0\nTOOL 5.5 DESIGN 9.5",
+                            "IMAGE 9.0 AUDIO 0.0\nVIDEO 0.0\nIMAGE IN + OUT"
+                          ],
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "54557404-8d37-5b05-8d29-021f3b15f331",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "10"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "b7933212-6cc9-5717-9744-ae0d56674bab",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": [
+                            "ECHO / WAVE\n50 TPS / 2 per 100T\nCONSISTENCY 8.5",
+                            "CODE 4.0 KNOW 7.0\nTOOL 6.0 DESIGN 4.0",
+                            "IMAGE 4.0 AUDIO 9.0\nVIDEO 4.0\nAUDIO I/O, IMG IN\nVIDEO INPUT ONLY"
+                          ],
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      }
+                    ],
+                    "false": []
+                  }
+                },
+                {
+                  "id": "fe31055e-6bfa-5a07-a697-83a4345cd255",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    },
+                    "__collapseElse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "4253f749-be0a-5c0e-b62b-fa025b5f5184",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": [
+                            "PRISM / WAVE\n25 TPS / 5 per 100T\nCONSISTENCY 9.0",
+                            "CODE 8.5 KNOW 8.5\nTOOL 9.0 DESIGN 8.5",
+                            "IMAGE 8.5 AUDIO 8.0\nVIDEO 9.0\nALL MEDIA IN + OUT"
+                          ],
+                          "speedIn": -3,
+                          "speedOut": -3,
+                          "textHeight": 3,
+                          "minHeight": 4,
+                          "maxHeight": 5
+                        }
+                      }
+                    ],
+                    "false": []
+                  }
+                }
+              ],
+              "false": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

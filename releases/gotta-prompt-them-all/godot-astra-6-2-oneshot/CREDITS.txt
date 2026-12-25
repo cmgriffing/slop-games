@@ -1,0 +1,8 @@
+Gotta Prompt Them All / godot-astra-6-2-oneshot
+gotta-prompt-them-all-godot @ fb9b90db9025b20109f5918ee8f66a665c76f4ba574e4731c2d826f9abf85182
+Runtime: Godot 4.7.2 · Compatibility · single-threaded
+See README.md and Licenses/ for credits and notices.
+Versioned user directory and IndexedDB
+Viewport and transfer adapter
+Shared gzip runtime
+Web preset, ETC2/ASTC import and 16:10 canvas shell in staging

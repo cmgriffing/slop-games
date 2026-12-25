@@ -1,0 +1,71 @@
+{
+  "_resourceType": "variables",
+  "variables": [
+    {
+      "id": "0",
+      "name": "Cash",
+      "symbol": "var_cash"
+    },
+    {
+      "id": "1",
+      "name": "Roster",
+      "symbol": "var_roster"
+    },
+    {
+      "id": "2",
+      "name": "Party",
+      "symbol": "var_party"
+    },
+    {
+      "id": "3",
+      "name": "Skills",
+      "symbol": "var_skills"
+    },
+    {
+      "id": "4",
+      "name": "Open",
+      "symbol": "var_open"
+    },
+    {
+      "id": "5",
+      "name": "Google",
+      "symbol": "var_google"
+    },
+    {
+      "id": "6",
+      "name": "Claude",
+      "symbol": "var_claude"
+    },
+    {
+      "id": "7",
+      "name": "Wins",
+      "symbol": "var_wins"
+    },
+    {
+      "id": "8",
+      "name": "Job",
+      "symbol": "var_job"
+    },
+    {
+      "id": "9",
+      "name": "District",
+      "symbol": "var_district"
+    },
+    {
+      "id": "10",
+      "name": "Broke",
+      "symbol": "var_broke"
+    },
+    {
+      "id": "11",
+      "name": "Choice",
+      "symbol": "var_choice"
+    },
+    {
+      "id": "12",
+      "name": "Intro",
+      "symbol": "var_intro"
+    }
+  ],
+  "constants": []
+}

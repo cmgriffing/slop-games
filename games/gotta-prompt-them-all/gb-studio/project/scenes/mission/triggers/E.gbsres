@@ -1,0 +1,33 @@
+{
+  "_resourceType": "trigger",
+  "_index": 0,
+  "id": "96e3b2b1-4572-5f66-ae7c-34b42d90a102",
+  "symbol": "trigger_mission_E",
+  "prefabId": "",
+  "name": "E",
+  "x": 19,
+  "y": 8,
+  "width": 1,
+  "height": 4,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "5140045c-a5d1-5413-a122-171bf5b3140b",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "609e9110-74cb-5480-864a-4f17f56430a9",
+        "x": {
+          "type": "number",
+          "value": 2
+        },
+        "y": {
+          "type": "number",
+          "value": 9
+        },
+        "direction": "right",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "leaveScript": []
+}

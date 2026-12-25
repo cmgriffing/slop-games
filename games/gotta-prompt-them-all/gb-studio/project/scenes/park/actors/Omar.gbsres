@@ -1,0 +1,63 @@
+{
+  "_resourceType": "actor",
+  "_index": 1,
+  "id": "f96a9501-ea8f-5c65-a600-98ff948d845f",
+  "symbol": "actor_omar",
+  "prefabId": "",
+  "name": "Omar",
+  "coordinateType": "tiles",
+  "x": 12,
+  "y": 9,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "920a7178-d13a-5cd0-ba58-ce315558ae60",
+  "paletteId": "7eace36a-9c44-5165-b14c-c853fec8d46b",
+  "direction": "down",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "b60205b9-7dcd-5c05-87fe-2e9956c1532b",
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "8",
+        "value": {
+          "type": "number",
+          "value": 4
+        }
+      }
+    },
+    {
+      "id": "40a3fb6a-2bdd-5de8-b9ab-154e70d6ef0a",
+      "command": "EVENT_SCENE_PUSH_STATE",
+      "args": {}
+    },
+    {
+      "id": "44fd655f-9cc7-50d0-8461-d38292a9d32a",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "75bcd8b5-aab2-5407-b254-782537bd039a",
+        "x": {
+          "type": "number",
+          "value": 9
+        },
+        "y": {
+          "type": "number",
+          "value": 8
+        },
+        "direction": "",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

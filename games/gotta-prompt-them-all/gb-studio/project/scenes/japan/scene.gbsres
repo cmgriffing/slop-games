@@ -1,0 +1,107 @@
+{
+  "_resourceType": "scene",
+  "id": "3b99d71e-76ec-548b-967a-8bd72310d5e3",
+  "_index": 4,
+  "type": "TOPDOWN",
+  "name": "JAPANTOWN",
+  "symbol": "scene_japan",
+  "x": 560,
+  "y": 40,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "7b06a9fe-9c1b-5da6-bd9e-5b02cbd9f81c",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "default-bg-1",
+    "default-bg-2",
+    "default-bg-3",
+    "default-bg-4",
+    "default-bg-5",
+    "default-bg-6",
+    "8659380b-f5d6-597e-ab72-e1c4432ff03a",
+    "default-ui"
+  ],
+  "spritePaletteIds": [
+    "default-sprite",
+    "901544fd-fc64-5a93-9baf-3cdc4d4ca3ef",
+    "7eace36a-9c44-5165-b14c-c853fec8d46b",
+    "02a49441-4f50-5e04-8dfe-c23ed20cf615",
+    "default-sprite",
+    "901544fd-fc64-5a93-9baf-3cdc4d4ca3ef",
+    "7eace36a-9c44-5165-b14c-c853fec8d46b",
+    "02a49441-4f50-5e04-8dfe-c23ed20cf615"
+  ],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "id": "3dc92a5c-6020-56dc-8609-3e5ba6a31366",
+      "command": "EVENT_ACTOR_SHOW",
+      "args": {
+        "actorId": "player"
+      }
+    },
+    {
+      "id": "b714cd0e-07cb-5c90-a4aa-4b5109bed859",
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "9",
+        "value": {
+          "type": "number",
+          "value": 4
+        }
+      }
+    },
+    {
+      "id": "e375a9b9-88ea-5f9f-9743-4140be277b33",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": [
+          {
+            "id": "5c4b102b-a210-544a-827f-fb2fe36cb20d",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "8",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "b03878a5-e6e7-528d-9433-622cd9b1d422",
+            "command": "EVENT_SCENE_PUSH_STATE",
+            "args": {}
+          },
+          {
+            "id": "5993c860-b88e-5588-be89-ed293befcfc3",
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "75bcd8b5-aab2-5407-b254-782537bd039a",
+              "x": {
+                "type": "number",
+                "value": 9
+              },
+              "y": {
+                "type": "number",
+                "value": 8
+              },
+              "direction": "",
+              "fadeSpeed": "1"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f2f+005+0ff+005+0ff+005+0ff+005+0ff+00b+0f4+0010+0f2+0050+0f2+004+0f3+009+0f6+002+0f2+008+0fc+004+0f3+00!0fc+004+0f3+00!0fc+004+0f10+004+0f8+"
+}

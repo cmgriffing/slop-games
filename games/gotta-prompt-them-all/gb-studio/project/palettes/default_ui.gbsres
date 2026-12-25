@@ -1,0 +1,18 @@
+{
+  "_resourceType": "palette",
+  "id": "default-ui",
+  "name": "Terminal",
+  "colors": [
+    "fff8da",
+    "77decb",
+    "447693",
+    "191b38"
+  ],
+  "defaultName": "Terminal",
+  "defaultColors": [
+    "fff8da",
+    "77decb",
+    "447693",
+    "191b38"
+  ]
+}

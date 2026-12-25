@@ -1,0 +1,19 @@
+html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#090910; color:#fff; touch-action:none; }
+[hidden] { display:none !important }
+#game canvas, #one-shot {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:block;
+  width:min(100vw, 100vh * var(--ratio)); height:min(100vh, 100vw / var(--ratio));
+  outline:0; touch-action:none;
+}
+#game canvas { image-rendering:pixelated }
+#startup, #storage { font:600 16px/1.5 system-ui, sans-serif; text-align:center; position:fixed; z-index:5 }
+#startup { inset:0; background:#090910; display:grid; place-content:center; gap:1rem; justify-items:center; padding:1rem }
+#startup progress { width:min(18rem,80vw); accent-color:#f9c648 }
+#startup button { padding:0.7rem 1.3rem; color:black; background:#f9c648; border:0; cursor:pointer }
+#storage { top:0; inset-inline:0; margin:auto; padding:0.3em; background:#6e260a; pointer-events:none }
+@media (max-width:460px) {
+  #controller_dpad, #controller_b, #controller_a, #controller_start, #controller_select {
+    transform:scale(.72); transform-origin:bottom left;
+  }
+  #controller_b, #controller_a, #controller_start, #controller_select { transform-origin:bottom right }
+}

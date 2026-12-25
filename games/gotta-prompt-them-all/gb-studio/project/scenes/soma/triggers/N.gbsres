@@ -1,0 +1,33 @@
+{
+  "_resourceType": "trigger",
+  "_index": 2,
+  "id": "31a91612-f833-5c7c-abc9-e3a66c7cd659",
+  "symbol": "trigger_soma_N",
+  "prefabId": "",
+  "name": "N",
+  "x": 8,
+  "y": 0,
+  "width": 4,
+  "height": 1,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "f9346d1c-3014-5993-97d5-cc14fd66bc30",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "3b99d71e-76ec-548b-967a-8bd72310d5e3",
+        "x": {
+          "type": "number",
+          "value": 9
+        },
+        "y": {
+          "type": "number",
+          "value": 15
+        },
+        "direction": "up",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "leaveScript": []
+}

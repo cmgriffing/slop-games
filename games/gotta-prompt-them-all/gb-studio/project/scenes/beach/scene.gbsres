@@ -1,0 +1,107 @@
+{
+  "_resourceType": "scene",
+  "id": "0bf44ac2-f1ef-5232-a8f6-7716396264b2",
+  "_index": 2,
+  "type": "TOPDOWN",
+  "name": "SOUTH BEACH",
+  "symbol": "scene_beach",
+  "x": 820,
+  "y": 280,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "8d9b3881-789d-54f3-b3bc-b191ca522c52",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "default-bg-1",
+    "default-bg-2",
+    "default-bg-3",
+    "default-bg-4",
+    "default-bg-5",
+    "default-bg-6",
+    "8659380b-f5d6-597e-ab72-e1c4432ff03a",
+    "default-ui"
+  ],
+  "spritePaletteIds": [
+    "default-sprite",
+    "901544fd-fc64-5a93-9baf-3cdc4d4ca3ef",
+    "7eace36a-9c44-5165-b14c-c853fec8d46b",
+    "02a49441-4f50-5e04-8dfe-c23ed20cf615",
+    "default-sprite",
+    "901544fd-fc64-5a93-9baf-3cdc4d4ca3ef",
+    "7eace36a-9c44-5165-b14c-c853fec8d46b",
+    "02a49441-4f50-5e04-8dfe-c23ed20cf615"
+  ],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "id": "c1acdbca-22bb-5987-a561-3cee6d587dcb",
+      "command": "EVENT_ACTOR_SHOW",
+      "args": {
+        "actorId": "player"
+      }
+    },
+    {
+      "id": "9e999466-3772-5001-b4cc-4c4ce31207f2",
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "9",
+        "value": {
+          "type": "number",
+          "value": 2
+        }
+      }
+    },
+    {
+      "id": "b6d51bcd-625e-5901-a937-37edaf25e81a",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": [
+          {
+            "id": "d3d52c1a-c953-5b78-92f9-dcdc61d3fc8a",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "8",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "b79e8b4c-86b8-5eec-99f2-adf0c7b95ea2",
+            "command": "EVENT_SCENE_PUSH_STATE",
+            "args": {}
+          },
+          {
+            "id": "9b8e0b4e-c47a-59d5-bce2-0a993f81d515",
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "75bcd8b5-aab2-5407-b254-782537bd039a",
+              "x": {
+                "type": "number",
+                "value": 9
+              },
+              "y": {
+                "type": "number",
+                "value": 8
+              },
+              "direction": "",
+              "fadeSpeed": "1"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f8+004+0f10+004+0f10+004+0f10+004+0f10+004+0f10+007+0f7+00d+0f7+00d+0f5+00f+0f5+00f+0f5+00f+0f5+003+0f3+009+0f7+00!0f3+003+0f4+002+0f7+00!0f3+003+0f4+002+0f55+"
+}

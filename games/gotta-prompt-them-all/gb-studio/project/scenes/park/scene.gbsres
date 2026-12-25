@@ -1,0 +1,107 @@
+{
+  "_resourceType": "scene",
+  "id": "e7ff2a40-2a95-5f63-9e09-a5342dbab5df",
+  "_index": 3,
+  "type": "TOPDOWN",
+  "name": "GOLDEN PARK",
+  "symbol": "scene_park",
+  "x": 300,
+  "y": 40,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "b9031533-c60b-51dc-91c5-264e50a8224a",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "default-bg-1",
+    "default-bg-2",
+    "default-bg-3",
+    "default-bg-4",
+    "default-bg-5",
+    "default-bg-6",
+    "8659380b-f5d6-597e-ab72-e1c4432ff03a",
+    "default-ui"
+  ],
+  "spritePaletteIds": [
+    "default-sprite",
+    "901544fd-fc64-5a93-9baf-3cdc4d4ca3ef",
+    "7eace36a-9c44-5165-b14c-c853fec8d46b",
+    "02a49441-4f50-5e04-8dfe-c23ed20cf615",
+    "default-sprite",
+    "901544fd-fc64-5a93-9baf-3cdc4d4ca3ef",
+    "7eace36a-9c44-5165-b14c-c853fec8d46b",
+    "02a49441-4f50-5e04-8dfe-c23ed20cf615"
+  ],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "id": "72e35c3a-68ee-5846-8c65-c680096025b1",
+      "command": "EVENT_ACTOR_SHOW",
+      "args": {
+        "actorId": "player"
+      }
+    },
+    {
+      "id": "0fe729bc-8b31-5141-853f-fea6e4b3998a",
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "9",
+        "value": {
+          "type": "number",
+          "value": 3
+        }
+      }
+    },
+    {
+      "id": "94fb724a-9aed-5a5d-bf34-4cbf10e0c28e",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": [
+          {
+            "id": "eaa91fab-6b85-5c58-9083-91bff18bbbfc",
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "8",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "7da6a3dd-4d4c-5628-abac-851bb6eb2670",
+            "command": "EVENT_SCENE_PUSH_STATE",
+            "args": {}
+          },
+          {
+            "id": "5926b34e-a1e1-59b6-bbe7-69c4f83a225e",
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "75bcd8b5-aab2-5407-b254-782537bd039a",
+              "x": {
+                "type": "number",
+                "value": 9
+              },
+              "y": {
+                "type": "number",
+                "value": 8
+              },
+              "direction": "",
+              "fadeSpeed": "1"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f6f+007+0fd+00!0f4+002+0fd+00!0f4+002+0f5+0011+0f3+0011+0f3+0011+0f2+00a+0f4+004+0f5+007+0f10+005+0ff+005+0f9+003+0f3+005+0f3+002+0fa+004+0f10+004+0f8+"
+}

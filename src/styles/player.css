@@ -1,0 +1,212 @@
+#player {
+  --edge: clamp(20px, 3.4vw, 64px);
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  position: relative;
+  container-type: size;
+  isolation: isolate;
+  overflow: hidden;
+  background: #090910;
+}
+#player iframe {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100%, 100cqh * var(--native-w) / var(--native-h));
+  height: min(100%, 100cqw * var(--native-h) / var(--native-w));
+  border: 0;
+  display: block;
+}
+#player:not([data-state="playing"]) iframe { pointer-events: none }
+.poster {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  background: #131927;
+  overflow: auto;
+}
+.poster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(95deg, #060a1aee 4%, #090d20ba 35%, #04081730 74%),
+    linear-gradient(0deg, #05091991, transparent 28% 71%, #0509197d);
+}
+.poster:has(.pixel)::before { background: linear-gradient(95deg, #0b0920f2 5%, #0c0a20ce 32%, #0c0a2038 85%), linear-gradient(0deg, #17132888, transparent 48%) }
+.poster .pixel { object-position: 65% 36% }
+.return-group, #toolbar > *, .read-more, .tools, #toolbar, .launch-controls, .estimate, .manual-nav nav, .manual-nav nav > *, .credits {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.return-group, .tools, .read-more {
+  z-index: 2;
+  position: absolute;
+  font-weight: 550;
+  font-size: 16px;
+}
+.return-group, .tools { top: var(--edge) }
+.return-group { left: var(--edge) }
+.tools { right: var(--edge) }
+.read-more { bottom: var(--edge); left: var(--edge); padding: 8px 0; text-shadow: 0 1px 8px #000 }
+.read-more:hover, .manual-nav a:hover, .credits:hover { color: var(--gold) }
+.return-group, #toolbar > *, .reveal {
+  padding: 0 15px;
+  height: 44px;
+  border-radius: 11px;
+  background: #0d101fd4;
+  border: 1px solid #ffffff42;
+  backdrop-filter: blur(8px);
+}
+#toolbar button { width: 44px; padding: 0; justify-content: center }
+#toolbar kbd { font: 600 12px var(--mono); padding: .05em .4em; border: 1px solid #ffffff54; border-radius: 5px; color: #e3e3ef }
+.return-group:hover, #toolbar > :hover, .reveal:hover { color: white; background: #272736 }
+#player:fullscreen .icon.fullscreen, #player:not(:fullscreen) .icon.exit, .reveal { display: none }
+#player[data-state="playing"] .poster, #player[data-state="loading"] .launch-controls { display: none }
+#player[data-state="playing"] .tools { top: 0; right: 50%; transform: translateX(50%); flex-direction: column; gap: 6px }
+/* Leave the cartridge's district and dialogue text unobstructed. */
+#player[data-state="playing"][data-player="binjgb"] .tools {
+  right: 8px;
+  transform: none;
+  align-items: flex-end;
+}
+#player[data-state="playing"] .reveal {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 23px;
+  border-radius: 0 0 9px 9px;
+  opacity: .52;
+}
+#player[data-state="playing"] .reveal:is(:focus-visible,:hover,[aria-expanded="true"]) { opacity: 1 }
+#player[data-state="playing"] .tools:not(.open) #toolbar { display: none }
+.poster-copy {
+  padding: max(108px, 10vh) 7vw;
+  width: min(100%, 1260px);
+  text-shadow: 0 2px 32px #0006;
+}
+.poster-copy .display { font-size: clamp(48px, min(6.75vw, 10vh), 100px); margin: 22px 0; max-width: 10em }
+.edition { font-size: clamp(24px, 2.45vw, 36px); letter-spacing: -.02em; font-weight: 550 }
+.launch-controls, #loading { margin-top: clamp(25px, 4.8vh, 54px) }
+.launch-controls { gap: 22px; flex-wrap: wrap }
+#play-game { font-size: 19px; min-height: 58px; padding-inline: 1.8rem }
+.estimate { color: #f1f2fe; text-shadow: 0 2px 7px #000; font-size: 16px }
+#loading { width: min(100%, 395px) }
+#loading div { display: flex; justify-content: space-between; font-size: 18px; font-weight: 550 }
+#percent { font: 600 16px/1.5 var(--mono) }
+#loading progress { width: 100%; height: 15px; accent-color: var(--gold) }
+#failure, #temporary, #fullscreen-error {
+  max-width: min(90%, 520px);
+  padding: 12px 18px;
+  background: #321d26fa;
+  border: 1px solid #ffb09475;
+  color: #ffe1c6;
+  border-radius: 12px;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+#failure { margin-top: 18px }
+#temporary, #fullscreen-error {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  font-size: 15px;
+  text-align: center;
+  pointer-events: none;
+}
+#manual { outline: 0 }
+.manual-nav {
+  z-index: 3;
+  position: sticky;
+  top: 0;
+  background: #14151dfa;
+  border-block: 1px solid var(--line);
+}
+.manual-nav nav { gap: 28px; height: 74px; color: #e1e1eb; font-weight: 550 }
+#resume { margin-left: auto; background: #ffcf5115; color: var(--gold); padding: .65rem 1rem; border-radius: 10px }
+#resume:hover { background: #ffcf512a }
+.book-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 790px) minmax(285px, 345px);
+  gap: clamp(42px, 6vw, 102px);
+  justify-content: center;
+  padding-top: clamp(42px, 5.2vw, 78px);
+}
+.book-layout article { min-width: 0 }
+.book-layout .eyebrow { margin-bottom: 1.6rem }
+.local-note { color: #c1c1cf; margin-bottom: 1.8rem; font-size: 16px; padding-left: 16px; border-left: 2px solid var(--gold) }
+.local-note a { color: var(--gold) }
+#downloads, #downloads > .download, #cartridge-manual { scroll-margin-top: 100px }
+#cartridge-manual { margin-top: 3rem }
+#downloads { align-self: start; padding: 26px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface) }
+@media (min-height: 690px) and (min-width: 901px) {
+  #downloads { position: sticky; top: 98px }
+}
+#downloads h2 { font-size: 25px }
+#downloads h2 + p { color: var(--muted); margin: 5px 0 21px; font-size: 15px }
+#downloads > .download {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  color: #f2f2f8;
+  background: #272833;
+  border: 1px solid #3a3b47;
+  padding: 13px 15px;
+  border-radius: 12px;
+}
+#downloads > .download + .download { margin-top: 12px }
+#downloads > .download:is(:hover,:focus-visible) { border-color: var(--gold); background: #2c2d39 }
+#downloads .download > svg:last-child { margin-left: auto; color: var(--gold) }
+#downloads strong { font-size: 16px; font-weight: 600 }
+#downloads small { display: block; margin-top: 2px; color: #c3c3cf; font: 450 13px var(--mono) }
+#downloads .hint, #transfer { color: var(--muted); margin-top: 18px; font-size: 15px; overflow-wrap: anywhere }
+#downloads code { font-family: var(--mono); font-size: .9em }
+#transfer { color: var(--gold) }
+.licenses { margin-top: 18px; font-size: 15px }
+.licenses summary { cursor: pointer; font-weight: 550 }
+.licenses summary:hover, .licenses summary::marker { color: var(--gold) }
+.credits { margin-top: 10px; width: fit-content; color: #d1d1de; overflow-wrap: anywhere }
+#downloads:has(details[open]) { position: static }
+.siblings { margin-top: 80px; padding-top: 1px; border-top: 1px solid var(--line) }
+@media (max-width: 900px) {
+  .book-layout { grid-template-columns: minmax(0, 790px) }
+  #downloads { width: min(100%, 475px) }
+  .launch-controls { flex-direction: column; align-items: start; gap: 16px }
+}
+@media (max-width: 650px) {
+  .poster { align-items: end }
+  .poster::before, .poster:has(.pixel)::before { background: linear-gradient(0deg, #060a1afd 6%, #060a1ac4 42%, #060a1a22 82%, #060a1a60) }
+  .poster-copy { padding: 95px 6vw max(100px, 15dvh) }
+  .poster-copy .display { font-size: clamp(32px, 8.65vw, 52px); margin-block: 15px }
+  .tools, .return-group, .read-more { font-size: 14px }
+  #toolbar kbd { display: none }
+  .return-group, #toolbar > * { padding-inline: 11px }
+  .manual-nav nav { gap: 15px; font-size: 14px; height: 64px }
+  .manual-nav nav > * { gap: 5px }
+  #resume { padding: .6rem .75rem }
+  #downloads { padding: 22px }
+}
+@media (max-width: 390px) {
+  .manual-nav svg, #toolbar .book { display: none }
+  .manual-nav nav { gap: 10px; font-size: 13px }
+  #resume { padding-inline: .45rem }
+}
+@media (max-height: 560px) {
+  #player { --edge: 14px }
+  .poster { align-items: center }
+  .poster-copy { padding: 68px 5vw 58px }
+  .poster-copy .display { font-size: clamp(23px, 6.8dvh, 37px); max-width: 19em; margin-block: 8px }
+  .edition { font-size: 19px }
+  .launch-controls { flex-direction: row; align-items: center; margin-top: 15px; gap: 14px }
+  #play-game { font-size: 16px; min-height: 44px; padding-inline: 1rem }
+  .estimate { font-size: 14px }
+  .read-more { bottom: 7px }
+}

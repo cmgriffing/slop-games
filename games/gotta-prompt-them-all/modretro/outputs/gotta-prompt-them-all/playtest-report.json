@@ -1,0 +1,1345 @@
+{
+  "game": "Gotta Prompt Them All",
+  "version": "0.1 playable prototype",
+  "nativeRom": {
+    "path": "/Users/cmgriffing/Documents/Codex/2026-12-07/modretro-chromatic-plugin-plugin-modretro-chromatic/outputs/gotta-prompt-them-all/build/gotta-prompt-them-all.gbc",
+    "sizeBytes": 131072,
+    "sha256": "d2f621bb08b05ce7e376f910c37a17c72db5998a3b7b31b988b2c11649bcb7bf",
+    "title": "GOTTAPROMPTTHEM",
+    "colorMode": "gbc-only",
+    "colorFlag": 192,
+    "cartridgeType": 30,
+    "cartridgeTypeName": "MBC5+RUMBLE+RAM+BATTERY",
+    "mapper": "MBC5",
+    "romSizeCode": 2,
+    "declaredRomSizeBytes": 131072,
+    "ramSizeCode": 3,
+    "declaredRamSizeBytes": 32768,
+    "nintendoLogoValid": true,
+    "headerChecksum": 225,
+    "computedHeaderChecksum": 225,
+    "headerChecksumValid": true,
+    "valid": true
+  },
+  "compiler": {
+    "builder": "gb-studio-cli",
+    "exitCode": 0,
+    "warning": "Official CLI emits Node DEP0190 deprecation; build exit 0."
+  },
+  "playtest": {
+    "runtime": "PyBoy 2.7.0",
+    "mode": "Game Boy Color",
+    "romSha256": "d2f621bb08b05ce7e376f910c37a17c72db5998a3b7b31b988b2c11649bcb7bf",
+    "completePlaythrough": true,
+    "finalVariables": [
+      {
+        "id": "0",
+        "variableId": "0",
+        "name": "Cash",
+        "symbol": "var_cash",
+        "value": 769,
+        "unsignedValue": 769,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "16",
+        "variableId": "16",
+        "name": "Rival Done",
+        "symbol": "var_rival_done",
+        "value": 1,
+        "unsignedValue": 1,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "74",
+        "variableId": "74",
+        "name": "Badges",
+        "symbol": "var_badges",
+        "value": 5,
+        "unsignedValue": 5,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "9",
+        "variableId": "9",
+        "name": "Muse",
+        "symbol": "var_muse",
+        "value": 1,
+        "unsignedValue": 1,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "10",
+        "variableId": "10",
+        "name": "Echo",
+        "symbol": "var_echo",
+        "value": 1,
+        "unsignedValue": 1,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "11",
+        "variableId": "11",
+        "name": "Prism",
+        "symbol": "var_prism",
+        "value": 1,
+        "unsignedValue": 1,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "12",
+        "variableId": "12",
+        "name": "Code Done",
+        "symbol": "var_code_done",
+        "value": 1,
+        "unsignedValue": 1,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "13",
+        "variableId": "13",
+        "name": "Image Done",
+        "symbol": "var_image_done",
+        "value": 1,
+        "unsignedValue": 1,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "14",
+        "variableId": "14",
+        "name": "Audio Done",
+        "symbol": "var_audio_done",
+        "value": 1,
+        "unsignedValue": 1,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "15",
+        "variableId": "15",
+        "name": "Corp Done",
+        "symbol": "var_corp_done",
+        "value": 1,
+        "unsignedValue": 1,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "30",
+        "variableId": "30",
+        "name": "Spent",
+        "symbol": "var_spent",
+        "value": 14,
+        "unsignedValue": 14,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "54",
+        "variableId": "54",
+        "name": "Rival Spent",
+        "symbol": "var_rival_spent",
+        "value": 90,
+        "unsignedValue": 90,
+        "resourcePath": "project/variables.gbsres"
+      },
+      {
+        "id": "49",
+        "variableId": "49",
+        "name": "Turns",
+        "symbol": "var_turns",
+        "value": 3,
+        "unsignedValue": 3,
+        "resourcePath": "project/variables.gbsres"
+      }
+    ],
+    "checks": [
+      {
+        "test": "Final ROM: image-output gate refuses party without charging",
+        "outcome": "passed",
+        "frame": 318,
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 180,
+            "unsignedValue": 180,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "3",
+            "variableId": "3",
+            "name": "Encounter",
+            "symbol": "var_encounter",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 318,
+            "width": 160,
+            "height": 144,
+            "sha256": "5b0c2ab1e8bfead089f310bce1ccedcda342072f208532ff48e0ebfb8bb78ca3",
+            "rgbaSha256": "ff6b82fe45e6cd5660bca99a2fa0e9873398663e77c84d774cd54ee70fc5d6a9",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: API quote before debit",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 180,
+            "unsignedValue": 180,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "26",
+            "variableId": "26",
+            "name": "Tokens",
+            "symbol": "var_tokens",
+            "value": 160,
+            "unsignedValue": 160,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "27",
+            "variableId": "27",
+            "name": "Cost",
+            "symbol": "var_cost",
+            "value": 2,
+            "unsignedValue": 2,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "22",
+            "variableId": "22",
+            "name": "Progress",
+            "symbol": "var_progress",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 601,
+            "width": 160,
+            "height": 144,
+            "sha256": "792963e9c922c659221a374c8fdab8218f001210329621ed528891812e5aa81d",
+            "rgbaSha256": "c000c7d64f6c5cf3f426ea1560819562a0ed578b27e7b45584aa3d8c6c977742",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: declining a quoted turn preserves balance, progress and quota",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 180,
+            "unsignedValue": 180,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "22",
+            "variableId": "22",
+            "name": "Progress",
+            "symbol": "var_progress",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "7",
+            "variableId": "7",
+            "name": "Craft",
+            "symbol": "var_craft",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: one API turn debits exactly 2 and produces partial progress",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 178,
+            "unsignedValue": 178,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "26",
+            "variableId": "26",
+            "name": "Tokens",
+            "symbol": "var_tokens",
+            "value": 160,
+            "unsignedValue": 160,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "27",
+            "variableId": "27",
+            "name": "Cost",
+            "symbol": "var_cost",
+            "value": 2,
+            "unsignedValue": 2,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "22",
+            "variableId": "22",
+            "name": "Progress",
+            "symbol": "var_progress",
+            "value": 62,
+            "unsignedValue": 62,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "30",
+            "variableId": "30",
+            "name": "Spent",
+            "symbol": "var_spent",
+            "value": 2,
+            "unsignedValue": 2,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 718,
+            "width": 160,
+            "height": 144,
+            "sha256": "e622b02654013fec9763ff44e5f46f158101e95af766c22dd253dd3c84fc5ee8",
+            "rgbaSha256": "e4e884a92c37b2a1a9d07149e35b5f32e59804936a690e06524e7dfec0e44511",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: coding client completes and pays 90",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 264,
+            "unsignedValue": 264,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "12",
+            "variableId": "12",
+            "name": "Code Done",
+            "symbol": "var_code_done",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "74",
+            "variableId": "74",
+            "name": "Badges",
+            "symbol": "var_badges",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: southern lab reached and free Muse recruitment succeeds",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 264,
+            "unsignedValue": 264,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "9",
+            "variableId": "9",
+            "name": "Muse",
+            "symbol": "var_muse",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 1227,
+            "width": 160,
+            "height": 144,
+            "sha256": "86e17af652c901bd63a9d12e9649e1be4eea8e26901bfabfecdfce8bcc329511",
+            "rgbaSha256": "a0b1bad1b28155228b63d4c6c018211155715bc225babc008e910a594686afe4",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: Echo and tier-one subscription purchases debit 60 each",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 144,
+            "unsignedValue": 144,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "6",
+            "variableId": "6",
+            "name": "Tier",
+            "symbol": "var_tier",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "10",
+            "variableId": "10",
+            "name": "Echo",
+            "symbol": "var_echo",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 1402,
+            "width": 160,
+            "height": 144,
+            "sha256": "d6268a03db6c11d073243a5630512f6fcb77f4f2b9c839cedb4a87025a515f43",
+            "rgbaSha256": "2788503180844190810c22ed3a0c732a051faed4e289623b437811ccdebe1f22",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: reusable Subagents skill purchase and native save confirmation",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 104,
+            "unsignedValue": 104,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "18",
+            "variableId": "18",
+            "name": "Orchestration",
+            "symbol": "var_orchestration",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 1571,
+            "width": 160,
+            "height": 144,
+            "sha256": "a511d092f3fe44b7e602ffd7245d045e5cb4ad718934825d45a758c31d311df1",
+            "rgbaSha256": "b38851b20e1e04cf52226350d41a82a73adbe27942a10197c7f4860679c35b65",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: subscription resets each provider to 400; Byte cannot attempt image output and consumes no quota",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 104,
+            "unsignedValue": 104,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "7",
+            "variableId": "7",
+            "name": "Craft",
+            "symbol": "var_craft",
+            "value": 400,
+            "unsignedValue": 400,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "22",
+            "variableId": "22",
+            "name": "Progress",
+            "symbol": "var_progress",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 1887,
+            "width": 160,
+            "height": 144,
+            "sha256": "a1d67686d1c3330ba20677a83700b51eafca76d7b79039e610eb2d6e0acc3a4f",
+            "rgbaSha256": "4d01a1d261f086d88cb39021744b468d8cd0a2a448326f5fb314815b04e20e30",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: Muse uses Craft family subscription; covered turn costs zero while Wave is untouched",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 104,
+            "unsignedValue": 104,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "7",
+            "variableId": "7",
+            "name": "Craft",
+            "symbol": "var_craft",
+            "value": 280,
+            "unsignedValue": 280,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "8",
+            "variableId": "8",
+            "name": "Wave",
+            "symbol": "var_wave",
+            "value": 400,
+            "unsignedValue": 400,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "27",
+            "variableId": "27",
+            "name": "Cost",
+            "symbol": "var_cost",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "22",
+            "variableId": "22",
+            "name": "Progress",
+            "symbol": "var_progress",
+            "value": 58,
+            "unsignedValue": 58,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "4",
+            "variableId": "4",
+            "name": "Model",
+            "symbol": "var_model",
+            "value": 2,
+            "unsignedValue": 2,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 1978,
+            "width": 160,
+            "height": 144,
+            "sha256": "ea120f552107eeb0d9a25e55c1060423cf549dc28ff675590f09a0427aaf707c",
+            "rgbaSha256": "9f6e3481917cd82b724d76984d2adf25964a014fcdfe12cdd620ac143b568a8a",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: image contract completes under Craft quota and pays 120",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 224,
+            "unsignedValue": 224,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "13",
+            "variableId": "13",
+            "name": "Image Done",
+            "symbol": "var_image_done",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "7",
+            "variableId": "7",
+            "name": "Craft",
+            "symbol": "var_craft",
+            "value": 40,
+            "unsignedValue": 40,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "30",
+            "variableId": "30",
+            "name": "Spent",
+            "symbol": "var_spent",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: audio input/output contract completes, pays 140, and consumes only Wave quota",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 364,
+            "unsignedValue": 364,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "14",
+            "variableId": "14",
+            "name": "Audio Done",
+            "symbol": "var_audio_done",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "74",
+            "variableId": "74",
+            "name": "Badges",
+            "symbol": "var_badges",
+            "value": 3,
+            "unsignedValue": 3,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "7",
+            "variableId": "7",
+            "name": "Craft",
+            "symbol": "var_craft",
+            "value": 400,
+            "unsignedValue": 400,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "8",
+            "variableId": "8",
+            "name": "Wave",
+            "symbol": "var_wave",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: company entry explains missing video/audio output model after three client marks",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 364,
+            "unsignedValue": 364,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "11",
+            "variableId": "11",
+            "name": "Prism",
+            "symbol": "var_prism",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "15",
+            "variableId": "15",
+            "name": "Corp Done",
+            "symbol": "var_corp_done",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 3080,
+            "width": 160,
+            "height": 144,
+            "sha256": "e848bc232700a5bb2fca3bbc9753b3e7d8fe01dd1c78fa33f854ed165cb59bb4",
+            "rgbaSha256": "d55dbc20554a9acac8b3f978e4d67526fe5b73a7b4b4c4c01f7e3c23ca56af79",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: Prism unlocks after three client marks and costs 120",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 244,
+            "unsignedValue": 244,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "11",
+            "variableId": "11",
+            "name": "Prism",
+            "symbol": "var_prism",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: company advances to second task without resetting encounter quota",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 244,
+            "unsignedValue": 244,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "51",
+            "variableId": "51",
+            "name": "Phase",
+            "symbol": "var_phase",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "8",
+            "variableId": "8",
+            "name": "Wave",
+            "symbol": "var_wave",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "7",
+            "variableId": "7",
+            "name": "Craft",
+            "symbol": "var_craft",
+            "value": 400,
+            "unsignedValue": 400,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "22",
+            "variableId": "22",
+            "name": "Progress",
+            "symbol": "var_progress",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: video-output turn displays API overage before confirming; 100 overflow tokens quote 5 credits",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 244,
+            "unsignedValue": 244,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "27",
+            "variableId": "27",
+            "name": "Cost",
+            "symbol": "var_cost",
+            "value": 5,
+            "unsignedValue": 5,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "26",
+            "variableId": "26",
+            "name": "Tokens",
+            "symbol": "var_tokens",
+            "value": 100,
+            "unsignedValue": 100,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "28",
+            "variableId": "28",
+            "name": "Covered",
+            "symbol": "var_covered",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "29",
+            "variableId": "29",
+            "name": "Overflow",
+            "symbol": "var_overflow",
+            "value": 100,
+            "unsignedValue": 100,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "8",
+            "variableId": "8",
+            "name": "Wave",
+            "symbol": "var_wave",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 4063,
+            "width": 160,
+            "height": 144,
+            "sha256": "cd7c41c85e6ef5e073abef00fc410f2f5a4222f719db882bd3a17e9e440eb934",
+            "rgbaSha256": "cda0543409a61edafd7dd1edc9e6be1a9610e3ded46e73162af842653810c5f1",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: declining subscription overage preserves wallet and quota",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 244,
+            "unsignedValue": 244,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "8",
+            "variableId": "8",
+            "name": "Wave",
+            "symbol": "var_wave",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "22",
+            "variableId": "22",
+            "name": "Progress",
+            "symbol": "var_progress",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: confirmed API overage debits quoted 5 credits",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 239,
+            "unsignedValue": 239,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "22",
+            "variableId": "22",
+            "name": "Progress",
+            "symbol": "var_progress",
+            "value": 38,
+            "unsignedValue": 38,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "51",
+            "variableId": "51",
+            "name": "Phase",
+            "symbol": "var_phase",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "30",
+            "variableId": "30",
+            "name": "Spent",
+            "symbol": "var_spent",
+            "value": 5,
+            "unsignedValue": 5,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 4232,
+            "width": 160,
+            "height": 144,
+            "sha256": "6790d9819197c80a51a82715c3596b17f94cbf26c2befd788d89f266d71f5c4e",
+            "rgbaSha256": "4ca1b87d861cc452ef019d24ce84e5370d3fb4db920eeed17d65de05ee5d8025",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: two-task company challenge completes, costs 20 API credits and pays 260",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 484,
+            "unsignedValue": 484,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "15",
+            "variableId": "15",
+            "name": "Corp Done",
+            "symbol": "var_corp_done",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "74",
+            "variableId": "74",
+            "name": "Badges",
+            "symbol": "var_badges",
+            "value": 4,
+            "unsignedValue": 4,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 4661,
+            "width": 160,
+            "height": 144,
+            "sha256": "adb5574dc0b9581fdd25c4a8a7ec3a948d8ae9620222fb9608e376e96aff502d",
+            "rgbaSha256": "e9af1d8e5beb01b3c5d28d845c00c42c5b07c13723717be3920cb68fd6b2192d",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: rival advances against same task and spends finite budget over three turns",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 483,
+            "unsignedValue": 483,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "22",
+            "variableId": "22",
+            "name": "Progress",
+            "symbol": "var_progress",
+            "value": 124,
+            "unsignedValue": 124,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "24",
+            "variableId": "24",
+            "name": "Rival Progress",
+            "symbol": "var_rival_progress",
+            "value": 180,
+            "unsignedValue": 180,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "25",
+            "variableId": "25",
+            "name": "Rival Budget",
+            "symbol": "var_rival_budget",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "54",
+            "variableId": "54",
+            "name": "Rival Spent",
+            "symbol": "var_rival_spent",
+            "value": 90,
+            "unsignedValue": 90,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "30",
+            "variableId": "30",
+            "name": "Spent",
+            "symbol": "var_spent",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "16",
+            "variableId": "16",
+            "name": "Rival Done",
+            "symbol": "var_rival_done",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 5422,
+            "width": 160,
+            "height": 144,
+            "sha256": "ceac5c7efc0003a124df793d6d446df20b8a9420b80a52e746f1d1f5eebfcdd1",
+            "rgbaSha256": "ec23831f6508a03463fc8c41a69f7c7d29e9288b2fb1880824332b8570b30db0",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: losing rival race shows defeat rather than awarding payment",
+        "outcome": "passed",
+        "samples": [
+          {
+            "frame": 5461,
+            "width": 160,
+            "height": 144,
+            "sha256": "78762aeee3b8cf944cdcbf479a0df0845c572adcf61ee58915c071f52aba924d",
+            "rgbaSha256": "911b1e703a99add0f4d89b05467f2a1bd4f2fa622600039d9a252623edaaae1e",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: rival loss retains spent credits and awards neither reward nor badge",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 483,
+            "unsignedValue": 483,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "16",
+            "variableId": "16",
+            "name": "Rival Done",
+            "symbol": "var_rival_done",
+            "value": 0,
+            "unsignedValue": 0,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "74",
+            "variableId": "74",
+            "name": "Badges",
+            "symbol": "var_badges",
+            "value": 4,
+            "unsignedValue": 4,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: partial subscription coverage quotes only 300 uncovered tokens, at 6 credits, before debit",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 483,
+            "unsignedValue": 483,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "26",
+            "variableId": "26",
+            "name": "Tokens",
+            "symbol": "var_tokens",
+            "value": 350,
+            "unsignedValue": 350,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "28",
+            "variableId": "28",
+            "name": "Covered",
+            "symbol": "var_covered",
+            "value": 50,
+            "unsignedValue": 50,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "29",
+            "variableId": "29",
+            "name": "Overflow",
+            "symbol": "var_overflow",
+            "value": 300,
+            "unsignedValue": 300,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "27",
+            "variableId": "27",
+            "name": "Cost",
+            "symbol": "var_cost",
+            "value": 6,
+            "unsignedValue": 6,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "8",
+            "variableId": "8",
+            "name": "Wave",
+            "symbol": "var_wave",
+            "value": 50,
+            "unsignedValue": 50,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 6170,
+            "width": 160,
+            "height": 144,
+            "sha256": "b777f4840a1ca2b88d5579cc1d75e97b69af85c3231a67ab79c8b181cd704d4c",
+            "rgbaSha256": "54ef6c8366a321b8d9c5b8b2071ed9642279400a3bb7c038a84e11472fd5fdde",
+            "sampledButtons": []
+          }
+        ]
+      },
+      {
+        "test": "Final ROM: Echo plus Subagents wins a three-turn tie by spending 14 versus rival's 90, receives 300 and fifth badge",
+        "outcome": "passed",
+        "variables": [
+          {
+            "id": "0",
+            "variableId": "0",
+            "name": "Cash",
+            "symbol": "var_cash",
+            "value": 769,
+            "unsignedValue": 769,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "16",
+            "variableId": "16",
+            "name": "Rival Done",
+            "symbol": "var_rival_done",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "74",
+            "variableId": "74",
+            "name": "Badges",
+            "symbol": "var_badges",
+            "value": 5,
+            "unsignedValue": 5,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "9",
+            "variableId": "9",
+            "name": "Muse",
+            "symbol": "var_muse",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "10",
+            "variableId": "10",
+            "name": "Echo",
+            "symbol": "var_echo",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "11",
+            "variableId": "11",
+            "name": "Prism",
+            "symbol": "var_prism",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "12",
+            "variableId": "12",
+            "name": "Code Done",
+            "symbol": "var_code_done",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "13",
+            "variableId": "13",
+            "name": "Image Done",
+            "symbol": "var_image_done",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "14",
+            "variableId": "14",
+            "name": "Audio Done",
+            "symbol": "var_audio_done",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "15",
+            "variableId": "15",
+            "name": "Corp Done",
+            "symbol": "var_corp_done",
+            "value": 1,
+            "unsignedValue": 1,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "30",
+            "variableId": "30",
+            "name": "Spent",
+            "symbol": "var_spent",
+            "value": 14,
+            "unsignedValue": 14,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "54",
+            "variableId": "54",
+            "name": "Rival Spent",
+            "symbol": "var_rival_spent",
+            "value": 90,
+            "unsignedValue": 90,
+            "resourcePath": "project/variables.gbsres"
+          },
+          {
+            "id": "49",
+            "variableId": "49",
+            "name": "Turns",
+            "symbol": "var_turns",
+            "value": 3,
+            "unsignedValue": 3,
+            "resourcePath": "project/variables.gbsres"
+          }
+        ],
+        "samples": [
+          {
+            "frame": 6417,
+            "width": 160,
+            "height": 144,
+            "sha256": "9b1d7ec0cde456a2a8e2fb14003ecae337fb9c6eecfe1f62c653b170a33dba8a",
+            "rgbaSha256": "497bcf0e2411d02da295637f91fbf268c5d6f839d15a74878cb6d693bc527378",
+            "sampledButtons": []
+          }
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Physical ModRetro Chromatic hardware was not tested.",
+    "Native save confirmation was observed; persistence across emulator processes was not tested.",
+    "The browser export is a separate official Binjgb build; full gameplay checks used the exact native ROM identified above.",
+    "Fictional models and game-balanced prices; no live API calls or real charges."
+  ],
+  "fixedDuringPlaytesting": [
+    "Shared background font tiles were overwritten by menus; moved dynamic statistics into dialogue.",
+    "String-expression compiler strips global variable ID 0; emitted typed native references and arithmetic instead.",
+    "Building corridors were too narrow for the player; widened artwork and collision passages."
+  ],
+  "evidenceNote": "The non-recorded final emulator session returned genuine inline PNG frames with hashes, rather than retained image file paths. Native frame images remain visible in the chat; this report preserves their hashes and observed source-debug variables.",
+  "cleanupNote": "The close tool reported a recording access lease warning referencing unresolved recording closure. Existing recordings were preserved; emulator inactivity was checked separately."
+}

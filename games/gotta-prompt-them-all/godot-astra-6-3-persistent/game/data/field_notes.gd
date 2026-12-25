@@ -1,0 +1,32 @@
+extends RefCounted
+## Pip's field notes are about the fictional game ratings.
+const NOTES = {
+	"oss":"Our first coding partner. Try medium effort on a fresh task, then use low to finish the last few percent.",
+	"llama":"The cheapest call in the city. I keep it around for little knowledge gaps, especially after a turn with OpenAI.",
+	"mini":"It can read a shop window and design a new layout. To paint the sign itself, bring a model with image output.",
+	"scout":"A good eye and a low rate for a long day of reading signs. Switching from gpt-oss also gives it a link bonus.",
+	"flashimg":"Our first pocket art studio! It can read, create and edit pictures. Save some of its Google allowance for the last task.",
+	"coder":"Look at that coding score. Pair it with Documentation and leave the design work to someone with a better eye for color.",
+	"vox":"I fed it an hour of market noise and it found the one missing order. Use it to listen. Bring a second model to talk back.",
+	"nano":"Quick at spotting bugs in screenshots. It shares the OpenAI allowance with gpt-oss, so keep an eye on the remaining tokens.",
+	"flash":"One party slot covers pictures, voices and video on the way in. A fine choice for interviews on the ferry.",
+	"seek":"Fast, affordable and handy with a codebase. Pack a visual model in the next slot for when the client sends a sketch.",
+	"voice":"A two-way audio model. It can turn a scratchy voice note into a clean announcement in the very same call.",
+	"haiku":"Good with tools and quick on its feet. Try the Design System skill if a client needs a new layout before closing time.",
+	"banana":"The park rangers asked it for a botanical diagram. I kept the first draft. Great for image edits and design.",
+	"pix":"A keen eye for pictures at a modest API rate. Pair it with a Google artist to get a link bonus between reading and drawing.",
+	"omni":"The first model in town that can make a film from a still. It also edits video, which takes both input and output.",
+	"lyria":"Show it the lights on the bay and ask for a song. This is the model to bring for a picture that needs a soundtrack.",
+	"gmini":"A reliable all-rounder for code, facts and design. Its tool calling makes skills a good investment.",
+	"qvl":"It spotted a typo on an arcade cabinet in a photograph. Good for both inspecting a scene and explaining what it means.",
+	"audio":"Fast enough to clean a recording during a race. It shares an allowance with the other OpenAI models in your party.",
+	"ossxl":"Our first model grew up. Feed it code or a research question and save the multimodal slots for the specialist jobs.",
+	"flash3":"Give it the interviews, film and photos, then hand off to a different provider to write the code. That link is worth 12%.",
+	"sonnet":"A steady hand for code and design. I’d try orchestration on large jobs. Strong tool calling helps keep the agents in line.",
+	"seekpro":"An economical sprinter for late coding races. If you have tokens to spare, use Documentation on the bigger tasks.",
+	"image2":"It can redraw a whole street from a photograph. Keep an eye on the bill when the OpenAI allowance runs dry.",
+	"omni2":"A whole editing suite in one slot. Its speed buys us time against other developers, but long video jobs can eat our savings.",
+	"gpro":"A sharp listener and an even better researcher. It can study the footage. Give the final cut to a video output model.",
+	"gpt":"A fast, versatile developer with excellent tools. A good place to spend the last of a big OpenAI allowance.",
+	"opus":"Full marks for code and tools. Watch the API rate, Kit. Even a brilliant finish can leave us short of bus fare."
+}

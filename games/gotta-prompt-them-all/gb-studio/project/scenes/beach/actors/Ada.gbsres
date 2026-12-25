@@ -1,0 +1,63 @@
+{
+  "_resourceType": "actor",
+  "_index": 1,
+  "id": "6d51fb92-c2a5-517d-88c0-2002b803afec",
+  "symbol": "actor_ada",
+  "prefabId": "",
+  "name": "Ada",
+  "coordinateType": "tiles",
+  "x": 11,
+  "y": 10,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "a15a80e7-aff2-5f0b-bced-92de6e343b82",
+  "paletteId": "901544fd-fc64-5a93-9baf-3cdc4d4ca3ef",
+  "direction": "down",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "60c5962c-190d-50c8-b756-21b954166ac6",
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "8",
+        "value": {
+          "type": "number",
+          "value": 12
+        }
+      }
+    },
+    {
+      "id": "84c30fe1-e55d-516a-873b-c262e6e1bd41",
+      "command": "EVENT_SCENE_PUSH_STATE",
+      "args": {}
+    },
+    {
+      "id": "7a33864c-b931-57f4-993d-beb1d4863397",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "75bcd8b5-aab2-5407-b254-782537bd039a",
+        "x": {
+          "type": "number",
+          "value": 9
+        },
+        "y": {
+          "type": "number",
+          "value": 8
+        },
+        "direction": "",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

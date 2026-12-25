@@ -1,0 +1,33 @@
+{
+  "_resourceType": "trigger",
+  "_index": 0,
+  "id": "a6125006-58c9-5c08-a6e4-a8d2acb0e593",
+  "symbol": "trigger_soma_W",
+  "prefabId": "",
+  "name": "W",
+  "x": 0,
+  "y": 8,
+  "width": 1,
+  "height": 4,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "e8a22ead-b76f-5620-a2e9-926135481e4c",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "648ad0da-08a4-5f60-8041-644a38a01760",
+        "x": {
+          "type": "number",
+          "value": 16
+        },
+        "y": {
+          "type": "number",
+          "value": 9
+        },
+        "direction": "left",
+        "fadeSpeed": "1"
+      }
+    }
+  ],
+  "leaveScript": []
+}

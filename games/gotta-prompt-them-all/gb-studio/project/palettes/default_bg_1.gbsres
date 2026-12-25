@@ -1,0 +1,18 @@
+{
+  "_resourceType": "palette",
+  "id": "default-bg-1",
+  "name": "Sunset",
+  "colors": [
+    "fff1c3",
+    "f7b36a",
+    "c45752",
+    "282043"
+  ],
+  "defaultName": "Sunset",
+  "defaultColors": [
+    "fff1c3",
+    "f7b36a",
+    "c45752",
+    "282043"
+  ]
+}

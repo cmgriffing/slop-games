@@ -1,0 +1,386 @@
+{
+  "_resourceType": "variables",
+  "variables": [
+    {
+      "id": "0",
+      "name": "Cash",
+      "symbol": "var_cash"
+    },
+    {
+      "id": "1",
+      "name": "Menu",
+      "symbol": "var_menu"
+    },
+    {
+      "id": "2",
+      "name": "Init",
+      "symbol": "var_init"
+    },
+    {
+      "id": "3",
+      "name": "Encounter",
+      "symbol": "var_encounter"
+    },
+    {
+      "id": "4",
+      "name": "Model",
+      "symbol": "var_model"
+    },
+    {
+      "id": "5",
+      "name": "Skill",
+      "symbol": "var_skill"
+    },
+    {
+      "id": "6",
+      "name": "Tier",
+      "symbol": "var_tier"
+    },
+    {
+      "id": "7",
+      "name": "Craft",
+      "symbol": "var_craft"
+    },
+    {
+      "id": "8",
+      "name": "Wave",
+      "symbol": "var_wave"
+    },
+    {
+      "id": "9",
+      "name": "Muse",
+      "symbol": "var_muse"
+    },
+    {
+      "id": "10",
+      "name": "Echo",
+      "symbol": "var_echo"
+    },
+    {
+      "id": "11",
+      "name": "Prism",
+      "symbol": "var_prism"
+    },
+    {
+      "id": "12",
+      "name": "Code Done",
+      "symbol": "var_code_done"
+    },
+    {
+      "id": "13",
+      "name": "Image Done",
+      "symbol": "var_image_done"
+    },
+    {
+      "id": "14",
+      "name": "Audio Done",
+      "symbol": "var_audio_done"
+    },
+    {
+      "id": "15",
+      "name": "Corp Done",
+      "symbol": "var_corp_done"
+    },
+    {
+      "id": "16",
+      "name": "Rival Done",
+      "symbol": "var_rival_done"
+    },
+    {
+      "id": "17",
+      "name": "Spec",
+      "symbol": "var_spec"
+    },
+    {
+      "id": "18",
+      "name": "Orchestration",
+      "symbol": "var_orchestration"
+    },
+    {
+      "id": "19",
+      "name": "Search",
+      "symbol": "var_search"
+    },
+    {
+      "id": "20",
+      "name": "Design System",
+      "symbol": "var_design_system"
+    },
+    {
+      "id": "21",
+      "name": "Documentation",
+      "symbol": "var_documentation"
+    },
+    {
+      "id": "22",
+      "name": "Progress",
+      "symbol": "var_progress"
+    },
+    {
+      "id": "23",
+      "name": "Goal",
+      "symbol": "var_goal"
+    },
+    {
+      "id": "24",
+      "name": "Rival Progress",
+      "symbol": "var_rival_progress"
+    },
+    {
+      "id": "25",
+      "name": "Rival Budget",
+      "symbol": "var_rival_budget"
+    },
+    {
+      "id": "26",
+      "name": "Tokens",
+      "symbol": "var_tokens"
+    },
+    {
+      "id": "27",
+      "name": "Cost",
+      "symbol": "var_cost"
+    },
+    {
+      "id": "28",
+      "name": "Covered",
+      "symbol": "var_covered"
+    },
+    {
+      "id": "29",
+      "name": "Overflow",
+      "symbol": "var_overflow"
+    },
+    {
+      "id": "30",
+      "name": "Spent",
+      "symbol": "var_spent"
+    },
+    {
+      "id": "31",
+      "name": "Rate",
+      "symbol": "var_rate"
+    },
+    {
+      "id": "32",
+      "name": "Family",
+      "symbol": "var_family"
+    },
+    {
+      "id": "33",
+      "name": "Tps",
+      "symbol": "var_tps"
+    },
+    {
+      "id": "34",
+      "name": "Coding",
+      "symbol": "var_coding"
+    },
+    {
+      "id": "35",
+      "name": "Knowledge",
+      "symbol": "var_knowledge"
+    },
+    {
+      "id": "36",
+      "name": "Tools",
+      "symbol": "var_tools"
+    },
+    {
+      "id": "37",
+      "name": "Design",
+      "symbol": "var_design"
+    },
+    {
+      "id": "38",
+      "name": "Image",
+      "symbol": "var_image"
+    },
+    {
+      "id": "39",
+      "name": "Audio",
+      "symbol": "var_audio"
+    },
+    {
+      "id": "40",
+      "name": "Video",
+      "symbol": "var_video"
+    },
+    {
+      "id": "41",
+      "name": "Consistency",
+      "symbol": "var_consistency"
+    },
+    {
+      "id": "42",
+      "name": "Ability",
+      "symbol": "var_ability"
+    },
+    {
+      "id": "43",
+      "name": "Gain",
+      "symbol": "var_gain"
+    },
+    {
+      "id": "44",
+      "name": "Rng",
+      "symbol": "var_rng"
+    },
+    {
+      "id": "45",
+      "name": "Temperament",
+      "symbol": "var_temperament"
+    },
+    {
+      "id": "46",
+      "name": "Difficulty",
+      "symbol": "var_difficulty"
+    },
+    {
+      "id": "47",
+      "name": "Perf",
+      "symbol": "var_perf"
+    },
+    {
+      "id": "48",
+      "name": "Available",
+      "symbol": "var_available"
+    },
+    {
+      "id": "49",
+      "name": "Turns",
+      "symbol": "var_turns"
+    },
+    {
+      "id": "50",
+      "name": "Reward",
+      "symbol": "var_reward"
+    },
+    {
+      "id": "51",
+      "name": "Phase",
+      "symbol": "var_phase"
+    },
+    {
+      "id": "52",
+      "name": "Temp",
+      "symbol": "var_temp"
+    },
+    {
+      "id": "53",
+      "name": "Weights",
+      "symbol": "var_weights"
+    },
+    {
+      "id": "54",
+      "name": "Rival Spent",
+      "symbol": "var_rival_spent"
+    },
+    {
+      "id": "55",
+      "name": "Code W",
+      "symbol": "var_code_w"
+    },
+    {
+      "id": "56",
+      "name": "Knowledge W",
+      "symbol": "var_knowledge_w"
+    },
+    {
+      "id": "57",
+      "name": "Tools W",
+      "symbol": "var_tools_w"
+    },
+    {
+      "id": "58",
+      "name": "Design W",
+      "symbol": "var_design_w"
+    },
+    {
+      "id": "59",
+      "name": "Image W",
+      "symbol": "var_image_w"
+    },
+    {
+      "id": "60",
+      "name": "Audio W",
+      "symbol": "var_audio_w"
+    },
+    {
+      "id": "61",
+      "name": "Video W",
+      "symbol": "var_video_w"
+    },
+    {
+      "id": "62",
+      "name": "Image In",
+      "symbol": "var_image_in"
+    },
+    {
+      "id": "63",
+      "name": "Image Out",
+      "symbol": "var_image_out"
+    },
+    {
+      "id": "64",
+      "name": "Audio In",
+      "symbol": "var_audio_in"
+    },
+    {
+      "id": "65",
+      "name": "Audio Out",
+      "symbol": "var_audio_out"
+    },
+    {
+      "id": "66",
+      "name": "Video In",
+      "symbol": "var_video_in"
+    },
+    {
+      "id": "67",
+      "name": "Video Out",
+      "symbol": "var_video_out"
+    },
+    {
+      "id": "68",
+      "name": "Req Image In",
+      "symbol": "var_req_image_in"
+    },
+    {
+      "id": "69",
+      "name": "Req Image Out",
+      "symbol": "var_req_image_out"
+    },
+    {
+      "id": "70",
+      "name": "Req Audio In",
+      "symbol": "var_req_audio_in"
+    },
+    {
+      "id": "71",
+      "name": "Req Audio Out",
+      "symbol": "var_req_audio_out"
+    },
+    {
+      "id": "72",
+      "name": "Req Video In",
+      "symbol": "var_req_video_in"
+    },
+    {
+      "id": "73",
+      "name": "Req Video Out",
+      "symbol": "var_req_video_out"
+    },
+    {
+      "id": "74",
+      "name": "Badges",
+      "symbol": "var_badges"
+    },
+    {
+      "id": "75",
+      "name": "Confirm",
+      "symbol": "var_confirm"
+    }
+  ],
+  "constants": []
+}

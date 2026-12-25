@@ -1,0 +1,94 @@
+{
+  "_resourceType": "sprite",
+  "id": "fcc1da71-5217-544a-8f56-9864ecade681",
+  "name": "local_7",
+  "symbol": "sprite_local_7",
+  "states": [
+    {
+      "id": "a4dca099-cd82-5f0b-ad55-0a865ac798e0",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "186dcf94-0970-57f3-8df9-b24746787e74",
+          "frames": [
+            {
+              "id": "61d15781-1b62-52b4-8519-adbb3be9e713",
+              "tiles": [
+                {
+                  "id": "68aa25d2-8f90-5d1f-9677-ffa48c6ff1ef",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "b3edea2c-d2b2-5bf9-9563-b2f3f6945bac",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 8,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "65d8f007-71e3-5e74-a992-83839e2082e2",
+          "frames": []
+        },
+        {
+          "id": "32f6efd9-67a2-5504-b6f8-31344c5648f0",
+          "frames": []
+        },
+        {
+          "id": "a8d1f999-140a-5ad0-a1b2-47f29b3a3f5c",
+          "frames": []
+        },
+        {
+          "id": "14832a9f-a29b-50ac-bc7f-2a58cef3c99b",
+          "frames": []
+        },
+        {
+          "id": "d18caad8-ae36-5c65-88f8-7065ac556217",
+          "frames": []
+        },
+        {
+          "id": "ff7ac7b3-0adc-5587-913d-fba5ea3e9dea",
+          "frames": []
+        },
+        {
+          "id": "4f84f02f-ef04-5c06-bde0-3c73c74ddfec",
+          "frames": []
+        }
+      ]
+    }
+  ],
+  "numTiles": 2,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 0,
+  "boundsY": 0,
+  "boundsWidth": 16,
+  "boundsHeight": 8,
+  "animSpeed": 7,
+  "filename": "local_7.png",
+  "width": 16,
+  "height": 16,
+  "checksum": "762196d693fda3f355ffba042f59e495fad2b044"
+}
