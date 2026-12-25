@@ -170,7 +170,11 @@
 #downloads .hint, #transfer { color: var(--muted); margin-top: 18px; font-size: 15px; overflow-wrap: anywhere }
 #downloads code { font-family: var(--mono); font-size: .9em }
 #transfer { color: var(--gold) }
-.credits { font-size: 15px; margin-top: 18px; width: fit-content; font-weight: 550 }
+.licenses { margin-top: 18px; font-size: 15px }
+.licenses summary { cursor: pointer; font-weight: 550 }
+.licenses summary:hover, .licenses summary::marker { color: var(--gold) }
+.credits { margin-top: 10px; width: fit-content; color: #d1d1de; overflow-wrap: anywhere }
+#downloads:has(details[open]) { position: static }
 .siblings { margin-top: 80px; padding-top: 1px; border-top: 1px solid var(--line) }
 @media (max-width: 900px) {
   .book-layout { grid-template-columns: minmax(0, 790px) }

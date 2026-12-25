@@ -75,6 +75,15 @@ export async function pages(browser, origin) {
       }
     }
     for (const [path, id] of anchors) assert(idsAt.get(path)?.includes(id), path + '#' + id)
+    for (const game of groups) for (const version of game.versions) {
+      for (const notice of version.release.notices) {
+        const path = '/play/' + game.id + '/' + notice.path
+        assert(assets.delete(path), 'Missing public notice link ' + path)
+        const response = await page.request.get(origin + path)
+        assert(response.ok(), path + ': ' + response.status())
+        assert.equal(digest(await response.body()), notice.sha256, path)
+      }
+    }
     for (const path of assets) {
       const response = await page.request.head(origin + path)
       assert(response.ok(), path + ': ' + response.status())

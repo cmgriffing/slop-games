@@ -54,7 +54,7 @@ export function verifyRelease(raw, version, root) {
       ? ['index.js', 'index.wasm', 'index.pck', 'index.audio.worklet.js', 'index.audio.position.worklet.js']
       : ['cartridge.js', 'binjgb.js', 'binjgb.wasm', 'game.gbc']
     const kinds = player === 'binjgb' ? ['source', 'web', 'rom'] : ['source', 'web']
-    const requiredNotices = ['CREDITS.txt', 'Licenses/LICENSE', player === 'godot' ? 'Licenses/Godot.txt' : 'Licenses/Binjgb.txt']
+    const requiredNotices = ['CREDITS.txt', 'Licenses/LICENSE.txt', player === 'godot' ? 'Licenses/Godot.txt' : 'Licenses/Binjgb.txt']
     for (const name of names) expect(release.assets.some(f => f.name === name), 'missing launch asset ' + name)
     for (const name of requiredNotices) expect(release.notices.some(f => f.path === prefix + name), 'missing notice ' + name)
     for (const kind of kinds) expect(release.downloads.some(f => f.kind === kind), 'missing ' + kind + ' download')

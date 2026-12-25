@@ -58,7 +58,7 @@
   ],
   "notices": [
     {
-      "path": "godot-astra-6-3-persistent/Licenses/LICENSE",
+      "path": "godot-astra-6-3-persistent/Licenses/LICENSE.txt",
       "bytes": 1071,
       "sha256": "fc83d2480d4f445d85e2adc4c12f014def74a58340a31c84b71cdece3762ed8b"
     },
@@ -102,14 +102,14 @@
     {
       "kind": "source",
       "path": "godot-astra-6-3-persistent/godot-astra-6-3-persistent-source.zip",
-      "bytes": 18396939,
-      "sha256": "4acbe8f0156d22d84d0212e2bf5cd303f6901ecfb9654d1544d5b5148fdfec44"
+      "bytes": 18396947,
+      "sha256": "d12f7a1cfa64fe0325b0d1794c7055df815956bbd8dea666fdd5b9e05e08c571"
     },
     {
       "kind": "web",
       "path": "godot-astra-6-3-persistent/godot-astra-6-3-persistent-web.zip",
-      "bytes": 31441868,
-      "sha256": "b1161f761fa48658ec3aae5c7d2de09ed5a6da88969e2250996d1b51eeaf7b83"
+      "bytes": 31441876,
+      "sha256": "524d52b54208867ed39020db0cd6a6ccf682fa155a48ce58c39c4b6eb7fa913b"
     }
   ]
 }

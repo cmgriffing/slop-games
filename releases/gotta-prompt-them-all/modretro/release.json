@@ -42,7 +42,7 @@
   ],
   "notices": [
     {
-      "path": "modretro/Licenses/LICENSE",
+      "path": "modretro/Licenses/LICENSE.txt",
       "bytes": 1073,
       "sha256": "6fc7dd0727262618eb53594406b778aa4fd4cde9eb1d978736fe7c07b5607e79"
     },
@@ -61,14 +61,14 @@
     {
       "kind": "source",
       "path": "modretro/modretro-source.zip",
-      "bytes": 235207,
-      "sha256": "7a263bd5aa98eaa419f4b43f95e29ce172df071bb709491250232ceb54ecfc8b"
+      "bytes": 235215,
+      "sha256": "094bd7618e3d00052745d15f98b6e404bef01346d12d44d4ef5e2564d2187c78"
     },
     {
       "kind": "web",
       "path": "modretro/modretro-web.zip",
-      "bytes": 103274,
-      "sha256": "a0ebd8d9a3ce462c3ab80fe2a08037ee42567634fbc62a1110b67d96cad5fc5e"
+      "bytes": 103282,
+      "sha256": "c3ba1be30619ebb3e3a169dcc200948d58d24795c2d45411347ff3a627cf876e"
     },
     {
       "kind": "rom",

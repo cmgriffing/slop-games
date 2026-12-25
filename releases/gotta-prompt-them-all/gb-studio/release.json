@@ -42,7 +42,7 @@
   ],
   "notices": [
     {
-      "path": "gb-studio/Licenses/LICENSE",
+      "path": "gb-studio/Licenses/LICENSE.txt",
       "bytes": 1073,
       "sha256": "6fc7dd0727262618eb53594406b778aa4fd4cde9eb1d978736fe7c07b5607e79"
     },
@@ -61,14 +61,14 @@
     {
       "kind": "source",
       "path": "gb-studio/gb-studio-source.zip",
-      "bytes": 153226,
-      "sha256": "6fab0dde2215fbbd47b22b010c248cf05d8850bf53083c08408fcbe47ac9e9d3"
+      "bytes": 153234,
+      "sha256": "09eb3217cf7de40df568d23b97371803e52ff35a7784d314f60aac3b670f4577"
     },
     {
       "kind": "web",
       "path": "gb-studio/gb-studio-web.zip",
-      "bytes": 110297,
-      "sha256": "35ce3eb50ed04a1663bad316553dc34e0028cf45370f472cd9342a3bad053268"
+      "bytes": 110305,
+      "sha256": "dd2600720e8665004d01a085347024e419e19b4b3c636781ec7308a7f955a1af"
     },
     {
       "kind": "rom",

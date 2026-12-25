@@ -80,6 +80,9 @@ def notices_for(source, files, player):
             continue
         if name == "LICENSE.txt":
             name = "Lobe-Icons.txt"
+        elif name == "LICENSE":
+            # An extensionless public file is treated as a page route by Astro.
+            name = "LICENSE.txt"
         notices[name] = files[path]
     if player == "binjgb":
         notices["Binjgb.txt"] = b"Copyright (C) 2017 Ben Smith\n" + real(BINJGB / "js/README.md")

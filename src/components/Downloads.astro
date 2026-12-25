@@ -7,6 +7,12 @@ const { group, version } = Astro.props
 const labels = { rom: 'Cartridge', web: 'Standalone web', source: 'Source project', desktop: 'Desktop build' }
 const icons = { rom: 'cartridge', web: 'desktop', source: 'code', desktop: 'desktop' } as const
 const items = [...version.release.downloads].reverse()
+const credits = version.release.notices.map(file => {
+  const name = file.path.split('/').pop()!.replace(/\.txt$/, '')
+  const label = name === 'CREDITS' ? 'Release credits' : name === 'LICENSE' ? 'Project license'
+    : name === 'NOTICE' ? 'Third-party notices' : name.replaceAll('-', ' ')
+  return { url: releaseUrl(group, file.path), label }
+})
 ---
 <aside id="downloads" aria-label="Download this version">
   <h2>Downloads</h2>
@@ -28,7 +34,14 @@ const items = [...version.release.downloads].reverse()
   })}
   <p id="transfer" role="status" hidden></p>
   <p class="hint">Extract the web ZIP and follow <code>PLAY.txt</code> to run it locally.</p>
-  <a class="credits" href={releaseUrl(group, version.id + '/CREDITS.txt')}>Release credits <Icon name="external" size={14}/></a>
+  <details class="licenses">
+    <summary>Credits and licenses</summary>
+    {credits.map(({ url, label }) =>
+      <a class="credits" href={url} target="_blank" rel="noopener">
+        {label}<Icon name="external" size={14}/>
+      </a>
+    )}
+  </details>
 </aside>
 <script>
   import { receive } from '../lib/transfer.mjs'
